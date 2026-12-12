@@ -20,7 +20,7 @@ class Settings:
     )
     model: str = field(default_factory=lambda: os.environ.get("OPSPILOT_MODEL", "claude-opus-5-5"))
     effort: str = field(default_factory=lambda: os.environ.get("OPSPILOT_EFFORT", "medium"))
-    max_steps: int = field(default_factory=lambda: int(os.environ.get("OPSPILOT_MAX_STEPS", 12)))
+    max_steps: int = field(default_factory=lambda: int(os.environ.get("OPSPILOT_MAX_STEPS", "12")))
     # Business policy knobs. An FDE tunes these with the client, not in code.
     auto_refund_limit: float = field(
         default_factory=lambda: _float("OPSPILOT_AUTO_REFUND_LIMIT", 50.0)

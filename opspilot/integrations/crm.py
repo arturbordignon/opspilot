@@ -19,11 +19,13 @@ class FindLead(BaseModel):
 @tool("find_lead", "Find existing CRM leads with this email or from the same company domain.")
 def find_lead(args: FindLead, ctx: ToolContext) -> dict:
     domain = args.email.split("@")[-1].lower()
-    rows = db.query(
-        "SELECT * FROM leads WHERE lower(email) = lower(?) OR (company_domain = ? AND ? NOT IN (%s))"
-        % ",".join("?" * len(FREE_MAIL)),
-        (args.email, domain, domain, *FREE_MAIL),
-    )
+    if domain in FREE_MAIL:
+        rows = db.query("SELECT * FROM leads WHERE lower(email) = lower(?)", (args.email,))
+    else:
+        rows = db.query(
+            "SELECT * FROM leads WHERE lower(email) = lower(?) OR company_domain = ?",
+            (args.email, domain),
+        )
     return {"existing_leads": rows, "count": len(rows)}
 
 

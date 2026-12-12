@@ -35,7 +35,7 @@ def search(query: str, limit: int = 3, k1: float = 1.5, b: float = 0.75) -> list
     doc_freq = Counter(term for d in docs for term in set(d))
     terms = tokenize(query)
     scored = []
-    for article, doc in zip(articles, docs):
+    for article, doc in zip(articles, docs, strict=True):
         counts = Counter(doc)
         score = 0.0
         for term in terms:
