@@ -29,9 +29,24 @@ class Settings:
         default_factory=lambda: _float("OPSPILOT_PRICE_TOLERANCE", 0.02)
     )
     auto_pay_limit: float = field(default_factory=lambda: _float("OPSPILOT_AUTO_PAY_LIMIT", 0.0))
+    # Wider limits that apply when an agent runs at the "autonomous" level.
+    autonomous_refund_limit: float = field(
+        default_factory=lambda: _float("OPSPILOT_AUTONOMOUS_REFUND_LIMIT", 250.0)
+    )
+    autonomous_pay_limit: float = field(
+        default_factory=lambda: _float("OPSPILOT_AUTONOMOUS_PAY_LIMIT", 10000.0)
+    )
+    # Proactive missions.
+    sla_minutes: float = field(default_factory=lambda: _float("OPSPILOT_SLA_MINUTES", 120.0))
+    lead_followup_hours: float = field(default_factory=lambda: _float("OPSPILOT_LEAD_FOLLOWUP_HOURS", 48.0))
+    mailbox_dir: Path = field(
+        default_factory=lambda: Path(os.environ.get("OPSPILOT_MAILBOX", ROOT / "data" / "mailbox"))
+    )
+    concurrency: int = field(default_factory=lambda: int(os.environ.get("OPSPILOT_CONCURRENCY", "2")))
+    max_attempts: int = 3
     # Minutes a person spends on each task by hand, used for the "hours saved" metric.
     manual_minutes: dict[str, float] = field(
-        default_factory=lambda: {"support": 8.0, "invoices": 15.0, "leads": 12.0, "router": 1.0}
+        default_factory=lambda: {"support": 8.0, "invoices": 15.0, "leads": 12.0, "analyst": 20.0, "router": 1.0}
     )
 
 

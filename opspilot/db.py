@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS orders (
 CREATE TABLE IF NOT EXISTS tickets (
     id INTEGER PRIMARY KEY AUTOINCREMENT, customer_email TEXT, subject TEXT, body TEXT,
     status TEXT DEFAULT 'open', category TEXT, priority TEXT, assigned_to TEXT,
-    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    sla_checked_at TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS ticket_replies (
     id INTEGER PRIMARY KEY AUTOINCREMENT, ticket_id INTEGER, body TEXT, author TEXT,
@@ -65,7 +65,7 @@ CREATE TABLE IF NOT EXISTS companies (
 CREATE TABLE IF NOT EXISTS leads (
     id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, email TEXT, company_domain TEXT,
     title TEXT, message TEXT, score INTEGER, tier TEXT, status TEXT DEFAULT 'new',
-    owner TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP
+    owner TEXT, followed_up_at TEXT, created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS outbox (
     id INTEGER PRIMARY KEY AUTOINCREMENT, to_addr TEXT, subject TEXT, body TEXT,
@@ -79,7 +79,25 @@ CREATE TABLE IF NOT EXISTS tasks (
 -- Agent platform: inbound queue, runs, trace steps, approvals, audit -------------
 CREATE TABLE IF NOT EXISTS inbound (
     id INTEGER PRIMARY KEY AUTOINCREMENT, sender TEXT, subject TEXT, body TEXT, status TEXT,
-    route TEXT, router_run_id INTEGER, run_id INTEGER, error TEXT,
+    source TEXT DEFAULT 'api', route TEXT, router_run_id INTEGER, run_id INTEGER, error TEXT,
+    attempts INTEGER DEFAULT 0, next_attempt_at REAL DEFAULT 0,
+    created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS a2a_tasks (
+    id TEXT PRIMARY KEY, context_id TEXT, inbound_id INTEGER, message TEXT,
+    created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE TABLE IF NOT EXISTS events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, level TEXT DEFAULT 'info', agent TEXT,
+    message TEXT, ref TEXT, created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE TABLE IF NOT EXISTS missions (
+    name TEXT PRIMARY KEY, enabled INTEGER, interval_s INTEGER, last_run_at REAL DEFAULT 0,
+    last_status TEXT, last_result TEXT, runs INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS briefings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, run_id INTEGER, headline TEXT, content TEXT,
     created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 CREATE TABLE IF NOT EXISTS runs (
