@@ -7,7 +7,7 @@
 <meta name="description" content="Start AI agents in shadow mode, review their calls, and give them autonomy only when their record earns it, with limits in code and a circuit breaker.">
 <link rel="canonical" href="https://opspilot.netlify.app/use-cases/safe-ai-rollout/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#5151cb">
+<meta name="theme-color" content="#fafafb">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="OpsPilot">
 <meta property="og:title" content="Roll out AI agents safely: shadow mode first | OpsPilot">
@@ -115,66 +115,54 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="band uc-hero">
-  <header class="site-head">
+<header class="site-head">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="OpsPilot home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="currentColor" opacity="0.95"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#16161b"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</a>
+    <a class="brand" href="/" aria-label="OpsPilot home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#5151cb"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#111116"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</a>
     <nav class="nav" aria-label="Main">
       <a href="/use-cases/">Use cases</a>
-      <a href="/#in-charge">Safety</a>
+      <a href="/#how">How it works</a>
+      <a href="/#open-source">Open source</a>
       <a href="/#faq">FAQ</a>
-      <a href="https://github.com/arturbordignon/opspilot">GitHub</a>
-      <a class="btn btn--light btn--sm nav__cta" href="/#run">Run it free</a>
     </nav>
+    <div class="head-actions">
+      <a class="gh" href="https://github.com/arturbordignon/opspilot" aria-label="Star OpsPilot on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span>Star on GitHub</span></a>
+      <a class="btn btn--dark btn--sm" href="/#start">Run it free</a>
+    </div>
   </div>
 </header>
-  <div class="wrap hero__copy">
-    <ol class="crumbs">
+<main id="main">
+<section class="page-hero"><div class="wrap">
+  <ol class="crumbs">
 <li><a href="/">OpsPilot</a></li>
 <li><a href="/use-cases/">Use cases</a></li>
 <li aria-current="page">Rolling out AI safely</li></ol>
-    <h1 class="display">Roll out AI agents safely: shadow mode first, autonomy when it&#x27;s earned</h1>
-    <p class="lede">In OpsPilot every agent starts in shadow mode on a new business: it works real cases and records what it would do, but nothing runs. People agree or disagree with each call, and those reviews build a trust score. At 90% agreement over 10 reviewed decisions, OpsPilot suggests moving the agent up a level; if people correct 3 of its last 5 decisions, a circuit breaker moves it back down automatically.</p>
-    <div class="actions"><a class="btn btn--light" href="/#run">Run it free</a><a class="btn btn--ghost" href="https://github.com/arturbordignon/opspilot">Source on GitHub</a></div>
-  </div>
-</div>
-<main id="main" class="uc-body"><div class="wrap">
-  <div class="uc-cols">
-    <div class="section"><div class="case"><p class="prose">In OpsPilot every agent starts in shadow mode on a new business: it works real cases and records what it would do, but nothing runs. People agree or disagree with each call, and those reviews build a trust score. At 90% agreement over 10 reviewed decisions, OpsPilot suggests moving the agent up a level; if people correct 3 of its last 5 decisions, a circuit breaker moves it back down automatically.</p></div>
-      </div>
-    <aside class="uc-aside" aria-label="In this use case"><h2>What it covers</h2>
+  <h1 class="display">Roll out AI agents safely: shadow mode first, autonomy when it&#x27;s earned</h1>
+  <p class="answer-box">In OpsPilot every agent starts in shadow mode on a new business: it works real cases and records what it would do, but nothing runs. People agree or disagree with each call, and those reviews build a trust score. At 90% agreement over 10 reviewed decisions, OpsPilot suggests moving the agent up a level; if people correct 3 of its last 5 decisions, a circuit breaker moves it back down automatically.</p>
+  <div class="actions"><a class="btn btn--dark" href="/#start">Run it free</a><a class="btn btn--line" href="https://github.com/arturbordignon/opspilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Star on GitHub</a></div>
+</div></section>
+<div class="page-body"><div class="wrap">
+  <div class="page-cols">
+    <div><div class="levels">
+  <div><h3>Shadow</h3><p>It works every case and records what it would do. Nothing runs. You agree or disagree with each call.</p><small>The $149 refund: recorded for review, no money moves.</small></div>
+  <div><h3>Assisted</h3><p>It acts within your limits. Refunds over your limit, every payment and every outside email wait for you.</p><small>The $149 refund: waits for you, it's over $50.</small></div>
+  <div><h3>Autonomous</h3><p>It acts alone up to higher limits you set. Changed vendor bank details still always wait.</p><small>The $149 refund: goes through, under $200.</small></div>
+</div></div>
+    <aside class="page-aside" aria-label="In this use case"><h2>What it covers</h2>
 <ul>
 <li>Shadow mode on day one</li>
 <li>Trust scores from your reviews</li>
 <li>Promotion suggestions with evidence</li>
 <li>Automatic demotion</li>
 <li>Limits that prompts can&#x27;t change</li></ul>
-      <a class="btn btn--primary btn--sm" href="/#run">Try the demo</a></aside>
+      <a class="btn btn--dark btn--sm" href="/#start">Try the demo</a></aside>
   </div>
   
-<section class="section"><h2>Try the levels</h2>
-<div class="dial" id="dial-uc" role="radiogroup" aria-label="Autonomy level" style="--i:1">
-      <span class="dial__thumb" aria-hidden="true"></span><button type="button" role="radio" aria-checked="false" data-level="shadow">Shadow</button><button type="button" role="radio" aria-checked="true" data-level="assisted">Assisted</button><button type="button" role="radio" aria-checked="false" data-level="autonomous">Autonomous</button></div>
-    <div class="dial__out"><div><div class="dial__panel" data-dial="dial-uc" data-level="shadow">
-        <h3>Shadow</h3><p>It works every case and records what it would do. Nothing runs. You agree or disagree with each call, and that builds its trust score.</p>
-        <div class="dial__example"><small>The $149 refund for Sofia's plates</small><strong>Recorded for your review. No money moves.</strong></div></div><div class="dial__panel is-on" data-dial="dial-uc" data-level="assisted">
-        <h3>Assisted</h3><p>It acts within your limits. Refunds over your limit, every payment and every email to someone outside the company wait for you.</p>
-        <div class="dial__example"><small>The $149 refund for Sofia's plates</small><strong>Waits for you, because it&#x27;s over the $50 limit.</strong></div></div><div class="dial__panel" data-dial="dial-uc" data-level="autonomous">
-        <h3>Autonomous</h3><p>It acts on its own up to higher limits you set, $200 refunds in the demo. Changed vendor bank details still always wait.</p>
-        <div class="dial__example"><small>The $149 refund for Sofia's plates</small><strong>Goes through, and shows up in the log with its full trace.</strong></div></div></div>
-      <ul class="facts">
-        <li><strong>Limits are code, not instructions.</strong><span>An email can't talk the agent past them.</span></li>
-        <li><strong>Corrections become lessons.</strong><span>Edit or reject an action and it reads your reason on every case after.</span></li>
-        <li><strong>Trust is earned from your reviews.</strong><span>A move up is suggested at 90% agreement over 10 reviewed decisions.</span></li>
-        <li><strong>It steps back down on its own.</strong><span>If people correct 3 of its last 5 decisions, a circuit breaker lowers its level.</span></li>
-      </ul></div></section>
-<section class="section"><h2>The three levels</h2>
-<div class="table-wrap"><table><thead>
-<tr><th scope="col">Level</th><th scope="col">What runs on its own</th><th scope="col">What waits for a person</th><th scope="col">Use it when</th></tr></thead><tbody>
-<tr><td>Shadow</td><td>Nothing</td><td>Every action, as a review</td><td>The agent is new to this business</td></tr>
-<tr><td>Assisted</td><td>Actions within your limits</td><td>Anything over a limit, payments, outside emails</td><td>Its decisions match yours most of the time</td></tr>
-<tr><td>Autonomous</td><td>Actions up to higher limits</td><td>Changed bank details, anything over the higher limits</td><td>It has a long record of agreement</td></tr></tbody></table></div></section>
-<section class="section"><h2>A rollout plan you can follow</h2>
+<section class="block"><h2>The three levels</h2><div class="levels">
+  <div><h3>Shadow</h3><p>It works every case and records what it would do. Nothing runs. You agree or disagree with each call.</p><small>The $149 refund: recorded for review, no money moves.</small></div>
+  <div><h3>Assisted</h3><p>It acts within your limits. Refunds over your limit, every payment and every outside email wait for you.</p><small>The $149 refund: waits for you, it's over $50.</small></div>
+  <div><h3>Autonomous</h3><p>It acts alone up to higher limits you set. Changed vendor bank details still always wait.</p><small>The $149 refund: goes through, under $200.</small></div>
+</div></section>
+<section class="block"><h2>A rollout plan you can follow</h2>
 <ol class="list">
   <li><strong>Shadow, all agents.</strong> People keep doing the work and review the agent's calls side by side.</li>
   <li><strong>Assisted, one agent.</strong> Move up the agent with the best record when OpsPilot suggests it, usually support.</li>
@@ -184,14 +172,14 @@
 <figure><div class="shot"><img src="/assets/img/trust.webp" width="1600" height="1111" loading="lazy"
   alt="OpsPilot's Agents and trust view: a trust score per agent, the reviewed decisions behind it and a promotion recommendation"></div>
   <figcaption class="shot-cap">Agents and trust, on the demo store's data.</figcaption></figure></section>
-  <section class="section related"><h2>More ways to use OpsPilot</h2>
+  <section class="block"><h2>More ways to use OpsPilot</h2>
 <ul class="use-list">
-<li><a href="/use-cases/ecommerce-customer-support/"><span class="avatar" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Customer support for online stores</h3><p>Order questions, damaged items, cancellations and refunds, within the limits you set.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/accounts-payable-automation/"><span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Accounts payable and invoice checks</h3><p>3-way matching, duplicate checks and fraud holds before a payment is ever scheduled.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/b2b-lead-qualification/"><span class="avatar" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><div><h3>Wholesale and B2B lead qualification</h3><p>Research, scoring and routing for trade enquiries, with the reply drafted for you.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/ai-agent-roi/"><span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Measuring ROI and changing the rules</h3><p>Time saved, money protected and pipeline, against AI cost, plus rules you can test before publishing.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></section>
-</div>
-<section class="faq" id="faq" aria-labelledby="faq-title"><div class="wrap"><h2 id="faq-title">Questions about this</h2><div>
+<li><a href="/use-cases/ecommerce-customer-support/"><span class="avatar avatar--lg" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Customer support for online stores</h3><p>Order questions, damaged items, cancellations and refunds, within the limits you set.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/accounts-payable-automation/"><span class="avatar avatar--lg" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Accounts payable and invoice checks</h3><p>3-way matching, duplicate checks and fraud holds before a payment is ever scheduled.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/b2b-lead-qualification/"><span class="avatar avatar--lg" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><div><h3>Wholesale and B2B lead qualification</h3><p>Research, scoring and routing for trade enquiries, with the reply drafted for you.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/ai-agent-roi/"><span class="avatar avatar--lg" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Measuring ROI and changing the rules</h3><p>Time saved, money protected and pipeline, against AI cost, plus rules you can test before publishing.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></section>
+</div></div>
+<section class="section section--line faq" id="faq" aria-labelledby="faq-title"><div class="wrap"><h2 id="faq-title">Questions about this</h2><div>
 <details><summary>What is shadow mode for AI agents?</summary><div class="answer"><p>Shadow mode means the agent does all of its thinking and lookups on real cases, but every action that would change something, like a refund, a payment or an email, is recorded instead of run. A person reviews each recorded call and says whether they would have done the same.</p></div></details>
 <details><summary>How is the trust score calculated?</summary><div class="answer"><p>From the last 30 days of reviewed decisions: how many people accepted as they were, edited before approving (counted as half) or corrected, plus how often runs failed. It moves with the evidence, and the recommendation shows the numbers behind it.</p></div></details>
 <details><summary>Can I override the recommendation?</summary><div class="answer"><p>Yes. The level is a dial you can set yourself at any time. The recommendation is advice; the circuit breaker is the only automatic move, and it only ever moves an agent down.</p></div></details>
@@ -200,7 +188,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <div>
-      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="currentColor" opacity="0.95"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#8f8fef"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#26266e"/></svg>OpsPilot</a>
+      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#5151cb"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#111116"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</a>
       <p>Open-source AI agents for the back office, with people in charge of every risky decision.</p>
     </div>
     <div><h2>Use cases</h2>
@@ -214,13 +202,12 @@
 <ul>
       <li><a href="https://github.com/arturbordignon/opspilot">Source code on GitHub</a></li>
       <li><a href="https://github.com/arturbordignon/opspilot#quick-start">Quick start</a></li>
-      <li><a href="https://github.com/arturbordignon/opspilot/blob/main/docs/architecture.md">How it works</a></li>
+      <li><a href="https://github.com/arturbordignon/opspilot/blob/main/docs/architecture.md">Architecture</a></li>
       <li><a href="https://github.com/arturbordignon/opspilot/blob/main/SECURITY.md">Security</a></li>
       <li><a href="https://github.com/arturbordignon/opspilot/blob/main/CONTRIBUTING.md">Contributing</a></li>
     </ul></div>
-    <p class="fine">MIT licensed. Brightline Home Goods, Lumen Coffee Roasters and everyone in the examples
-      are fictional; the cases shown are the product's demo data. OpsPilot is an independent project and
-      uses Claude through Anthropic's API.</p>
+    <p class="fine">MIT licensed. Brightline Home Goods and everyone in the examples are fictional; the cases shown are
+      OpsPilot's demo data. OpsPilot is an independent project and uses Claude through Anthropic's API.</p>
   </div>
 </footer>
 </body>

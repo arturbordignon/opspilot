@@ -7,7 +7,7 @@
 <meta name="description" content="An AI accounts payable agent that matches invoices to purchase orders and receipts, catches overcharges and duplicates, and holds bank changes.">
 <link rel="canonical" href="https://opspilot.netlify.app/use-cases/accounts-payable-automation/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#5151cb">
+<meta name="theme-color" content="#fafafb">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="OpsPilot">
 <meta property="og:title" content="AI invoice processing with 3-way matching | OpsPilot">
@@ -115,40 +115,39 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="band uc-hero">
-  <header class="site-head">
+<header class="site-head">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="OpsPilot home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="currentColor" opacity="0.95"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#16161b"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</a>
+    <a class="brand" href="/" aria-label="OpsPilot home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#5151cb"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#111116"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</a>
     <nav class="nav" aria-label="Main">
       <a href="/use-cases/">Use cases</a>
-      <a href="/#in-charge">Safety</a>
+      <a href="/#how">How it works</a>
+      <a href="/#open-source">Open source</a>
       <a href="/#faq">FAQ</a>
-      <a href="https://github.com/arturbordignon/opspilot">GitHub</a>
-      <a class="btn btn--light btn--sm nav__cta" href="/#run">Run it free</a>
     </nav>
+    <div class="head-actions">
+      <a class="gh" href="https://github.com/arturbordignon/opspilot" aria-label="Star OpsPilot on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span>Star on GitHub</span></a>
+      <a class="btn btn--dark btn--sm" href="/#start">Run it free</a>
+    </div>
   </div>
 </header>
-  <div class="wrap hero__copy">
-    <ol class="crumbs">
+<main id="main">
+<section class="page-hero"><div class="wrap">
+  <ol class="crumbs">
 <li><a href="/">OpsPilot</a></li>
 <li><a href="/use-cases/">Use cases</a></li>
 <li aria-current="page">Accounts payable and invoice checks</li></ol>
-    <h1 class="display">Check every supplier invoice against the purchase order before anyone pays it</h1>
-    <p class="lede">OpsPilot&#x27;s accounts payable agent reads vendor invoices from your inbox, identifies the vendor, checks for duplicates, records the invoice and runs a three-way match against the purchase order and what was actually received. Clean invoices are approved for payment; overcharges, short deliveries, duplicates and changed bank details are held with the reason written down.</p>
-    <div class="actions"><a class="btn btn--light" href="/#run">Run it free</a><a class="btn btn--ghost" href="https://github.com/arturbordignon/opspilot">Source on GitHub</a></div>
-  </div>
-</div>
-<main id="main" class="uc-body"><div class="wrap">
-  <div class="uc-cols">
-    <div class="section">
-<article class="case case--lead" id="case-kiln" data-play aria-label="Case: Invoice KC-7781">
-      <header class="case__head">
-        <span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span>
-        <div class="case__title"><h3>Invoice KC-7781</h3>
-          <p class="case__meta"><span>accounts@kilnco.example</span><span>Accounts payable agent</span><span>8:15 am</span></p></div>
-        <span class="pill" data-state="waiting" data-final="waiting" data-final-text="Needs you">Needs you</span>
-      </header>
-      <ol class="steps">
+  <h1 class="display">Check every supplier invoice against the purchase order before anyone pays it</h1>
+  <p class="answer-box">OpsPilot&#x27;s accounts payable agent reads vendor invoices from your inbox, identifies the vendor, checks for duplicates, records the invoice and runs a three-way match against the purchase order and what was actually received. Clean invoices are approved for payment; overcharges, short deliveries, duplicates and changed bank details are held with the reason written down.</p>
+  <div class="actions"><a class="btn btn--dark" href="/#start">Run it free</a><a class="btn btn--line" href="https://github.com/arturbordignon/opspilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Star on GitHub</a></div>
+</div></section>
+<div class="page-body"><div class="wrap">
+  <div class="page-cols">
+    <div>
+<article class="case" id="case-kiln" data-play aria-label="Case: Invoice KC-7781">
+  <header class="case__head"><span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div class="case__title"><h3>Invoice KC-7781</h3>
+    <p class="case__meta"><span>accounts@kilnco.example</span><span>Accounts payable</span><span>8:15 am</span></p></div>
+    <span class="pill" data-state="waiting" data-final="waiting" data-final-text="Needs you">Needs you</span></header>
+  <ol class="steps">
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Identified the vendor: Kiln &amp; Co Ceramics</span></li>
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Checked for duplicates: none</span></li>
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Recorded invoice KC-7781 for $3,480.00</span></li>
@@ -157,54 +156,50 @@
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Put the invoice on hold</span></li>
 <li class="step step--held"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><span class="step__text">Email to Kiln &amp; Co asking for a credit note is waiting for your review</span></li>
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Handed off to the payables team: resolve the price difference</span></li></ol>
-      <div class="ask" id="ask-email-kiln" data-ask="email-kiln" data-approved="Sent. Kiln &amp; Co has the credit note request." data-rejected="Not sent. The invoice stays on hold with the payables team." data-after="Email to Kiln &amp; Co: decided by you">
-        <span class="ask__title">Email accounts@kilnco.example</span>
-        <span class="ask__why">Emails to people outside the company are reviewed first.</span>
-        <p class="ask__draft">Hello, invoice KC-7781 bills $58.00 per set, but PO-5003 agreed $54.00 for 60 sets. Could you send a credit note for $240.00? Thanks.</p>
-        <div class="ask__buttons">
-          <button class="btn btn--primary btn--sm" type="button" data-action="approve">Approve</button>
-          
-          <button class="btn btn--line btn--sm" type="button" data-action="reject">Reject</button>
-        </div>
-        
-        <p class="ask__static">In OpsPilot you approve, edit or reject this from the Needs you list.</p>
-        <p class="ask__done" role="status"></p>
-      </div>
-      <p class="case__summary">On hold until the price is fixed. $240.00 that won&#x27;t be paid by mistake.</p>
-    </article>
-      <p class="shot-cap">A case from the demo store. Approve, edit or reject the decision to see what happens.</p></div>
-    <aside class="uc-aside" aria-label="In this use case"><h2>What it covers</h2>
+  <div class="ask" id="ask-email-kiln" data-ask="email-kiln" data-case="kiln" data-approved="Sent. Kiln &amp; Co has the credit note request." data-rejected="Not sent. The invoice stays on hold with the payables team." data-after="Email to Kiln &amp; Co: decided by you">
+  
+  <p class="ask__title">Email accounts@kilnco.example</p>
+  <p class="ask__why">Emails to people outside the company are reviewed first.</p>
+  <p class="ask__draft">Hello, invoice KC-7781 bills $58.00 per set, but PO-5003 agreed $54.00 for 60 sets. Could you send a credit note for $240.00? Thanks.</p>
+  <div class="ask__buttons"><button class="btn btn--accent btn--sm" type="button" data-action="approve">Approve</button><button class="btn btn--line btn--sm" type="button" data-action="reject">Reject</button></div>
+  
+  <p class="ask__static">In OpsPilot you approve, edit or reject this from Needs you.</p>
+  <p class="ask__done" role="status"></p>
+</div>
+  <p class="case__summary">On hold until the price is fixed: $240.00 that won&#x27;t be paid by mistake.</p>
+</article><p class="shot-cap">A case from the demo store. Approve, edit or reject the decision to see what happens.</p></div>
+    <aside class="page-aside" aria-label="In this use case"><h2>What it covers</h2>
 <ul>
 <li>Vendor identification</li>
 <li>Duplicate invoice checks</li>
 <li>3-way match with a price tolerance</li>
 <li>Holds and vendor emails</li>
 <li>Payment scheduling through sign-off</li></ul>
-      <a class="btn btn--primary btn--sm" href="/#run">Try the demo</a></aside>
+      <a class="btn btn--dark btn--sm" href="/#start">Try the demo</a></aside>
   </div>
   
-<section class="section"><h2>What it catches</h2>
-<div class="table-wrap"><table><thead>
+<section class="block"><h2>What it catches</h2>
+<div class="table-wrap"><table class="data"><thead>
 <tr><th scope="col">Problem</th><th scope="col">What the agent does</th><th scope="col">Can it slip through?</th></tr></thead><tbody>
 <tr><td>Price above the purchase order</td><td>Holds the invoice, drafts a credit note request, hands it to the payables team</td><td>Only within your tolerance</td></tr>
 <tr><td>Billed for more than arrived</td><td>Holds the invoice until the receipt matches</td><td>No</td></tr>
 <tr><td>The same invoice sent twice</td><td>Blocks the duplicate before it's recorded</td><td>No</td></tr>
 <tr><td>Changed bank details</td><td>Always holds it for a person, at every autonomy level</td><td>No</td></tr>
 <tr><td>Unknown vendor</td><td>Holds it and asks who this is</td><td>No</td></tr></tbody></table></div></section>
-<section class="section"><h2>Payments still need sign-off</h2>
+<section class="block"><h2>Payments still need sign-off</h2>
 <div class="prose"><p>Approving an invoice and paying it are separate steps. A nightly payment run schedules approved
-invoices through the same gate as the agents, so in assisted mode every payment lands in your Needs you list first.
-The payment run is plain code with no AI in it.</p>
+invoices through the same gate as the agents, so in assisted mode every payment lands in Needs you first. The payment
+run is plain code with no AI in it.</p>
 <p>Every hold explains itself in a sentence, such as "unit price is $58.00 against $54.00 on PO-5003: 7.4% over, outside
 the 2% tolerance", and the full trace shows each document the agent compared.</p></div></section>
-  <section class="section related"><h2>More ways to use OpsPilot</h2>
+  <section class="block"><h2>More ways to use OpsPilot</h2>
 <ul class="use-list">
-<li><a href="/use-cases/ecommerce-customer-support/"><span class="avatar" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Customer support for online stores</h3><p>Order questions, damaged items, cancellations and refunds, within the limits you set.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/b2b-lead-qualification/"><span class="avatar" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><div><h3>Wholesale and B2B lead qualification</h3><p>Research, scoring and routing for trade enquiries, with the reply drafted for you.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/safe-ai-rollout/"><span class="avatar" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Rolling out AI safely</h3><p>Shadow mode, trust scores from your reviews, and a circuit breaker that steps agents back down.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/ai-agent-roi/"><span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Measuring ROI and changing the rules</h3><p>Time saved, money protected and pipeline, against AI cost, plus rules you can test before publishing.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></section>
-</div>
-<section class="faq" id="faq" aria-labelledby="faq-title"><div class="wrap"><h2 id="faq-title">Questions about this</h2><div>
+<li><a href="/use-cases/ecommerce-customer-support/"><span class="avatar avatar--lg" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Customer support for online stores</h3><p>Order questions, damaged items, cancellations and refunds, within the limits you set.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/b2b-lead-qualification/"><span class="avatar avatar--lg" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><div><h3>Wholesale and B2B lead qualification</h3><p>Research, scoring and routing for trade enquiries, with the reply drafted for you.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/safe-ai-rollout/"><span class="avatar avatar--lg" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Rolling out AI safely</h3><p>Shadow mode, trust scores from your reviews, and a circuit breaker that steps agents back down.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/ai-agent-roi/"><span class="avatar avatar--lg" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Measuring ROI and changing the rules</h3><p>Time saved, money protected and pipeline, against AI cost, plus rules you can test before publishing.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></section>
+</div></div>
+<section class="section section--line faq" id="faq" aria-labelledby="faq-title"><div class="wrap"><h2 id="faq-title">Questions about this</h2><div>
 <details><summary>What is three-way matching?</summary><div class="answer"><p>Three-way matching compares three documents before an invoice is paid: the purchase order (what you agreed to buy and at what price), the goods receipt (what actually arrived) and the invoice (what the vendor billed). An invoice is only paid when all three agree within a tolerance.</p></div></details>
 <details><summary>Can it pay invoices automatically?</summary><div class="answer"><p>It schedules payment only through the same limits as everything else. In assisted mode every payment waits for sign-off; in autonomous mode payments up to a limit you set go through. Changed or unverified vendor bank details are always held.</p></div></details>
 <details><summary>What price difference does it accept?</summary><div class="answer"><p>A tolerance you set in the policy, 2% in the demo store. Anything outside it puts the invoice on hold and drafts a note to the vendor.</p></div></details>
@@ -213,7 +208,7 @@ the 2% tolerance", and the full trace shows each document the agent compared.</p
 <footer class="site-foot">
   <div class="wrap">
     <div>
-      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="currentColor" opacity="0.95"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#8f8fef"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#26266e"/></svg>OpsPilot</a>
+      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#5151cb"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#111116"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</a>
       <p>Open-source AI agents for the back office, with people in charge of every risky decision.</p>
     </div>
     <div><h2>Use cases</h2>
@@ -227,13 +222,12 @@ the 2% tolerance", and the full trace shows each document the agent compared.</p
 <ul>
       <li><a href="https://github.com/arturbordignon/opspilot">Source code on GitHub</a></li>
       <li><a href="https://github.com/arturbordignon/opspilot#quick-start">Quick start</a></li>
-      <li><a href="https://github.com/arturbordignon/opspilot/blob/main/docs/architecture.md">How it works</a></li>
+      <li><a href="https://github.com/arturbordignon/opspilot/blob/main/docs/architecture.md">Architecture</a></li>
       <li><a href="https://github.com/arturbordignon/opspilot/blob/main/SECURITY.md">Security</a></li>
       <li><a href="https://github.com/arturbordignon/opspilot/blob/main/CONTRIBUTING.md">Contributing</a></li>
     </ul></div>
-    <p class="fine">MIT licensed. Brightline Home Goods, Lumen Coffee Roasters and everyone in the examples
-      are fictional; the cases shown are the product's demo data. OpsPilot is an independent project and
-      uses Claude through Anthropic's API.</p>
+    <p class="fine">MIT licensed. Brightline Home Goods and everyone in the examples are fictional; the cases shown are
+      OpsPilot's demo data. OpsPilot is an independent project and uses Claude through Anthropic's API.</p>
   </div>
 </footer>
 </body>

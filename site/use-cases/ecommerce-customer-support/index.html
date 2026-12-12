@@ -7,7 +7,7 @@
 <meta name="description" content="An AI support agent that answers order questions, cancels and refunds within your limits, and asks you before anything bigger. Open source and self-hosted.">
 <link rel="canonical" href="https://opspilot.netlify.app/use-cases/ecommerce-customer-support/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#5151cb">
+<meta name="theme-color" content="#fafafb">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="OpsPilot">
 <meta property="og:title" content="Automate refund and order emails with an AI agent | OpsPilot">
@@ -115,107 +115,98 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="band uc-hero">
-  <header class="site-head">
+<header class="site-head">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="OpsPilot home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="currentColor" opacity="0.95"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#16161b"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</a>
+    <a class="brand" href="/" aria-label="OpsPilot home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#5151cb"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#111116"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</a>
     <nav class="nav" aria-label="Main">
       <a href="/use-cases/">Use cases</a>
-      <a href="/#in-charge">Safety</a>
+      <a href="/#how">How it works</a>
+      <a href="/#open-source">Open source</a>
       <a href="/#faq">FAQ</a>
-      <a href="https://github.com/arturbordignon/opspilot">GitHub</a>
-      <a class="btn btn--light btn--sm nav__cta" href="/#run">Run it free</a>
     </nav>
+    <div class="head-actions">
+      <a class="gh" href="https://github.com/arturbordignon/opspilot" aria-label="Star OpsPilot on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span>Star on GitHub</span></a>
+      <a class="btn btn--dark btn--sm" href="/#start">Run it free</a>
+    </div>
   </div>
 </header>
-  <div class="wrap hero__copy">
-    <ol class="crumbs">
+<main id="main">
+<section class="page-hero"><div class="wrap">
+  <ol class="crumbs">
 <li><a href="/">OpsPilot</a></li>
 <li><a href="/use-cases/">Use cases</a></li>
 <li aria-current="page">Customer support for online stores</li></ol>
-    <h1 class="display">Answer refund and order emails automatically, with your limits in charge</h1>
-    <p class="lede">OpsPilot&#x27;s support agent reads each customer email, looks up the customer and their order, checks your help articles and resolves it: a delivery update, a cancellation or a refund. Refunds above your limit wait for a person to approve, edit or reject, and every reply and decision is logged.</p>
-    <div class="actions"><a class="btn btn--light" href="/#run">Run it free</a><a class="btn btn--ghost" href="https://github.com/arturbordignon/opspilot">Source on GitHub</a></div>
-  </div>
-</div>
-<main id="main" class="uc-body"><div class="wrap">
-  <div class="uc-cols">
-    <div class="section">
-<article class="case case--lead" id="case-plates" data-play aria-label="Case: Plates arrived broken">
-      <header class="case__head">
-        <span class="avatar" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
-        <div class="case__title"><h3>Plates arrived broken</h3>
-          <p class="case__meta"><span>sofia.r@example.com</span><span>Support agent</span><span>8:02 am</span></p></div>
-        <span class="pill" data-state="waiting" data-final="waiting" data-final-text="Needs you">Needs you</span>
-      </header>
-      <ol class="steps">
+  <h1 class="display">Answer refund and order emails automatically, with your limits in charge</h1>
+  <p class="answer-box">OpsPilot&#x27;s support agent reads each customer email, looks up the customer and their order, checks your help articles and resolves it: a delivery update, a cancellation or a refund. Refunds above your limit wait for a person to approve, edit or reject, and every reply and decision is logged.</p>
+  <div class="actions"><a class="btn btn--dark" href="/#start">Run it free</a><a class="btn btn--line" href="https://github.com/arturbordignon/opspilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Star on GitHub</a></div>
+</div></section>
+<div class="page-body"><div class="wrap">
+  <div class="page-cols">
+    <div>
+<article class="case" id="case-plates" data-play aria-label="Case: Plates arrived broken">
+  <header class="case__head"><span class="avatar" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div class="case__title"><h3>Plates arrived broken</h3>
+    <p class="case__meta"><span>sofia.r@example.com</span><span>Support</span><span>8:02 am</span></p></div>
+    <span class="pill" data-state="waiting" data-final="waiting" data-final-text="Needs you">Needs you</span></header>
+  <ol class="steps">
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Routed to Support: a damaged order and a refund request</span></li>
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Found Sofia Ramirez with 1 order: O-1003, $149.00</span></li>
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Read the damage policy, KB-02: under $200, no return needed</span></li>
 <li class="step step--thought"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><span class="step__text">O-1003 is $149, under $200, so KB-02 allows a full refund without a return.</span></li>
 <li class="step step--held"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><span class="step__text">Refund of $149.00 on O-1003 is waiting for you</span></li>
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Replied to Sofia: her refund is being reviewed today</span></li></ol>
-      <div class="ask" id="ask-refund-149" data-ask="refund-149" data-approved="Approved. $149.00 refunded to Sofia&#x27;s card." data-rejected="Rejected. Nothing was refunded, and the agent keeps your reason as a lesson." data-after="Refund of $149.00 on O-1003: decided by you" data-amount="149.0" data-lesson="refund only the plates that broke.">
-        <span class="ask__title">Refund $149.00 on order O-1003</span>
-        <span class="ask__why">Your limit: refunds over $50 need a person.</span>
-        
-        <div class="ask__buttons">
-          <button class="btn btn--primary btn--sm" type="button" data-action="approve">Approve</button>
-          <button class="btn btn--line btn--sm" type="button" data-action="edit">Edit amount</button>
-          <button class="btn btn--line btn--sm" type="button" data-action="reject">Reject</button>
-        </div>
-        <div class="ask__edit">
-          <label for="amt-refund-149">Refund instead</label>
-          <span class="money"><span>$</span><input id="amt-refund-149" type="number" min="1" step="0.01" value="149.00" inputmode="decimal"></span>
-          <button class="btn btn--primary btn--sm" type="button" data-action="confirm">Approve this amount</button>
-        </div>
-        <p class="ask__static">In OpsPilot you approve, edit or reject this from the Needs you list.</p>
-        <p class="ask__done" role="status"></p>
-      </div>
-      <p class="case__summary">Damaged plates, refunded under the damage policy. Above your $50 limit, so it waits for you.</p>
-    </article>
-      <p class="shot-cap">A case from the demo store. Approve, edit or reject the decision to see what happens.</p></div>
-    <aside class="uc-aside" aria-label="In this use case"><h2>What it covers</h2>
+  <div class="ask" id="ask-refund-149" data-ask="refund-149" data-case="plates" data-approved="Approved. $149.00 refunded to Sofia&#x27;s card." data-rejected="Rejected. Nothing was refunded; the agent keeps your reason as a lesson." data-after="Refund of $149.00 on O-1003: decided by you" data-amount="149.0" data-lesson="refund only the plates that broke.">
+  
+  <p class="ask__title">Refund $149.00 on order O-1003</p>
+  <p class="ask__why">Your limit: refunds over $50 need a person.</p>
+  
+  <div class="ask__buttons"><button class="btn btn--accent btn--sm" type="button" data-action="approve">Approve</button><button class="btn btn--line btn--sm" type="button" data-action="edit">Edit</button><button class="btn btn--line btn--sm" type="button" data-action="reject">Reject</button></div>
+  <div class="ask__edit"><span class="money"><span>$</span><input aria-label="Refund amount" type="number" min="1" step="0.01" value="149.00" inputmode="decimal"></span><button class="btn btn--accent btn--sm" type="button" data-action="confirm">Approve this amount</button></div>
+  <p class="ask__static">In OpsPilot you approve, edit or reject this from Needs you.</p>
+  <p class="ask__done" role="status"></p>
+</div>
+  <p class="case__summary">Damaged plates, refunded under the damage policy. Above your $50 limit, so it waits for you.</p>
+</article><p class="shot-cap">A case from the demo store. Approve, edit or reject the decision to see what happens.</p></div>
+    <aside class="page-aside" aria-label="In this use case"><h2>What it covers</h2>
 <ul>
 <li>Order status and delivery questions</li>
 <li>Damaged or wrong items</li>
 <li>Cancellations before shipping</li>
 <li>Returns, inside or outside your window</li>
 <li>Hand-offs to a person, with a summary</li></ul>
-      <a class="btn btn--primary btn--sm" href="/#run">Try the demo</a></aside>
+      <a class="btn btn--dark btn--sm" href="/#start">Try the demo</a></aside>
   </div>
   
-<section class="section"><h2>What happens to each email</h2>
+<section class="block"><h2>What happens to each email</h2>
 <ol class="list">
   <li><strong>It arrives</strong> in the mailbox folder, the dashboard or from another system over A2A.</li>
   <li><strong>The router reads it</strong> and sends it to Support, or closes it if it isn't a back-office case.</li>
-  <li><strong>The support agent looks things up:</strong> the customer, the order, any refunds already issued, and your help articles.</li>
-  <li><strong>It acts or asks:</strong> anything within your limits runs; anything above them waits in your Needs you list.</li>
+  <li><strong>The support agent looks things up:</strong> the customer, the order, refunds already issued, and your help articles.</li>
+  <li><strong>It acts or asks:</strong> anything within your limits runs; anything above them waits in Needs you.</li>
   <li><strong>It replies and updates the ticket,</strong> honestly: "under review" when a person still has to decide.</li>
   <li><strong>It's logged</strong> with every step, the desk time saved and what the AI cost.</li>
 </ol></section>
-<section class="section"><h2>What always waits for you</h2>
+<section class="block"><h2>What always waits for you</h2>
 <ul class="list">
   <li><strong>Refunds above your limit.</strong> $50 in the demo store's assisted mode, $200 if you make the agent autonomous.</li>
   <li><strong>Anything at all in shadow mode.</strong> The agent records what it would do; nothing runs.</li>
   <li><strong>Cancelling a shipped order</strong> is refused outright, so it's handled as a return instead.</li>
 </ul></section>
-<section class="section"><h2>Compared with macros and chatbots</h2>
-<div class="table-wrap"><table><thead>
+<section class="block"><h2>Compared with macros and chatbots</h2>
+<div class="table-wrap"><table class="data"><thead>
 <tr><th scope="col"></th><th scope="col">Canned macros</th><th scope="col">Typical chatbot</th><th scope="col">OpsPilot support agent</th></tr></thead><tbody>
 <tr><td>Looks up the real order</td><td><span class="no">No</span></td><td>Sometimes</td><td><span class="yes">Yes</span></td></tr>
 <tr><td>Follows your refund policy</td><td>By hand</td><td>From its prompt</td><td>From your policy, checked in code</td></tr>
 <tr><td>Refunds without a person</td><td><span class="no">No</span></td><td>Varies</td><td>Only within your limit</td></tr>
 <tr><td>Learns from your corrections</td><td><span class="no">No</span></td><td>Rarely</td><td><span class="yes">Yes</span></td></tr>
 <tr><td>Shows every step it took</td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="yes">Yes</span></td></tr></tbody></table></div></section>
-  <section class="section related"><h2>More ways to use OpsPilot</h2>
+  <section class="block"><h2>More ways to use OpsPilot</h2>
 <ul class="use-list">
-<li><a href="/use-cases/accounts-payable-automation/"><span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Accounts payable and invoice checks</h3><p>3-way matching, duplicate checks and fraud holds before a payment is ever scheduled.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/b2b-lead-qualification/"><span class="avatar" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><div><h3>Wholesale and B2B lead qualification</h3><p>Research, scoring and routing for trade enquiries, with the reply drafted for you.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/safe-ai-rollout/"><span class="avatar" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Rolling out AI safely</h3><p>Shadow mode, trust scores from your reviews, and a circuit breaker that steps agents back down.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/ai-agent-roi/"><span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Measuring ROI and changing the rules</h3><p>Time saved, money protected and pipeline, against AI cost, plus rules you can test before publishing.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></section>
-</div>
-<section class="faq" id="faq" aria-labelledby="faq-title"><div class="wrap"><h2 id="faq-title">Questions about this</h2><div>
+<li><a href="/use-cases/accounts-payable-automation/"><span class="avatar avatar--lg" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Accounts payable and invoice checks</h3><p>3-way matching, duplicate checks and fraud holds before a payment is ever scheduled.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/b2b-lead-qualification/"><span class="avatar avatar--lg" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><div><h3>Wholesale and B2B lead qualification</h3><p>Research, scoring and routing for trade enquiries, with the reply drafted for you.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/safe-ai-rollout/"><span class="avatar avatar--lg" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Rolling out AI safely</h3><p>Shadow mode, trust scores from your reviews, and a circuit breaker that steps agents back down.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/ai-agent-roi/"><span class="avatar avatar--lg" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Measuring ROI and changing the rules</h3><p>Time saved, money protected and pipeline, against AI cost, plus rules you can test before publishing.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></section>
+</div></div>
+<section class="section section--line faq" id="faq" aria-labelledby="faq-title"><div class="wrap"><h2 id="faq-title">Questions about this</h2><div>
 <details><summary>Can an AI agent issue refunds on its own?</summary><div class="answer"><p>In OpsPilot, only up to a limit you set. In the default assisted mode the demo store&#x27;s limit is $50: smaller refunds within policy go through, larger ones wait for a person. The limit is checked in code, so no customer message can change it.</p></div></details>
 <details><summary>Does it connect to Shopify?</summary><div class="answer"><p>Not yet. Today it reads customer emails from a mailbox folder, the dashboard or other software over A2A, and keeps orders in its own records. A Shopify connector is on the roadmap.</p></div></details>
 <details><summary>What happens when it gets something wrong?</summary><div class="answer"><p>You edit the action before approving it, for example $149 down to $100, or reject it with a reason. Either way the correction becomes a lesson the agent reads on every case after, and if people correct 3 of its last 5 decisions it is moved down a level automatically.</p></div></details>
@@ -224,7 +215,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <div>
-      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="currentColor" opacity="0.95"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#8f8fef"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#26266e"/></svg>OpsPilot</a>
+      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#5151cb"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#111116"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</a>
       <p>Open-source AI agents for the back office, with people in charge of every risky decision.</p>
     </div>
     <div><h2>Use cases</h2>
@@ -238,13 +229,12 @@
 <ul>
       <li><a href="https://github.com/arturbordignon/opspilot">Source code on GitHub</a></li>
       <li><a href="https://github.com/arturbordignon/opspilot#quick-start">Quick start</a></li>
-      <li><a href="https://github.com/arturbordignon/opspilot/blob/main/docs/architecture.md">How it works</a></li>
+      <li><a href="https://github.com/arturbordignon/opspilot/blob/main/docs/architecture.md">Architecture</a></li>
       <li><a href="https://github.com/arturbordignon/opspilot/blob/main/SECURITY.md">Security</a></li>
       <li><a href="https://github.com/arturbordignon/opspilot/blob/main/CONTRIBUTING.md">Contributing</a></li>
     </ul></div>
-    <p class="fine">MIT licensed. Brightline Home Goods, Lumen Coffee Roasters and everyone in the examples
-      are fictional; the cases shown are the product's demo data. OpsPilot is an independent project and
-      uses Claude through Anthropic's API.</p>
+    <p class="fine">MIT licensed. Brightline Home Goods and everyone in the examples are fictional; the cases shown are
+      OpsPilot's demo data. OpsPilot is an independent project and uses Claude through Anthropic's API.</p>
   </div>
 </footer>
 </body>
