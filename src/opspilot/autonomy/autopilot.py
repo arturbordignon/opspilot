@@ -27,6 +27,7 @@ from opspilot.autonomy import missions, orchestrator
 from opspilot.core import db, events, state, workspace
 from opspilot.core.config import get_settings
 from opspilot.core.llm import LLM, default_llm
+from opspilot.demo import live
 
 log = logging.getLogger("opspilot.autopilot")
 
@@ -163,6 +164,12 @@ class Autopilot:
 
         for name in missions.due():
             self._launch(slug, f"mission:{name}", missions.run, name, self.llm_factory)
+
+        if live.enabled():
+            with self.lock:
+                idle = not any(key.startswith(f"{slug}:") for key in self.inflight)
+            if idle:
+                live.tick()
 
     def _launch(self, slug: str, job: str, fn, *args) -> bool:
         key = f"{slug}:{job}"
