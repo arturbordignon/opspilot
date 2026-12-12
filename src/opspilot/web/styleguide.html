@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glaze, the OpsPilot design system</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/views.css">
+  <style>
+    .guide { max-width: 1120px; margin: 0 auto; padding: var(--space-10) var(--space-8) var(--space-12); display: grid; gap: var(--space-12); }
+    .guide header { display: grid; gap: var(--space-3); }
+    .guide header p { max-width: 64ch; color: var(--text-muted); font-size: var(--text-lg); }
+    .guide section { display: grid; gap: var(--space-5); }
+    .guide section > p { max-width: 70ch; color: var(--text-muted); }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: var(--space-3); }
+    .swatch { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface); font-size: var(--text-xs); }
+    .swatch__chip { height: 56px; }
+    .swatch div:last-child { padding: var(--space-2) var(--space-3); display: grid; }
+    .swatch code { color: var(--text-subtle); }
+    .scale-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
+    .scale-row code { font-size: var(--text-xs); color: var(--text-subtle); }
+    .space-bar { height: 14px; background: var(--accent); border-radius: 3px; }
+    .radius-box { width: 88px; height: 64px; background: var(--accent-soft); border: 1.5px solid var(--accent); }
+    .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-5); align-items: start; }
+    .rules li { margin-bottom: var(--space-2); }
+  </style>
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem("opspilot.theme")
+      || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
+</head>
+<body class="is-ready">
+  <div class="guide">
+    <header>
+      <div class="row row--between">
+        <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 4 A12 12 0 0 1 16 28 Z" fill="currentColor"/></svg><span>Glaze</span></a>
+        <button class="btn btn--secondary btn--sm" id="theme" type="button">Switch theme</button>
+      </div>
+      <h1>The OpsPilot design system</h1>
+      <p>Cobalt glaze on porcelain, taken from the ceramics the demo client sells, and a night glaze for the dark.
+        Two layers of tokens (primitives, then roles), one typeface, and components that only ever use roles, so both themes come free.</p>
+    </header>
+
+    <section>
+      <h2>Principles</h2>
+      <ul class="rules">
+        <li><strong>Movement means change.</strong> Nothing animates for decoration. A message moves across the floor because its state changed; a dial slides because autonomy changed.</li>
+        <li><strong>Numbers live in sentences.</strong> The headline of a view is a sentence with its numbers in bold, not a row of big-number cards.</li>
+        <li><strong>Status has one colour each.</strong> Cobalt is the system acting, ochre is waiting on a person, celadon is done, oxblood is wrong.</li>
+        <li><strong>Autonomy is visible.</strong> Shadow, assisted and autonomous each tint their lane, so the floor shows how much freedom every team has.</li>
+        <li><strong>Untrusted text stays text.</strong> Content from outside senders is never rendered as markup.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Colour roles</h2>
+      <p>Components use these roles. Each has a light and a night value.</p>
+      <div class="swatches" id="roles"></div>
+      <h3>Primitives</h3>
+      <div class="swatches" id="primitives"></div>
+    </section>
+
+    <section>
+      <h2>Type</h2>
+      <p>Familjen Grotesk at a 1.2 modular scale from 15px. JetBrains Mono only where content is literally code or JSON.</p>
+      <div id="type"></div>
+    </section>
+
+    <section>
+      <h2>Space, radius, motion</h2>
+      <div class="grid-2 grid-2--even">
+        <div id="space"></div>
+        <div class="stack">
+          <div class="row" id="radius"></div>
+          <div id="motion"></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Components</h2>
+      <div class="demo-grid" id="components"></div>
+    </section>
+  </div>
+  <script type="module" src="/static/js/styleguide.js"></script>
+</body>
+</html>
