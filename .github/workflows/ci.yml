@@ -19,3 +19,5 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: ruff check .
       - run: pytest -q
+      - name: Syntax-check the dashboard
+        run: for f in $(git ls-files 'src/opspilot/web/*.js'); do node --check "$f"; done
