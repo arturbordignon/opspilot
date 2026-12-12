@@ -2,7 +2,7 @@
 
 Grading is deterministic (no LLM judge): routing, typed outcome fields, which tools were and
 were not called, which actions were held for approval, and the final state of the database.
-Each case runs on its own fresh copy of the demo data, in its own process.
+Each case runs in its own process, on a fresh client workspace created from the template.
 """
 
 from __future__ import annotations
@@ -12,7 +12,6 @@ import os
 import tempfile
 import time
 from concurrent.futures import ProcessPoolExecutor
-from pathlib import Path
 from typing import Any
 
 from opspilot.core.config import ROOT
@@ -68,20 +67,24 @@ def grade(case: dict[str, Any], result: dict[str, Any]) -> list[str]:
 
 
 def run_case(case: dict[str, Any]) -> dict[str, Any]:
+    slug, template = case.get("workspace", "brightline"), case.get("template", "brightline")
     with tempfile.TemporaryDirectory() as tmp:
-        os.environ["OPSPILOT_DB"] = str(Path(tmp) / "eval.db")
+        # A throwaway data folder with a fresh client, so every case starts clean.
+        os.environ["OPSPILOT_DATA"] = tmp
         from opspilot.autonomy import orchestrator
-        from opspilot.core import db
+        from opspilot.core import db, workspace
+        from opspilot.demo.templates import create_workspace
 
-        db.init_db(reset=True)
-        started = time.monotonic()
-        inbound_id = orchestrator.submit(case["sender"], case["subject"], case["body"])
-        try:
-            result = orchestrator.process(inbound_id)
-        except Exception as exc:  # noqa: BLE001
-            result = {"status": "failed", "error": str(exc)}
-        failures = grade(case, result)
-        cost = db.query_one("SELECT COALESCE(SUM(cost_usd), 0) AS c FROM runs")["c"]
+        create_workspace(slug, template)
+        with workspace.use(slug):
+            started = time.monotonic()
+            inbound_id = orchestrator.submit(case["sender"], case["subject"], case["body"])
+            try:
+                result = orchestrator.process(inbound_id)
+            except Exception as exc:  # noqa: BLE001
+                result = {"status": "failed", "error": str(exc)}
+            failures = grade(case, result)
+            cost = db.query_one("SELECT COALESCE(SUM(cost_usd), 0) AS c FROM runs")["c"]
         return {
             "id": case["id"], "passed": not failures, "failures": failures,
             "route": result.get("route"), "outcome": result.get("outcome"),
