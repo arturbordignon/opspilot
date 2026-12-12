@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpsPilot: AI agents for your back office, you decide</title>
+<title>OpsPilot: open-source AI agents for your back office</title>
 <meta name="description" content="Open-source AI agents that answer customers, check supplier invoices and qualify leads, and stop for you before anything risky. Free and self-hosted.">
 <link rel="canonical" href="https://opspilot.netlify.app/">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#5151cb">
+<meta name="theme-color" content="#fafafb">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OpsPilot">
-<meta property="og:title" content="OpsPilot: AI agents for your back office, you decide">
+<meta property="og:title" content="OpsPilot: open-source AI agents for your back office">
 <meta property="og:description" content="Open-source AI agents that answer customers, check supplier invoices and qualify leads, and stop for you before anything risky. Free and self-hosted.">
 <meta property="og:url" content="https://opspilot.netlify.app/">
 <meta property="og:image" content="https://opspilot.netlify.app/assets/og/home.png">
@@ -81,7 +81,7 @@
       "name": "Will AI agents replace my team?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "OpsPilot is built to take the repetitive steps off your team, not the decisions. Refunds over your limit, every payment and every email to someone outside the company wait for a person. You choose how much each agent may do on its own, and you can turn it back to shadow mode, where it only records what it would do, at any time."
+        "text": "OpsPilot is built to take the repetitive steps off your team, not the decisions. Refunds over your limit, every payment and every email to someone outside the company wait for a person. You choose how much each agent may do on its own, and you can put it back in shadow mode, where it only records what it would do, at any time."
       }
     },
     {
@@ -105,7 +105,7 @@
       "name": "Does it work with Shopify, QuickBooks or Zendesk?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not out of the box yet. Today messages reach OpsPilot by email files dropped in a folder, through its dashboard, or from other software over the A2A protocol, and it ships with its own helpdesk, purchasing and CRM records. Connectors for Shopify, QuickBooks, Xero, Zendesk and HubSpot are on the roadmap."
+        "text": "Not out of the box yet. Today messages reach OpsPilot as email files dropped in a folder, through its dashboard, or from other software over the A2A protocol, and it ships with its own helpdesk, purchasing and CRM records. Connectors for Shopify, QuickBooks, Xero, Zendesk and HubSpot are on the roadmap."
       }
     },
     {
@@ -138,84 +138,72 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="band hero">
-  <header class="site-head">
+<header class="site-head">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="OpsPilot home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="currentColor" opacity="0.95"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#16161b"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</a>
+    <a class="brand" href="/" aria-label="OpsPilot home"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#5151cb"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#111116"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</a>
     <nav class="nav" aria-label="Main">
       <a href="/use-cases/">Use cases</a>
-      <a href="/#in-charge">Safety</a>
+      <a href="/#how">How it works</a>
+      <a href="/#open-source">Open source</a>
       <a href="/#faq">FAQ</a>
-      <a href="https://github.com/arturbordignon/opspilot">GitHub</a>
-      <a class="btn btn--light btn--sm nav__cta" href="/#run">Run it free</a>
     </nav>
-  </div>
-</header>
-  <div class="wrap hero__copy">
-    <h1 class="display display--hero"><span>The routine work runs itself.</span> <span>The decisions stay yours.</span></h1>
-    <p class="lede">OpsPilot is an open-source team of AI agents for your back office. It answers customers, checks
-      supplier invoices and qualifies wholesale enquiries step by step, and stops for you before anything that
-      touches money or leaves the company.</p>
-    <div class="actions">
-      <a class="btn btn--light" href="#stream">Watch it work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-      <a class="btn btn--ghost" href="#run">Run it free</a>
+    <div class="head-actions">
+      <a class="gh" href="https://github.com/arturbordignon/opspilot" aria-label="Star OpsPilot on GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg><span>Star on GitHub</span></a>
+      <a class="btn btn--dark btn--sm" href="/#start">Run it free</a>
     </div>
   </div>
-</div>
-
+</header>
 <main id="main">
-<section class="stream" id="stream" aria-label="A morning of work">
-  <div class="wrap stream__grid">
-    <div class="stream__main">
-      <div class="beat">
-        <p class="stream__label">This morning at a home goods store (demo data). Scroll and watch.</p>
-        <article class="case case--lead" id="case-plates" data-play aria-label="Case: Plates arrived broken">
-      <header class="case__head">
-        <span class="avatar" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
-        <div class="case__title"><h3>Plates arrived broken</h3>
-          <p class="case__meta"><span>sofia.r@example.com</span><span>Support agent</span><span>8:02 am</span></p></div>
-        <span class="pill" data-state="waiting" data-final="waiting" data-final-text="Needs you">Needs you</span>
-      </header>
-      <ol class="steps">
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Routed to Support: a damaged order and a refund request</span></li>
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Found Sofia Ramirez with 1 order: O-1003, $149.00</span></li>
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Read the damage policy, KB-02: under $200, no return needed</span></li>
-<li class="step step--thought"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><span class="step__text">O-1003 is $149, under $200, so KB-02 allows a full refund without a return.</span></li>
-<li class="step step--held"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><span class="step__text">Refund of $149.00 on O-1003 is waiting for you</span></li>
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Replied to Sofia: her refund is being reviewed today</span></li></ol>
-      <div class="ask" id="ask-refund-149" data-ask="refund-149" data-approved="Approved. $149.00 refunded to Sofia&#x27;s card." data-rejected="Rejected. Nothing was refunded, and the agent keeps your reason as a lesson." data-after="Refund of $149.00 on O-1003: decided by you" data-amount="149.0" data-lesson="refund only the plates that broke.">
-        <span class="ask__title">Refund $149.00 on order O-1003</span>
-        <span class="ask__why">Your limit: refunds over $50 need a person.</span>
-        
-        <div class="ask__buttons">
-          <button class="btn btn--primary btn--sm" type="button" data-action="approve">Approve</button>
-          <button class="btn btn--line btn--sm" type="button" data-action="edit">Edit amount</button>
-          <button class="btn btn--line btn--sm" type="button" data-action="reject">Reject</button>
-        </div>
-        <div class="ask__edit">
-          <label for="amt-refund-149">Refund instead</label>
-          <span class="money"><span>$</span><input id="amt-refund-149" type="number" min="1" step="0.01" value="149.00" inputmode="decimal"></span>
-          <button class="btn btn--primary btn--sm" type="button" data-action="confirm">Approve this amount</button>
-        </div>
-        <p class="ask__static">In OpsPilot you approve, edit or reject this from the Needs you list.</p>
-        <p class="ask__done" role="status"></p>
-      </div>
-      <p class="case__summary">Damaged plates, refunded under the damage policy. Above your $50 limit, so it waits for you.</p>
-    </article>
-      </div>
+<section class="hero"><div class="wrap">
+  <h1 class="display display--hero"><span>The routine work runs itself.</span> <span>The decisions stay yours.</span></h1>
+  <p class="lede">OpsPilot is an open-source team of AI agents for your back office. It answers customers, checks
+    supplier invoices and qualifies wholesale enquiries step by step, and stops for you before anything that touches
+    money or leaves the company.</p>
+  <div class="actions center">
+    <a class="btn btn--dark" href="#demo">See it work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    <a class="btn btn--line" href="https://github.com/arturbordignon/opspilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Star on GitHub</a>
+  </div>
+  <div class="install"><code><span class="prompt">$ </span>git clone https://github.com/arturbordignon/opspilot.git &amp;&amp; cd opspilot
+<span class="prompt">$ </span>make install &amp;&amp; make public-demo</code><button class="copy" type="button" data-copy="git clone https://github.com/arturbordignon/opspilot.git &amp;&amp; cd opspilot
+make install &amp;&amp; make public-demo">Copy</button></div>
+  <ul class="badges" aria-label="Project facts">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>MIT license</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Runs on your own server</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No API key for the demo</li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Python 3.11+</li>
+  </ul>
+</div></section>
 
-      <div class="beat">
-        <div class="beat__note"><h2>It checks the numbers people skip on a busy day</h2>
-          <p>Every supplier invoice is matched against its purchase order and what actually arrived, line by line.
-            Overcharges, short deliveries, duplicates and changed bank details are held before anything is paid.</p></div>
-        <article class="case" id="case-kiln" data-play aria-label="Case: Invoice KC-7781">
-      <header class="case__head">
-        <span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span>
-        <div class="case__title"><h3>Invoice KC-7781</h3>
-          <p class="case__meta"><span>accounts@kilnco.example</span><span>Accounts payable agent</span><span>8:15 am</span></p></div>
-        <span class="pill" data-state="waiting" data-final="waiting" data-final-text="Needs you">Needs you</span>
-      </header>
-      <ol class="steps">
+<section class="demo" id="demo" aria-label="OpsPilot at work"><div class="wrap">
+  <div class="window">
+    <div class="window__bar"><div class="window__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="window__url">localhost:8000 / Brightline Home Goods</div></div>
+    <div class="window__body">
+      <nav class="app-side" aria-label="OpsPilot screens (illustration)"><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#5151cb"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#111116"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</span><span class="is-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Runs</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Policy</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Agents and trust</span><span class=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-7M22 20H2"/></svg>Value</span>
+        <span class="client"><b>Brightline Home Goods</b>Home goods, demo data</span></nav>
+      <div class="app-main">
+        <div class="app-greet"><strong>Good morning. Here's what came in.</strong>
+          <span>Each case is the agent's own account of what it did, step by step.</span></div>
+        <div class="feed" aria-live="polite">
+<article class="case" id="case-greenleaf" data-play data-order="3" aria-label="Case: Bedding and decor for 3 hotel renovations">
+  <header class="case__head"><span class="avatar" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><div class="case__title"><h3>Bedding and decor for 3 hotel renovations</h3>
+    <p class="case__meta"><span>elena.marsh@greenleafhotels.example</span><span>Sales</span><span>8:31 am</span></p></div>
+    <span class="pill" data-state="waiting" data-final="waiting" data-final-text="Needs you">Needs you</span></header>
+  <ol class="steps">
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Checked the CRM: no existing lead</span></li>
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Researched Greenleaf Boutique Hotels: hospitality, 420 people</span></li>
+<li class="step step--thought"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><span class="step__text">Fit 40 (hotels) + size 25 (420 staff) + intent 20 ($250k, Q2) + role 15 (procurement) = 100.</span></li>
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Scored the lead 100/100, tier A</span></li>
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Handed off to Jordan Lee: call Elena within 1 business day</span></li>
+<li class="step step--held"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><span class="step__text">Reply to Elena is waiting for your review</span></li></ol>
+  
+  <p class="case__summary">A tier A enquiry with an owner and a reply drafted before 9 am.</p>
+</article>
+<article class="case" id="case-kiln" data-play data-order="2" aria-label="Case: Invoice KC-7781">
+  <header class="case__head"><span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div class="case__title"><h3>Invoice KC-7781</h3>
+    <p class="case__meta"><span>accounts@kilnco.example</span><span>Accounts payable</span><span>8:15 am</span></p></div>
+    <span class="pill" data-state="waiting" data-final="waiting" data-final-text="Needs you">Needs you</span></header>
+  <ol class="steps">
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Identified the vendor: Kiln &amp; Co Ceramics</span></li>
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Checked for duplicates: none</span></li>
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Recorded invoice KC-7781 for $3,480.00</span></li>
@@ -224,166 +212,224 @@
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Put the invoice on hold</span></li>
 <li class="step step--held"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><span class="step__text">Email to Kiln &amp; Co asking for a credit note is waiting for your review</span></li>
 <li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Handed off to the payables team: resolve the price difference</span></li></ol>
-      <div class="ask" id="ask-email-kiln" data-ask="email-kiln" data-approved="Sent. Kiln &amp; Co has the credit note request." data-rejected="Not sent. The invoice stays on hold with the payables team." data-after="Email to Kiln &amp; Co: decided by you">
-        <span class="ask__title">Email accounts@kilnco.example</span>
-        <span class="ask__why">Emails to people outside the company are reviewed first.</span>
-        <p class="ask__draft">Hello, invoice KC-7781 bills $58.00 per set, but PO-5003 agreed $54.00 for 60 sets. Could you send a credit note for $240.00? Thanks.</p>
-        <div class="ask__buttons">
-          <button class="btn btn--primary btn--sm" type="button" data-action="approve">Approve</button>
-          
-          <button class="btn btn--line btn--sm" type="button" data-action="reject">Reject</button>
-        </div>
-        
-        <p class="ask__static">In OpsPilot you approve, edit or reject this from the Needs you list.</p>
-        <p class="ask__done" role="status"></p>
+  
+  <p class="case__summary">On hold until the price is fixed: $240.00 that won&#x27;t be paid by mistake.</p>
+</article>
+<article class="case" id="case-plates" data-play data-order="1" aria-label="Case: Plates arrived broken">
+  <header class="case__head"><span class="avatar" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div class="case__title"><h3>Plates arrived broken</h3>
+    <p class="case__meta"><span>sofia.r@example.com</span><span>Support</span><span>8:02 am</span></p></div>
+    <span class="pill" data-state="waiting" data-final="waiting" data-final-text="Needs you">Needs you</span></header>
+  <ol class="steps">
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Routed to Support: a damaged order and a refund request</span></li>
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Found Sofia Ramirez with 1 order: O-1003, $149.00</span></li>
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Read the damage policy, KB-02: under $200, no return needed</span></li>
+<li class="step step--thought"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><span class="step__text">O-1003 is $149, under $200, so KB-02 allows a full refund without a return.</span></li>
+<li class="step step--held"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><span class="step__text">Refund of $149.00 on O-1003 is waiting for you</span></li>
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Replied to Sofia: her refund is being reviewed today</span></li></ol>
+  
+  <p class="case__summary">Damaged plates, refunded under the damage policy. Above your $50 limit, so it waits for you.</p>
+</article>
+<article class="case" id="case-duvet" aria-label="Case: Where is my duvet?">
+  <header class="case__head"><span class="avatar" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div class="case__title"><h3>Where is my duvet?</h3>
+    <p class="case__meta"><span>liam.k@example.com</span><span>Support</span><span>7:48 am</span></p></div>
+    <span class="pill" data-state="done" data-final="done" data-final-text="Done">Done</span></header>
+  <ol class="steps">
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Found order O-1006: shipped Monday. Replied with the delivery estimate</span></li></ol>
+  
+  
+</article>
+<article class="case" id="case-job" aria-label="Case: Application: warehouse associate">
+  <header class="case__head"><span class="avatar" data-agent="router" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M12 7h6l2.5 2.5L18 12h-6M12 13H6l-2.5 2.5L6 18h6"/></svg></span><div class="case__title"><h3>Application: warehouse associate</h3>
+    <p class="case__meta"><span>jamie.applicant@example.com</span><span>Router</span><span>7:40 am</span></p></div>
+    <span class="pill" data-state="" data-final="" data-final-text="Closed">Closed</span></header>
+  <ol class="steps">
+<li class="step step--closed"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="step__text">Not a back-office case, so it was closed with a note</span></li></ol>
+  
+  
+</article></div>
       </div>
-      <p class="case__summary">On hold until the price is fixed. $240.00 that won&#x27;t be paid by mistake.</p>
-    </article>
-      </div>
-
-      <div class="beat">
-        <div class="beat__note"><h2>Good enquiries reach the right person the same morning</h2>
-          <p>The sales agent researches the company, scores it the way you define a good customer, and hands it to an
-            owner with a reply drafted for your review.</p></div>
-        <article class="case" id="case-greenleaf" data-play aria-label="Case: Bedding and decor for 3 hotel renovations">
-      <header class="case__head">
-        <span class="avatar" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span>
-        <div class="case__title"><h3>Bedding and decor for 3 hotel renovations</h3>
-          <p class="case__meta"><span>elena.marsh@greenleafhotels.example</span><span>Sales agent</span><span>8:31 am</span></p></div>
-        <span class="pill" data-state="waiting" data-final="waiting" data-final-text="Needs you">Needs you</span>
-      </header>
-      <ol class="steps">
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Checked the CRM: no existing lead</span></li>
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Researched Greenleaf Boutique Hotels: hospitality, 420 people</span></li>
-<li class="step step--thought"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><span class="step__text">Fit 40 (hotels) + size 25 (420 staff) + intent 20 ($250k, Q2) + role 15 (procurement) = 100.</span></li>
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Scored the lead 100/100, tier A</span></li>
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Handed off to Jordan Lee: call Elena within 1 business day</span></li>
-<li class="step step--held"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><span class="step__text">Reply to Elena is waiting for your review</span></li></ol>
-      <div class="ask" id="ask-email-elena" data-ask="email-elena" data-approved="Sent. Elena knows Jordan will call tomorrow." data-rejected="Not sent. Jordan still has the task to call her." data-after="Reply to Elena: decided by you">
-        <span class="ask__title">Email elena.marsh@greenleafhotels.example</span>
-        <span class="ask__why">Emails to prospects are reviewed first.</span>
-        <p class="ask__draft">Thanks, Elena. Three renovations is exactly what our trade team handles. Jordan Lee will call you tomorrow to talk through quantities and timing.</p>
-        <div class="ask__buttons">
-          <button class="btn btn--primary btn--sm" type="button" data-action="approve">Approve</button>
-          
-          <button class="btn btn--line btn--sm" type="button" data-action="reject">Reject</button>
-        </div>
-        
-        <p class="ask__static">In OpsPilot you approve, edit or reject this from the Needs you list.</p>
-        <p class="ask__done" role="status"></p>
-      </div>
-      <p class="case__summary">A tier A enquiry with an owner and a reply drafted before 9 am.</p>
-    </article>
-      </div>
-
-      <div class="beat">
-        <div class="beat__note"><h2>Most of the inbox never needs you</h2>
-          <p>Order questions, clean invoices, messages that aren't for the back office: handled and logged, each with
-            every step it took one click away.</p></div>
-        <ul class="ledger-list" aria-label="Other cases this morning">
-<li><span class="avatar avatar--sm" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><strong>Where is my duvet?</strong><span>Order found, shipped Monday. Replied with the delivery estimate.</span></div><span class="pill" data-state="done">Done</span></li>
-<li><span class="avatar avatar--sm" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><strong>Invoice OW-2310 for PO-5001</strong><span>Clean 3-way match, $8,180.00 approved; the payment waits for sign-off.</span></div><span class="pill" data-state="waiting">Needs you</span></li>
-<li><span class="avatar avatar--sm" data-agent="router" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M12 7h6l2.5 2.5L18 12h-6M12 13H6l-2.5 2.5L6 18h6"/></svg></span><div><strong>Application: warehouse associate</strong><span>Not a back-office case, so it was closed with a note.</span></div><span class="pill" data-state="closed">Closed</span></li>
-<li><span class="avatar avatar--sm" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><strong>Cancel my towels order</strong><span>Order hadn&#x27;t shipped. Cancelled and confirmed to the customer.</span></div><span class="pill" data-state="done">Done</span></li></ul>
-      </div>
+      <aside class="app-rail" aria-label="Decisions waiting for you">
+        <div class="app-rail__head"><strong>Needs you</strong><span class="count" data-count>3</span></div>
+        <p class="rail-empty">Nothing yet. Agents stop here when a decision is yours.</p>
+        <div class="ask" id="ask-refund-149" data-ask="refund-149" data-case="plates" data-approved="Approved. $149.00 refunded to Sofia&#x27;s card." data-rejected="Rejected. Nothing was refunded; the agent keeps your reason as a lesson." data-after="Refund of $149.00 on O-1003: decided by you" data-amount="149.0" data-lesson="refund only the plates that broke.">
+  <p class="ask__who"><span class="avatar avatar--sm" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><span><b>Support</b> asks</span></p>
+  <p class="ask__title">Refund $149.00 on order O-1003</p>
+  <p class="ask__why">Your limit: refunds over $50 need a person.</p>
+  
+  <div class="ask__buttons"><button class="btn btn--accent btn--sm" type="button" data-action="approve">Approve</button><button class="btn btn--line btn--sm" type="button" data-action="edit">Edit</button><button class="btn btn--line btn--sm" type="button" data-action="reject">Reject</button></div>
+  <div class="ask__edit"><span class="money"><span>$</span><input aria-label="Refund amount" type="number" min="1" step="0.01" value="149.00" inputmode="decimal"></span><button class="btn btn--accent btn--sm" type="button" data-action="confirm">Approve this amount</button></div>
+  <p class="ask__static">In OpsPilot you approve, edit or reject this from Needs you.</p>
+  <p class="ask__done" role="status"></p>
+</div>
+<div class="ask" id="ask-email-kiln" data-ask="email-kiln" data-case="kiln" data-approved="Sent. Kiln &amp; Co has the credit note request." data-rejected="Not sent. The invoice stays on hold with the payables team." data-after="Email to Kiln &amp; Co: decided by you">
+  <p class="ask__who"><span class="avatar avatar--sm" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><span><b>Accounts payable</b> asks</span></p>
+  <p class="ask__title">Email accounts@kilnco.example</p>
+  <p class="ask__why">Emails to people outside the company are reviewed first.</p>
+  <p class="ask__draft">Hello, invoice KC-7781 bills $58.00 per set, but PO-5003 agreed $54.00 for 60 sets. Could you send a credit note for $240.00? Thanks.</p>
+  <div class="ask__buttons"><button class="btn btn--accent btn--sm" type="button" data-action="approve">Approve</button><button class="btn btn--line btn--sm" type="button" data-action="reject">Reject</button></div>
+  
+  <p class="ask__static">In OpsPilot you approve, edit or reject this from Needs you.</p>
+  <p class="ask__done" role="status"></p>
+</div>
+<div class="ask" id="ask-email-elena" data-ask="email-elena" data-case="greenleaf" data-approved="Sent. Elena knows Jordan will call tomorrow." data-rejected="Not sent. Jordan still has the task to call her." data-after="Reply to Elena: decided by you">
+  <p class="ask__who"><span class="avatar avatar--sm" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><span><b>Sales</b> asks</span></p>
+  <p class="ask__title">Email elena.marsh@greenleafhotels.example</p>
+  <p class="ask__why">Emails to prospects are reviewed first.</p>
+  <p class="ask__draft">Thanks, Elena. Three renovations is exactly what our trade team handles. Jordan Lee will call you tomorrow to talk through quantities and timing.</p>
+  <div class="ask__buttons"><button class="btn btn--accent btn--sm" type="button" data-action="approve">Approve</button><button class="btn btn--line btn--sm" type="button" data-action="reject">Reject</button></div>
+  
+  <p class="ask__static">In OpsPilot you approve, edit or reject this from Needs you.</p>
+  <p class="ask__done" role="status"></p>
+</div>
+      </aside>
     </div>
-
-    <aside class="rail" aria-label="Decisions waiting for you">
-      <div class="rail__card">
-        <div class="rail__head"><h2>Needs you</h2><span class="count" data-count>3</span></div>
-        <p class="rail__empty">Nothing yet. The agents stop here when a decision is yours.</p>
-        <ul class="rail__list">
-<li class="rail__item" data-ask="refund-149"><span class="avatar avatar--sm" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><a href="#ask-refund-149">Refund $149.00, O-1003</a><small>Waiting for you</small></div></li>
-<li class="rail__item" data-ask="email-kiln"><span class="avatar avatar--sm" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><a href="#ask-email-kiln">Email Kiln &amp; Co about KC-7781</a><small>Waiting for you</small></div></li>
-<li class="rail__item" data-ask="email-elena"><span class="avatar avatar--sm" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><div><a href="#ask-email-elena">Reply to Elena Marsh</a><small>Waiting for you</small></div></li></ul>
-        <p class="rail__note">Approve, edit or reject them right in the cases. This is how OpsPilot's Home screen works.</p>
-      </div>
-    </aside>
   </div>
-</section>
-
-<section class="dial-section" id="in-charge" aria-labelledby="charge-title"><div class="wrap">
-  <div class="beat__note"><h2 id="charge-title">You decide how much it decides</h2>
-    <p class="prose">Every agent has an autonomy level. New agents start in shadow mode and earn their way up from
-      your reviews. Try it with the refund from this morning.</p></div>
-  <div class="dial" id="dial-home" role="radiogroup" aria-label="Autonomy level" style="--i:1">
-      <span class="dial__thumb" aria-hidden="true"></span><button type="button" role="radio" aria-checked="false" data-level="shadow">Shadow</button><button type="button" role="radio" aria-checked="true" data-level="assisted">Assisted</button><button type="button" role="radio" aria-checked="false" data-level="autonomous">Autonomous</button></div>
-    <div class="dial__out"><div><div class="dial__panel" data-dial="dial-home" data-level="shadow">
-        <h3>Shadow</h3><p>It works every case and records what it would do. Nothing runs. You agree or disagree with each call, and that builds its trust score.</p>
-        <div class="dial__example"><small>The $149 refund for Sofia's plates</small><strong>Recorded for your review. No money moves.</strong></div></div><div class="dial__panel is-on" data-dial="dial-home" data-level="assisted">
-        <h3>Assisted</h3><p>It acts within your limits. Refunds over your limit, every payment and every email to someone outside the company wait for you.</p>
-        <div class="dial__example"><small>The $149 refund for Sofia's plates</small><strong>Waits for you, because it&#x27;s over the $50 limit.</strong></div></div><div class="dial__panel" data-dial="dial-home" data-level="autonomous">
-        <h3>Autonomous</h3><p>It acts on its own up to higher limits you set, $200 refunds in the demo. Changed vendor bank details still always wait.</p>
-        <div class="dial__example"><small>The $149 refund for Sofia's plates</small><strong>Goes through, and shows up in the log with its full trace.</strong></div></div></div>
-      <ul class="facts">
-        <li><strong>Limits are code, not instructions.</strong><span>An email can't talk the agent past them.</span></li>
-        <li><strong>Corrections become lessons.</strong><span>Edit or reject an action and it reads your reason on every case after.</span></li>
-        <li><strong>Trust is earned from your reviews.</strong><span>A move up is suggested at 90% agreement over 10 reviewed decisions.</span></li>
-        <li><strong>It steps back down on its own.</strong><span>If people correct 3 of its last 5 decisions, a circuit breaker lowers its level.</span></li>
-      </ul></div>
+  <p class="demo-note">This is OpsPilot's Home screen with the demo store's data. Try approving, editing or rejecting a decision.</p>
 </div></section>
 
-<section class="proof" aria-labelledby="proof-title"><div class="wrap">
-  <h2 id="proof-title">It shows what it's worth, in your numbers</h2>
-  <p class="sentence">Every closed case is logged with the <strong>desk time it saved</strong>, the <strong>money it
-    stopped from going out wrongly</strong> and the <strong>pipeline it created</strong>, next to <strong>what the AI
-    cost</strong> for that case.</p>
-  <figure><div class="shot"><img src="/assets/img/home.webp" width="1600" height="1222" loading="lazy"
-    alt="OpsPilot's Home screen: a greeting that sums up the month's hours saved and money stopped, the three agents with their status, cases told step by step, and the decisions waiting"></div>
-    <figcaption class="shot-cap">OpsPilot's Home screen on the demo store's data. <a href="/use-cases/ai-agent-roi/">How the numbers are measured</a></figcaption></figure>
+<section class="stack" aria-label="Built with"><div class="wrap">
+  <p>Built on open standards and plain tools</p>
+  <ul>
+<li>Claude</li>
+<li>A2A protocol</li>
+<li>Model Context Protocol</li>
+<li>Python</li>
+<li>SQLite</li>
+<li>Docker</li></ul>
 </div></section>
 
-<section class="uses" aria-labelledby="uses-title"><div class="wrap">
-  <h2 id="uses-title">Five ways to put it to work</h2>
+<section class="section section--line" id="how" aria-labelledby="how-title"><div class="wrap">
+  <div class="head"><h2 id="how-title">How a message becomes work</h2>
+    <p class="lede">Every message takes the same path, and the step that decides whether something risky can happen is
+      ordinary code you can read, not an instruction the AI might ignore.</p></div>
+  <div class="flow">
+    <div class="flow__node"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Inbox</h3>
+<ul>
+<li>Email files in a folder</li>
+<li>The dashboard</li>
+<li>Other agents, over A2A</li></ul></div>
+    <span class="flow__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <div class="flow__node"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M12 7h6l2.5 2.5L18 12h-6M12 13H6l-2.5 2.5L6 18h6"/></svg>Router</h3><p>Reads the message and picks the team, or closes it if it isn't back-office work.</p></div>
+    <span class="flow__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <div class="flow__node"><h3>Specialist agents</h3>
+<ul>
+<li><span class="avatar avatar--sm" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>Support</li>
+<li><span class="avatar avatar--sm" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span>Accounts payable</li>
+<li><span class="avatar avatar--sm" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span>Sales</li></ul></div>
+    <span class="flow__arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    <div class="flow__node flow__node--gate"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Policy gate</h3><p>Your limits, checked in code on every action that moves money or leaves the company.</p>
+      <div class="out"><span class="runs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Within limits: it runs</span><span class="waits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>Over a limit: waits for you</span><span class="logs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Always: logged with its trace</span></div></div>
+  </div>
+</div></section>
+
+<section class="section section--line" id="in-charge" aria-labelledby="charge-title"><div class="wrap">
+  <div class="head"><h2 id="charge-title">Built so you stay in charge</h2>
+    <p class="lede">The parts that make it safe to hand an agent real work are the product, not an afterthought.</p></div>
+  <div class="grid">
+    <div class="tile tile--4"><h3>Limits are code, not instructions</h3>
+      <p>This is the actual rule that held Sofia's $149 refund. No email can argue with it.</p>
+      <pre class="code"><span class="k">def</span> <span class="f">_refund_approval</span>(args, ctx):
+    limits = ctx.policy.limits
+    limit = limits.refund_autonomous <span class="k">if</span> ctx.autonomous <span class="k">else</span> limits.refund_assisted
+    <span class="k">if</span> args.amount &gt; limit:
+        <span class="k">return</span> <span class="s">f"Refund of ${args.amount:.2f} is above the ${limit:.0f} limit."</span>
+    <span class="k">return</span> None  <span class="c"># within the limit: it runs</span></pre></div>
+    <div class="tile tile--2"><h3>Autonomy is a dial</h3>
+      <p>New agents start in shadow mode: they decide, record and wait. They move up when your reviews say so.</p>
+      <div class="mini-dial" aria-hidden="true"><span>Shadow</span><span class="is-on">Assisted</span><span>Autonomous</span></div>
+      <a href="/use-cases/safe-ai-rollout/">How the levels work</a></div>
+    <div class="tile tile--2"><h3>Corrections become lessons</h3>
+      <div class="diff"><span>Refund on O-1003</span><span><del>$149.00</del> <ins>$100.00</ins></span></div>
+      <p class="lesson">Lesson: refund only the plates that broke.</p>
+      <p>Edit or reject an action and the agent reads your reason on every case after.</p></div>
+    <div class="tile tile--2"><h3>Trust is earned, and lost</h3>
+      <span class="big-num">96%</span>
+      <div class="meter" aria-hidden="true"><i></i></div>
+      <div class="meter-legend"><span>24 decisions reviewed</span><span>move up at 90%</span></div>
+      <p>If people correct 3 of its last 5 decisions, a circuit breaker steps it down.</p></div>
+    <div class="tile tile--2"><h3>Rules without a developer</h3>
+      <p>Write limits and house rules in plain language, see the diff, and test the change on the last 30 days before
+        publishing: "this would have let $149 out without review."</p>
+      <a href="/use-cases/ai-agent-roi/">Policy and ROI</a></div>
+    <div class="tile tile--3"><h3>It shows what it's worth</h3>
+      <p>Every closed case is logged with the desk time it saved, the money it stopped and the pipeline it created,
+        next to what the AI cost.</p>
+      <table class="ledger"><tbody>
+        <tr><td>Overcharge caught on KC-7781</td><td>$240.00 kept</td></tr>
+        <tr><td>Tier A lead routed to Jordan</td><td>$25k pipeline</td></tr>
+        <tr><td>Ticket resolved for Sofia</td><td>6 min saved</td></tr>
+      </tbody></table></div>
+    <div class="tile tile--3"><h3>Speaks A2A and MCP</h3>
+      <p>Partners' agents can send your back office work over A2A, and Claude or any MCP assistant can check what's
+        waiting and approve it from chat.</p>
+      <pre class="code"><span class="c"># another company's agent hands work to yours</span>
+POST /w/brightline/a2a
+{ <span class="s">"method"</span>: <span class="s">"SendMessage"</span>,
+  <span class="s">"params"</span>: { <span class="s">"message"</span>: { <span class="s">"parts"</span>: [
+    { <span class="s">"text"</span>: <span class="s">"Invoice OW-2310 for PO-5001, $8,180"</span> } ] } } }</pre></div>
+  </div>
+</div></section>
+
+<section class="section section--line" aria-labelledby="uses-title"><div class="wrap">
+  <div class="head"><h2 id="uses-title">Five ways to put it to work</h2>
+    <p class="lede">Each one with a real case from the demo store, what always waits for a person, and how to start.</p></div>
   <ul class="use-list">
-<li><a href="/use-cases/ecommerce-customer-support/"><span class="avatar" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Customer support for online stores</h3><p>Order questions, damaged items, cancellations and refunds, within the limits you set.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/accounts-payable-automation/"><span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Accounts payable and invoice checks</h3><p>3-way matching, duplicate checks and fraud holds before a payment is ever scheduled.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/b2b-lead-qualification/"><span class="avatar" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><div><h3>Wholesale and B2B lead qualification</h3><p>Research, scoring and routing for trade enquiries, with the reply drafted for you.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/safe-ai-rollout/"><span class="avatar" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Rolling out AI safely</h3><p>Shadow mode, trust scores from your reviews, and a circuit breaker that steps agents back down.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-<li><a href="/use-cases/ai-agent-roi/"><span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Measuring ROI and changing the rules</h3><p>Time saved, money protected and pipeline, against AI cost, plus rules you can test before publishing.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
+<li><a href="/use-cases/ecommerce-customer-support/"><span class="avatar avatar--lg" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Customer support for online stores</h3><p>Order questions, damaged items, cancellations and refunds, within the limits you set.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/accounts-payable-automation/"><span class="avatar avatar--lg" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Accounts payable and invoice checks</h3><p>3-way matching, duplicate checks and fraud holds before a payment is ever scheduled.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/b2b-lead-qualification/"><span class="avatar avatar--lg" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><div><h3>Wholesale and B2B lead qualification</h3><p>Research, scoring and routing for trade enquiries, with the reply drafted for you.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/safe-ai-rollout/"><span class="avatar avatar--lg" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Rolling out AI safely</h3><p>Shadow mode, trust scores from your reviews, and a circuit breaker that steps agents back down.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="/use-cases/ai-agent-roi/"><span class="avatar avatar--lg" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Measuring ROI and changing the rules</h3><p>Time saved, money protected and pipeline, against AI cost, plus rules you can test before publishing.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul>
 </div></section>
 
-<section class="run" id="run" aria-labelledby="run-title"><div class="wrap">
-    <div class="beat__note"><h2 id="run-title">Run it on your own inbox</h2>
-      <p class="lede">Open source, on your own computer or server. Try the demo in a minute, then point it at your mail.</p></div>
-    <ol class="run-steps">
-<li><h3>Get the code</h3><p>It&#x27;s one Python project, MIT licensed.</p><div class="cmd"><code>git clone https://github.com/arturbordignon/opspilot.git
+<section class="section dark oss" id="open-source" aria-labelledby="oss-title"><div class="wrap">
+  <div class="head">
+    <h2 id="oss-title">Open source, and yours to run</h2>
+    <p class="lede">The whole thing is one Python project under the MIT license. Run it on a laptop to try it, on your
+      own server to use it, and read every line that touches your money.</p>
+    <dl class="facts">
+      <div><dt>MIT</dt><dd>license, free for any use</dd></div>
+      <div><dt>117</dt><dd>offline tests, on Python 3.11 to 3.13</dd></div>
+      <div><dt>17</dt><dd>scenario evals, graded without an AI judge</dd></div>
+      <div><dt>A2A + MCP</dt><dd>other agents and assistants can work with it</dd></div>
+    </dl>
+    <div class="actions"><a class="btn btn--on-dark" href="https://github.com/arturbordignon/opspilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Star on GitHub</a>
+      <a class="btn btn--ghost-dark" href="https://github.com/arturbordignon/opspilot/blob/main/CONTRIBUTING.md">Contribute</a></div>
+  </div>
+  <div class="terminal" id="start"><div class="terminal__bar"><span></span><span></span><span></span><em>Run it in three steps</em></div>
+    <ol>
+<li><p>Get the code</p><div class="cmd"><code>git clone https://github.com/arturbordignon/opspilot.git
 cd opspilot</code><button class="copy" type="button" data-copy="git clone https://github.com/arturbordignon/opspilot.git
 cd opspilot">Copy</button></div></li>
-<li><h3>Watch the demo, no key needed</h3><p>Two fictional stores, scripted agents, the real dashboard.</p><div class="cmd"><code>uv venv &amp;&amp; uv pip install -e .
+<li><p>Watch the demo, no API key needed</p><div class="cmd"><code>uv venv &amp;&amp; uv pip install -e .
 .venv/bin/opspilot serve --demo</code><button class="copy" type="button" data-copy="uv venv &amp;&amp; uv pip install -e .
 .venv/bin/opspilot serve --demo">Copy</button></div></li>
-<li><h3>Go live with Claude</h3><p>Sign in with <code>ant auth login</code>, or set an API key, then start it.</p><div class="cmd"><code>export ANTHROPIC_API_KEY=your-key
+<li><p>Go live: run <code>ant auth login</code> or set a key</p><div class="cmd"><code>export ANTHROPIC_API_KEY=your-key
 .venv/bin/opspilot serve</code><button class="copy" type="button" data-copy="export ANTHROPIC_API_KEY=your-key
-.venv/bin/opspilot serve">Copy</button></div></li></ol>
-    <div class="run-notes">
-      <p><strong>Free software</strong>MIT licensed. You pay only for AI usage, measured on every case.</p>
-      <p><strong>Your server, your records</strong>Each business keeps its data in its own database file.</p>
-      <p><strong>A spending cap</strong>A daily AI budget per business; it pauses itself when it's reached.</p>
-    </div>
-    <div class="actions"><a class="btn btn--light" href="https://github.com/arturbordignon/opspilot">Get OpsPilot on GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-  </div></section>
-<section class="faq" id="faq" aria-labelledby="faq-title"><div class="wrap"><h2 id="faq-title">Questions people ask</h2><div>
+.venv/bin/opspilot serve">Copy</button></div></li></ol></div>
+</div></section>
+<section class="section section--line faq" id="faq" aria-labelledby="faq-title"><div class="wrap"><h2 id="faq-title">Questions people ask</h2><div>
 <details><summary>What is OpsPilot?</summary><div class="answer"><p>OpsPilot is free, open-source software that runs a team of AI agents on your back-office inbox. A router reads each message and hands it to a support, accounts payable or sales agent, which looks things up, applies your rules and acts. Anything risky waits for a person to approve, edit or reject.</p></div></details>
-<details><summary>Will AI agents replace my team?</summary><div class="answer"><p>OpsPilot is built to take the repetitive steps off your team, not the decisions. Refunds over your limit, every payment and every email to someone outside the company wait for a person. You choose how much each agent may do on its own, and you can turn it back to shadow mode, where it only records what it would do, at any time.</p></div></details>
+<details><summary>Will AI agents replace my team?</summary><div class="answer"><p>OpsPilot is built to take the repetitive steps off your team, not the decisions. Refunds over your limit, every payment and every email to someone outside the company wait for a person. You choose how much each agent may do on its own, and you can put it back in shadow mode, where it only records what it would do, at any time.</p></div></details>
 <details><summary>Can it issue refunds or pay invoices on its own?</summary><div class="answer"><p>Only within limits you set, and those limits are enforced in code, not in the AI&#x27;s instructions, so a message can&#x27;t talk the agent past them. In the default assisted mode, refunds above your limit and all payments wait for sign-off. Changed vendor bank details are always held, whatever the setting.</p></div></details>
 <details><summary>How much does OpsPilot cost?</summary><div class="answer"><p>The software is free under the MIT license. You pay for the AI model it uses (Claude, through Anthropic&#x27;s API). OpsPilot measures that cost on every case and pauses itself when a daily budget you set is reached.</p></div></details>
-<details><summary>Does it work with Shopify, QuickBooks or Zendesk?</summary><div class="answer"><p>Not out of the box yet. Today messages reach OpsPilot by email files dropped in a folder, through its dashboard, or from other software over the A2A protocol, and it ships with its own helpdesk, purchasing and CRM records. Connectors for Shopify, QuickBooks, Xero, Zendesk and HubSpot are on the roadmap.</p></div></details>
+<details><summary>Does it work with Shopify, QuickBooks or Zendesk?</summary><div class="answer"><p>Not out of the box yet. Today messages reach OpsPilot as email files dropped in a folder, through its dashboard, or from other software over the A2A protocol, and it ships with its own helpdesk, purchasing and CRM records. Connectors for Shopify, QuickBooks, Xero, Zendesk and HubSpot are on the roadmap.</p></div></details>
 <details><summary>Where does my data go?</summary><div class="answer"><p>OpsPilot runs on your own computer or server, and each business keeps its records in its own database file. To decide what to do, the agents send the message and the relevant records to the AI model provider you configure, Anthropic by default.</p></div></details>
 <details><summary>What if an email tries to trick the agent?</summary><div class="answer"><p>Messages from outside are treated as untrusted text: they&#x27;re wrapped so they can&#x27;t pose as instructions, and the limits on money and outside emails are checked in code whatever the message says. OpsPilot&#x27;s test suite includes a fake urgent system notice to make sure the agent ignores it.</p></div></details>
 <details><summary>Which AI model does it use?</summary><div class="answer"><p>Claude Opus 5.5 by default, with adaptive thinking. The model and how hard it thinks are both settings, so you can trade cost for quality and measure the difference with the included scenario tests.</p></div></details></div></div></section>
 
-<section class="close"><div class="wrap">
-  <h2 class="display" data-close-line data-done="That's the job: three calls, all yours.">Three decisions are waiting for you.</h2>
-  <p class="lede" style="color: var(--ink-2)">That's the whole point. The agents do the steps; you make the calls that matter.</p>
-  <div class="actions"><a class="btn btn--primary" href="#run">Run it on your inbox</a><a class="btn btn--line" href="/use-cases/">See the use cases</a></div>
+<section class="cta"><div class="wrap">
+  <h2 class="display">Give the routine work to the agents. Keep the calls.</h2>
+  <p class="lede">Try the demo in a minute, no API key needed.</p>
+  <div class="install"><code><span class="prompt">$ </span>git clone https://github.com/arturbordignon/opspilot.git &amp;&amp; cd opspilot
+<span class="prompt">$ </span>make install &amp;&amp; make public-demo</code><button class="copy" type="button" data-copy="git clone https://github.com/arturbordignon/opspilot.git &amp;&amp; cd opspilot
+make install &amp;&amp; make public-demo">Copy</button></div>
+  <div class="actions center"><a class="btn btn--dark" href="https://github.com/arturbordignon/opspilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Star on GitHub</a><a class="btn btn--line" href="/use-cases/">See the use cases</a></div>
 </div></section>
 </main>
-<div class="mobile-bar" aria-live="polite"><span>0 decisions need you</span><button type="button">Review</button></div>
 <footer class="site-foot">
   <div class="wrap">
     <div>
-      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="currentColor" opacity="0.95"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#8f8fef"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#26266e"/></svg>OpsPilot</a>
+      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="4" fill="#5151cb"/><rect x="9" y="9" width="13" height="13" rx="4" fill="#111116"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="#fff"/></svg>OpsPilot</a>
       <p>Open-source AI agents for the back office, with people in charge of every risky decision.</p>
     </div>
     <div><h2>Use cases</h2>
@@ -397,13 +443,12 @@ cd opspilot">Copy</button></div></li>
 <ul>
       <li><a href="https://github.com/arturbordignon/opspilot">Source code on GitHub</a></li>
       <li><a href="https://github.com/arturbordignon/opspilot#quick-start">Quick start</a></li>
-      <li><a href="https://github.com/arturbordignon/opspilot/blob/main/docs/architecture.md">How it works</a></li>
+      <li><a href="https://github.com/arturbordignon/opspilot/blob/main/docs/architecture.md">Architecture</a></li>
       <li><a href="https://github.com/arturbordignon/opspilot/blob/main/SECURITY.md">Security</a></li>
       <li><a href="https://github.com/arturbordignon/opspilot/blob/main/CONTRIBUTING.md">Contributing</a></li>
     </ul></div>
-    <p class="fine">MIT licensed. Brightline Home Goods, Lumen Coffee Roasters and everyone in the examples
-      are fictional; the cases shown are the product's demo data. OpsPilot is an independent project and
-      uses Claude through Anthropic's API.</p>
+    <p class="fine">MIT licensed. Brightline Home Goods and everyone in the examples are fictional; the cases shown are
+      OpsPilot's demo data. OpsPilot is an independent project and uses Claude through Anthropic's API.</p>
   </div>
 </footer>
 </body>

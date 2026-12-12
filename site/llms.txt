@@ -14,7 +14,8 @@ Key facts:
 - Edits and rejections become lessons the agent reads on every later case.
 - An outcome ledger records time saved, money protected, pipeline created and AI cost per case.
 - Policies are versioned and can be tested on the last 30 days of cases before publishing.
-- Integrations today: mailbox folder, dashboard, A2A v1.0 and an MCP server. Shopify, QuickBooks, Xero, Zendesk and HubSpot connectors are on the roadmap, not built yet.
+- Integrations today: mailbox folder, dashboard, A2A v1.0 and an MCP server with 15 tools. Shopify, QuickBooks, Xero, Zendesk and HubSpot connectors are on the roadmap, not built yet.
+- Quality: 117 offline tests on Python 3.11 to 3.13 and 17 scenario evals graded without an AI judge.
 - Source code: https://github.com/arturbordignon/opspilot
 
 ## Use cases
@@ -28,10 +29,10 @@ Key facts:
 ## Questions
 
 - **What is OpsPilot?** OpsPilot is free, open-source software that runs a team of AI agents on your back-office inbox. A router reads each message and hands it to a support, accounts payable or sales agent, which looks things up, applies your rules and acts. Anything risky waits for a person to approve, edit or reject.
-- **Will AI agents replace my team?** OpsPilot is built to take the repetitive steps off your team, not the decisions. Refunds over your limit, every payment and every email to someone outside the company wait for a person. You choose how much each agent may do on its own, and you can turn it back to shadow mode, where it only records what it would do, at any time.
+- **Will AI agents replace my team?** OpsPilot is built to take the repetitive steps off your team, not the decisions. Refunds over your limit, every payment and every email to someone outside the company wait for a person. You choose how much each agent may do on its own, and you can put it back in shadow mode, where it only records what it would do, at any time.
 - **Can it issue refunds or pay invoices on its own?** Only within limits you set, and those limits are enforced in code, not in the AI's instructions, so a message can't talk the agent past them. In the default assisted mode, refunds above your limit and all payments wait for sign-off. Changed vendor bank details are always held, whatever the setting.
 - **How much does OpsPilot cost?** The software is free under the MIT license. You pay for the AI model it uses (Claude, through Anthropic's API). OpsPilot measures that cost on every case and pauses itself when a daily budget you set is reached.
-- **Does it work with Shopify, QuickBooks or Zendesk?** Not out of the box yet. Today messages reach OpsPilot by email files dropped in a folder, through its dashboard, or from other software over the A2A protocol, and it ships with its own helpdesk, purchasing and CRM records. Connectors for Shopify, QuickBooks, Xero, Zendesk and HubSpot are on the roadmap.
+- **Does it work with Shopify, QuickBooks or Zendesk?** Not out of the box yet. Today messages reach OpsPilot as email files dropped in a folder, through its dashboard, or from other software over the A2A protocol, and it ships with its own helpdesk, purchasing and CRM records. Connectors for Shopify, QuickBooks, Xero, Zendesk and HubSpot are on the roadmap.
 - **Where does my data go?** OpsPilot runs on your own computer or server, and each business keeps its records in its own database file. To decide what to do, the agents send the message and the relevant records to the AI model provider you configure, Anthropic by default.
 - **What if an email tries to trick the agent?** Messages from outside are treated as untrusted text: they're wrapped so they can't pose as instructions, and the limits on money and outside emails are checked in code whatever the message says. OpsPilot's test suite includes a fake urgent system notice to make sure the agent ignores it.
 - **Which AI model does it use?** Claude Opus 5.5 by default, with adaptive thinking. The model and how hard it thinks are both settings, so you can trade cost for quality and measure the difference with the included scenario tests.
