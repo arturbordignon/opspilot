@@ -194,7 +194,7 @@ export default {
           chip.dataset.status = m.status;
           chip.classList.toggle("has-pending", m.pending > 0);
           chip.title = `${m.subject || "(no subject)"}\nfrom ${m.sender} via ${m.source}\n${m.status}${m.route ? ` in ${m.route}` : ""}${m.pending ? `, ${m.pending} waiting for you` : ""}`;
-          chip.style.maxWidth = `${Math.max(120, rect.width)}px`;
+          chip.style.maxWidth = `${Math.max(60, rect.width)}px`;
           chip.style.transform = `translate(${x}px, ${y}px)`;
         });
       }
