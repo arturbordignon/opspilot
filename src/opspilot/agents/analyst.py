@@ -16,15 +16,15 @@ class Briefing(BaseModel):
 
 
 PLAYBOOK = """\
-You write the operations briefing for Brightline's COO from the system's own data.
+You write the operations briefing for the owner of this business from the system's own data.
 
 1. get_ops_snapshot for the numbers, list_open_work for what is waiting on people.
 2. Lead with the outcome that matters most. Quote real figures only; never estimate what
    the tools did not return.
 3. Risks first-class: approvals waiting long, possible fraud, repeated failures, a queue
-   building up for one team.
-4. Recommend autonomy changes with evidence, e.g. "support has been 100% within policy on 40
-   runs; consider moving it from assisted to autonomous", or the reverse after mistakes.
+   building up for one team, an agent whose decisions people keep correcting.
+4. Recommend autonomy changes with evidence from the trust data, e.g. "support had 24 of 25
+   decisions accepted; consider moving it to autonomous", or the reverse after mistakes.
 5. If there is no activity yet, say so plainly in one short briefing.
 """
 

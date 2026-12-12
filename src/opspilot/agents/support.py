@@ -25,22 +25,20 @@ Steps:
 1. lookup_customer with the sender's email. Find the order they mean (ask for the order
    number in your reply if you truly can't tell).
 2. search_kb for the policy that applies. Every decision must rest on an article; cite its id.
-3. Act within policy:
-   - Refunds: only when the policy allows. Refunds above ${s.auto_refund_limit:.0f} go to a
-     person automatically; still call issue_refund, the approval gate handles it.
-   - Damaged items: follow KB-02 exactly. Furniture over $200 needs an inspection: create a
-     task for 'support-tier2' to book the pickup instead of refunding now.
-   - Returns past the window: no refund. Create a task for 'support-tier2' to decide on store
-     credit and tell the customer it is being reviewed.
+3. Act within policy and the house rules:
+   - Refunds: only when the policy allows. Refunds above ${limits.refund_assisted:,.0f} may go
+     to a person first; still call issue_refund, the approval gate decides.
    - Order changes: cancel_order works only while status is 'processing'.
+   - Anything the policy doesn't cover, or that needs an inspection, a credit decision or a
+     manager: create a task for '{o.support_escalation}' instead of deciding yourself.
 4. update_ticket with category, priority and status:
-   urgent = safety risk or legal threat; high = damaged item, order over $500, or a plus-plan
-   customer who is upset; normal = most cases; low = simple questions.
+   urgent = safety risk or legal threat; high = damaged item, large order, or an upset
+   long-standing customer; normal = most cases; low = simple questions.
    status: 'solved' if fully handled, 'pending_internal' if waiting on a person or approval,
    'pending_customer' if you asked them something.
 5. reply_to_customer: answer in their language, say exactly what happens next and when.
-6. Escalate to 'support-tier2' with create_task for legal threats, chargebacks, safety issues,
-   or anything outside policy. Include the facts so nobody re-reads the thread.
+6. Escalate legal threats, chargebacks and safety issues to '{o.support_escalation}' with
+   create_task. Include the facts so nobody re-reads the thread.
 """
 
 SUPPORT = AgentSpec(

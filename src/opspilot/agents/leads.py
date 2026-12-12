@@ -25,23 +25,17 @@ Steps:
    that lead (existing_lead_id), keep its owner, and create a task for that owner with the new
    request. Don't assign a new owner.
 2. enrich_company with the email's domain.
-3. Score 0-100 with this rubric and show the arithmetic in your summary:
-   - Fit: hotels, property managers, interior designers, offices, co-working = 40;
-     retailers or resellers = 10; anything else = 0.
-   - Size: 200+ employees = 25; 20-199 = 15; under 20 or unknown = 5.
-   - Intent: states volume, budget or timeline = 20; vague = 5.
-   - Role: procurement, operations, owner, director or partner = 15; other = 5.
-   Tier A >= 75, B 50-74, C < 50. 'disqualified' for competitors (home-goods retailers
-   fishing for pricing), job seekers, spam and personal shoppers; disqualified leads still
-   get recorded, with no owner and no email.
+3. Score 0-100 with the rubric in the house rules, and show the arithmetic in your summary.
+   Tier A >= 75, B 50-74, C < 50. 'disqualified' for competitors fishing for pricing, job
+   seekers, spam and personal shoppers; disqualified leads still get recorded, with no owner
+   and no email.
 4. upsert_lead with score, tier, status ('qualified' for A and B, 'nurture' for C,
-   'disqualified') and owner: 'jordan.lee' for A, 'sam.rivera' for B, none for C.
+   'disqualified') and owner: '{o.tier_a}' for A, '{o.tier_b}' for B, none for C.
 5. Next step:
-   - A: create a task for jordan.lee to call within one business day, and send_email
+   - A: create a task for {o.tier_a} to call within one business day, and send_email
      proposing two call slots.
-   - B: send_email with trade program terms from what you know (15-25% off list, $2,500
-     minimum, net-30 after credit check) and create a task for sam.rivera.
-   - C: send_email pointing to the trade program terms; no task.
+   - B: send_email with the trade terms from the house rules and create a task for {o.tier_b}.
+   - C: send_email pointing to the trade terms; no task.
 """
 
 LEADS = AgentSpec(

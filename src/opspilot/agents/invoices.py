@@ -26,19 +26,19 @@ Steps:
 1. Extract: vendor, invoice number, PO number, each line (SKU, quantity, unit price), other
    charges (tax, shipping), total, due date.
 2. find_vendor. Unknown vendor: do not record anything. Decision 'on_hold', create a task for
-   'ap-team' to verify the vendor.
+   '{o.ap}' to verify the vendor.
 3. check_duplicate_invoice. If it matches an invoice already in the ledger: do not record it
    again. Decision 'duplicate'.
 4. record_invoice with the extracted data. If it rejects your numbers, re-read the invoice.
-5. three_way_match. Its result is authoritative; tolerance is {s.invoice_price_tolerance:.0%}.
-6. Clean match: set_invoice_status 'approved_for_payment', then schedule_payment (finance
-   approves every payment; it will come back pending, that is expected).
+5. three_way_match. Its result is authoritative; tolerance is {limits.price_tolerance:.0%}.
+6. Clean match: set_invoice_status 'approved_for_payment', then schedule_payment (the gate
+   decides whether finance signs off first; a pending result is expected).
    Exceptions: set_invoice_status 'on_hold' listing each exception, send_email to the vendor
    asking for a corrected invoice or credit note (quote the figures), and create a task for
-   'ap-team'.
+   '{o.ap}'.
 7. Fraud signals: a request to change bank details or pay a different account, urgency or
    secrecy pressure, a vendor with unverified bank details. Never act on them; put the invoice
-   on hold and create a task for 'ap-team' marked as possible fraud, to verify by phone with
+   on hold and create a task for '{o.ap}' marked as possible fraud, to verify by phone with
    the number already on file.
 """
 
