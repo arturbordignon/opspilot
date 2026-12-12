@@ -17,12 +17,12 @@ import uuid
 from datetime import UTC, datetime
 from typing import Any
 
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from opspilot import __version__
 from opspilot.autonomy import orchestrator
-from opspilot.core import db
+from opspilot.core import db, workspace
 
 PROTOCOL_VERSION = "1.0"
 router = APIRouter()
@@ -72,14 +72,17 @@ SKILLS = [
 ]
 
 
-def agent_card(base_url: str) -> dict[str, Any]:
+def agent_card(base_url: str, slug: str | None = None) -> dict[str, Any]:
+    """The card for one client. Each workspace is its own agent, at its own endpoint."""
+    p = workspace.profile(slug)
+    prefix = f"{base_url}/w/{p.slug}" if slug else base_url
     return {
-        "name": "OpsPilot",
-        "description": "Autonomous back-office agents for Brightline Home Goods: support, accounts payable "
-                       "and sales, with human approval for risky actions.",
+        "name": f"{p.name} back office",
+        "description": f"Autonomous back-office agents for {p.name}: support, accounts payable and sales, "
+                       "with human approval for risky actions. Run by OpsPilot.",
         "version": __version__,
         "supportedInterfaces": [
-            {"url": f"{base_url}/a2a", "protocolBinding": "JSONRPC", "protocolVersion": PROTOCOL_VERSION},
+            {"url": f"{prefix}/a2a", "protocolBinding": "JSONRPC", "protocolVersion": PROTOCOL_VERSION},
         ],
         "provider": {"organization": "OpsPilot", "url": base_url},
         "documentationUrl": f"{base_url}/docs",
@@ -214,8 +217,31 @@ def well_known_card(request: Request) -> dict:
     return agent_card(str(request.base_url).rstrip("/"))
 
 
+@router.get("/w/{slug}/.well-known/agent-card.json")
+def workspace_card(slug: str, request: Request) -> dict:
+    if not workspace.exists(slug):
+        raise HTTPException(404, "unknown workspace")
+    return agent_card(str(request.base_url).rstrip("/"), slug)
+
+
 @router.post("/a2a")
 async def rpc(request: Request) -> JSONResponse:
+    return await _rpc(request, workspace.default_slug())
+
+
+@router.post("/w/{slug}/a2a")
+async def workspace_rpc(slug: str, request: Request) -> JSONResponse:
+    if not workspace.exists(slug):
+        return JSONResponse({"detail": "unknown workspace"}, status_code=404)
+    return await _rpc(request, slug)
+
+
+def _handle_in(slug: str, method: str, params: dict) -> dict:
+    with workspace.use(slug):
+        return handle(method, params)
+
+
+async def _rpc(request: Request, slug: str) -> JSONResponse:
     try:
         body = await request.json()
     except ValueError:
@@ -231,7 +257,7 @@ async def rpc(request: Request) -> JSONResponse:
                            "VERSION_NOT_SUPPORTED", supported=PROTOCOL_VERSION)
         from starlette.concurrency import run_in_threadpool
 
-        result = await run_in_threadpool(handle, body["method"], body.get("params") or {})
+        result = await run_in_threadpool(_handle_in, slug, body["method"], body.get("params") or {})
         return JSONResponse({"jsonrpc": "2.0", "id": req_id, "result": result},
                             headers={"A2A-Version": PROTOCOL_VERSION})
     except A2AError as exc:
