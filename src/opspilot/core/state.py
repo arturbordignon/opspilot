@@ -40,7 +40,7 @@ def set_autonomy(agent: str, level: Autonomy) -> None:
     if agent not in AGENTS_WITH_AUTONOMY or level not in LEVELS:
         raise ValueError(f"invalid autonomy {agent}={level}")
     put(f"autonomy.{agent}", level)
-    events.emit("autonomy", f"{agent} agent set to {level}", agent=agent, level="warning")
+    events.emit("autonomy", f"autonomy set to {level}", agent=agent, level="warning")
 
 
 def autopilot_enabled() -> bool:
@@ -49,7 +49,7 @@ def autopilot_enabled() -> bool:
 
 def set_autopilot(enabled: bool) -> None:
     put("autopilot", enabled)
-    events.emit("autopilot", "Autopilot engaged" if enabled else "Autopilot paused",
+    events.emit("autopilot", "engaged" if enabled else "paused",
                 level="success" if enabled else "warning")
 
 

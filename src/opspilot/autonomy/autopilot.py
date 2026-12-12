@@ -89,7 +89,7 @@ class Autopilot:
         recover()
         self.thread = threading.Thread(target=self._loop, name="autopilot", daemon=True)
         self.thread.start()
-        events.emit("autopilot", "autopilot online", level="success")
+        events.emit("autopilot", "online and watching the inbox", level="success")
 
     def stop(self) -> None:
         self.stop_event.set()
