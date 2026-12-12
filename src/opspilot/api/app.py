@@ -18,7 +18,8 @@ from fastapi.staticfiles import StaticFiles
 from opspilot import __version__
 from opspilot.api.routers import agency, business, governance, operations
 from opspilot.core import db, workspace
-from opspilot.demo.templates import ensure_demo_workspaces
+from opspilot.demo import live
+from opspilot.demo.templates import DEMO_WORKSPACES, ensure_demo_workspaces
 from opspilot.protocols.a2a_server import router as a2a_router
 
 WEB = Path(__file__).resolve().parent.parent / "web"
@@ -31,6 +32,10 @@ async def lifespan(app: FastAPI):
     for slug in workspace.list_slugs():
         with workspace.use(slug):
             db.init_db()  # applies new tables to existing workspaces
+    if live.enabled():
+        ensure_demo_workspaces()
+        for slug in DEMO_WORKSPACES:
+            live.reset(slug)
     app.state.pilot = None
     if os.environ.get("OPSPILOT_AUTOPILOT", "1") != "0":
         from opspilot.autonomy.autopilot import Autopilot

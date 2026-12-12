@@ -8,7 +8,7 @@ import time
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from opspilot import __version__
 from opspilot.agents import AGENTS
@@ -16,7 +16,7 @@ from opspilot.api.deps import Toggle, guard, in_background
 from opspilot.autonomy import missions, orchestrator
 from opspilot.core import approvals, db, events, metrics, narrate, state, tracing, workspace
 from opspilot.core.config import get_settings
-from opspilot.demo import templates
+from opspilot.demo import live, templates
 
 router = APIRouter(prefix="/api", tags=["operations"])
 
@@ -38,7 +38,8 @@ RECORD_TABLES = {
 @router.get("/health")
 def health() -> dict:
     s = get_settings()
-    return {"ok": True, "version": __version__, "model": s.model, "effort": s.effort,
+    return {"ok": True, "version": __version__, "model": "demo-scripted" if live.enabled() else s.model,
+            "effort": s.effort, "demo": live.enabled(),
             "workspace": workspace.current(), "mailbox": str(workspace.mailbox_dir())}
 
 
@@ -83,9 +84,9 @@ def scenarios() -> list[dict]:
 
 
 class Inbound(BaseModel):
-    sender: str
-    subject: str
-    body: str
+    sender: str = Field(max_length=320)
+    subject: str = Field(default="", max_length=300)
+    body: str = Field(max_length=20_000)
 
 
 @router.post("/inbound", status_code=202)

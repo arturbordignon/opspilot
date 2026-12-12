@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from opspilot.api.deps import guard
 from opspilot.core import db, ledger, state, trust, workspace
-from opspilot.demo import templates
+from opspilot.demo import live, templates
 
 router = APIRouter(prefix="/api", tags=["agency"])
 
@@ -37,6 +37,8 @@ class NewClient(BaseModel):
 
 @router.post("/workspaces", status_code=201)
 def create_client(req: NewClient) -> dict:
+    if live.enabled():
+        raise HTTPException(403, "Adding clients is off in the public demo. Run OpsPilot yourself to add your own.")
     profile = guard(templates.create_workspace, req.slug, req.template, name=req.name, industry=req.industry,
                     description=req.description, signoff=req.signoff)
     return profile.model_dump()
