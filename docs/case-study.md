@@ -42,6 +42,9 @@ The fourth is the one that earns trust, so it shapes the rollout.
 
 ## Rollout: earn autonomy, don't assume it
 
+Every new client in OpsPilot starts this way: a blank workspace puts all agents in shadow
+mode, and the trust engine computes the exit criteria below from the review history.
+
 | Week | Level | What happens | Exit criterion |
 |---|---|---|---|
 | 2 | Shadow, all agents | Agents decide and record; people keep doing the work and compare | Agent decision matches the person's on 90% of 100 cases |
@@ -77,6 +80,7 @@ The autonomy dial on the dashboard is this table, made operable.
 
 ## Handover
 
-The client's ops lead owns three things after week 6: the approval queue, the autonomy dial
-and the policy limits in `.env`. Engineering owns the tools and the eval set. The weekly
-briefing is the single report everyone reads.
+The client's ops lead owns three things after week 6: the review queue, the autonomy dial and
+the policy (limits and house rules, edited in the Policy studio, simulated before publishing).
+Engineering owns the tools and the eval set, which grows from the lessons reviewers create.
+The weekly briefing and the monthly outcome statement are the two reports everyone reads.
