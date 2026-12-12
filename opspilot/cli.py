@@ -1,4 +1,4 @@
-"""Command line: `opspilot init | serve | run | eval | approvals | approve | reject`."""
+"""Command line. Run `opspilot --help` for the list of commands."""
 
 from __future__ import annotations
 
@@ -29,6 +29,18 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("eval", help="run the scenario evals against the live model")
     p.add_argument("--only", nargs="*", help="case ids to run")
     p.add_argument("--workers", type=int, default=4)
+
+    sub.add_parser("autopilot", help="run the autonomous worker headless (no web UI)")
+    sub.add_parser("mcp", help="run the MCP server on stdio (needs the 'mcp' extra)")
+
+    p = sub.add_parser("mission", help="run a scheduled mission now")
+    p.add_argument("name")
+
+    p = sub.add_parser("a2a", help="talk to any A2A v1.0 agent")
+    p.add_argument("action", choices=["card", "send"])
+    p.add_argument("url", help="agent base URL, e.g. http://localhost:8000")
+    p.add_argument("text", nargs="?", default="")
+    p.add_argument("--sender", default="")
 
     sub.add_parser("approvals", help="list pending approvals")
     for name in ("approve", "reject"):
@@ -75,6 +87,40 @@ def main(argv: list[str] | None = None) -> int:
         summary = run(args.only, args.workers)
         print(to_markdown(summary))
         return 0 if summary["passed"] == summary["total"] else 1
+    elif args.cmd == "autopilot":
+        import time
+
+        from .autopilot import Autopilot
+
+        db.init_db()
+        pilot = Autopilot()
+        pilot.start()
+        print("Autopilot running. Ctrl+C to stop.")
+        try:
+            while True:
+                time.sleep(1)
+        except KeyboardInterrupt:
+            pilot.stop()
+    elif args.cmd == "mcp":
+        from .mcp_server import main as mcp_main
+
+        mcp_main()
+    elif args.cmd == "mission":
+        from . import missions
+
+        db.init_db()
+        if args.name not in missions.MISSIONS:
+            parser.error(f"unknown mission; choose from {', '.join(missions.MISSIONS)}")
+        print(missions.run(args.name))
+    elif args.cmd == "a2a":
+        from . import a2a_client
+
+        if args.action == "card":
+            print(json.dumps(a2a_client.fetch_card(args.url), indent=2))
+        else:
+            if not args.text:
+                parser.error("give the message text")
+            print(json.dumps(a2a_client.send_text(args.url, args.text, sender=args.sender), indent=2))
     elif args.cmd == "approvals":
         from . import approvals
 
