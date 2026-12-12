@@ -9,8 +9,8 @@ site/
 ├── use-cases/index.html            use-case hub
 ├── use-cases/<name>/index.html     one page per use case
 ├── 404.html
-├── assets/site.css                 all styles (Tandem colours, Mona Sans and Inter)
-├── assets/site.js                  cases that play on scroll, the decision rail, the autonomy dial
+├── assets/site.css                 all styles (light page, one indigo accent, Mona Sans and Inter)
+├── assets/site.js                  the live app window, approve/edit/reject, copy buttons
 ├── assets/img/                     product screenshots (WebP)
 ├── assets/og/                      share images, 1200 × 630, one per page
 ├── sitemap.xml, robots.txt         for search engines
