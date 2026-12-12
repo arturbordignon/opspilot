@@ -269,6 +269,9 @@ details > summary { cursor: pointer; color: var(--ink-3); font-size: 13.5px; }
   .lane { grid-template-columns: 1fr; }
   #compose { grid-template-columns: 1fr; }
 }
+/* No motion until the first layout has settled: movement should only ever mean a change. */
+body:not(.is-ready) *, body:not(.is-ready) *::before, body:not(.is-ready) *::after { transition: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
