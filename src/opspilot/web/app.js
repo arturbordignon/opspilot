@@ -125,7 +125,7 @@ function levelHelp(level) {
   return {
     shadow: "Decides and writes down what it would do. Nothing is executed.",
     assisted: `Acts within policy. Refunds over ${money(l.refund, 0)}, payments and outside email wait for you.`,
-    autonomous: `Acts up to ${money(l.autonomous_refund, 0)} refunds and ${money(l.autonomous_pay, 0)} payments. Fraud signals still wait for you.`,
+    autonomous: `Acts up to ${money(l.autonomous_refund, 0)} refunds and ${money(l.autonomous_pay, 0)} payments. Unverified vendors still wait for you.`,
   }[level];
 }
 
@@ -475,11 +475,11 @@ function refreshSoon(delay = 350) {
 (async function init() {
   app.health = await api("/api/health").catch(() => null);
   buildLanes();
+  startFeed().catch(console.error);
   await Promise.all([loadScenarios(), LOADERS.floor()]).catch(console.error);
   await document.fonts?.ready;
   placeChips();
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("is-ready")));
-  startFeed().catch(console.error);
   setInterval(() => refreshSoon(0), 5000);
   // Deep links: #runs/12, #schedule, #connect ...
   const [view, id] = location.hash.slice(1).split("/");
