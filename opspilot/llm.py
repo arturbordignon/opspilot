@@ -99,7 +99,7 @@ class ScriptedLLM:
     """Replays a fixed list of turns. Each turn is {"text": str, "tools": [(name, input), ...]}."""
 
     turns: list[dict[str, Any]]
-    model: str = "scripted"
+    model: str = "scripted-offline"
     calls: list[list[dict[str, Any]]] = field(default_factory=list)
     _ids: itertools.count = field(default_factory=itertools.count)
 
@@ -119,8 +119,8 @@ class ScriptedLLM:
             tool_calls=calls,
             stop_reason=turn.get("stop_reason", "tool_use" if calls else "end_turn"),
             model=self.model,
-            input_tokens=turn.get("input_tokens", 1000),
-            output_tokens=turn.get("output_tokens", 100),
+            input_tokens=turn.get("input_tokens", 0),
+            output_tokens=turn.get("output_tokens", 0),
         )
 
 
