@@ -1,7 +1,7 @@
 // Trust and lessons: how much each agent has earned, the evidence, and what people taught it.
 import { get, post, put } from "../lib/api.js";
 import { fill, h } from "../lib/dom.js";
-import { AGENT_TITLES, ago, LEVEL_TITLES, LEVELS, pct } from "../lib/format.js";
+import { AGENT_TITLES, ago, LEVEL_TITLES, LEVELS, pct, plural } from "../lib/format.js";
 import { badge, drawer, emptyState, field, meter, segmented, toast, toggle } from "../components/ui.js";
 
 const SOURCE_TITLES = { edit: "Edited before approval", rejection: "Rejected", shadow: "Shadow disagreement", manual: "Written by a person" };
@@ -34,7 +34,7 @@ export default {
           h("div", {}, h("span", {}, "Edited"), h("strong", {}, t.edited)),
           h("div", {}, h("span", {}, "Corrected"), h("strong", {}, t.corrected))),
         h("p", { class: "muted", style: { fontSize: "var(--text-sm)" } },
-          `Acceptance ${pct(t.acceptance)}, run failures ${pct(t.failure_rate)} over ${t.runs} runs in 30 days.`),
+          `Acceptance ${pct(t.acceptance)}, run failures ${pct(t.failure_rate)} over ${plural(t.runs, "run")} in 30 days.`),
         t.breaker ? h("div", { class: "callout callout--danger" }, h("strong", {}, "Circuit breaker: "),
           `moved from ${t.breaker.from} to ${t.breaker.to} because ${t.breaker.reason}.`) : null,
         t.recommendation

@@ -60,8 +60,9 @@ def _recommend(level: str, acceptance: float | None, reviewed: int, failure_rate
     target = ladder[ladder.index(level) + 1]
     need = MIN_DECISIONS[target]
     if reviewed < need:
+        left = need - reviewed
         return {"recommendation": None,
-                "reason": f"{need - reviewed} more reviewed decision(s) before it can move to {target}."}
+                "reason": f"{left} more reviewed decision{'s' if left != 1 else ''} before it can move to {target}."}
     if acceptance >= PROMOTE_AT[target] and failure_rate < 0.05:
         return {"recommendation": target,
                 "reason": f"{acceptance:.0%} of {reviewed} decisions accepted and {failure_rate:.0%} failures."}
