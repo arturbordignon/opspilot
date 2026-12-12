@@ -1,33 +1,41 @@
-/* Glaze: base element styles. */
+/* Andon: base elements and the browser surfaces nobody draws (selection, caret, scrollbars). */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { background: var(--bg); }
+html { background: var(--bg); scrollbar-color: var(--border-strong) transparent; }
 body {
   margin: 0;
   color: var(--text);
   font: var(--weight-regular) var(--text-md) / var(--leading-normal) var(--font-sans);
+  font-stretch: var(--width-text);
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
-  font-feature-settings: "ss01";
+  caret-color: var(--accent);
 }
 
-h1, h2, h3, h4 { margin: 0; letter-spacing: var(--tracking-tight); line-height: var(--leading-tight); }
-h1 { font-size: var(--text-3xl); font-weight: var(--weight-semibold); }
-h2 { font-size: var(--text-xl); font-weight: var(--weight-semibold); }
-h3 { font-size: var(--text-lg); font-weight: var(--weight-semibold); }
-h4 { font-size: var(--text-md); font-weight: var(--weight-semibold); }
-p { margin: 0; }
-a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2, h3, h4 { margin: 0; letter-spacing: var(--tracking-tight); line-height: var(--leading-tight); text-wrap: balance; }
+h1 { font-size: var(--text-2xl); font-weight: var(--weight-heavy); font-stretch: var(--width-signage); letter-spacing: -0.01em; }
+h2 { font-size: var(--text-xl); font-weight: var(--weight-bold); }
+h3 { font-size: var(--text-lg); font-weight: var(--weight-bold); }
+h4 { font-size: var(--text-md); font-weight: var(--weight-bold); }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 a:hover { color: var(--accent-hover); }
-button, input, textarea, select { font: inherit; color: inherit; }
+button, input, textarea, select { font: inherit; font-stretch: inherit; color: inherit; }
 button { cursor: pointer; }
 code, pre { font-family: var(--font-mono); }
 pre {
-  font-size: var(--text-xs); line-height: 1.55; margin: 0;
+  font-size: var(--text-xs); line-height: 1.6; margin: 0;
   background: var(--surface-sunken); color: var(--text); border-radius: var(--radius-sm);
   padding: var(--space-3); overflow: auto; max-height: 300px; white-space: pre-wrap; word-break: break-word;
 }
 hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-6) 0; }
-::selection { background: var(--accent-soft); }
+::selection { background: var(--lamp-amber-300); color: var(--graphite-950); }
+::placeholder { color: var(--text-subtle); opacity: 1; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: var(--radius-pill); border: 2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--text-subtle); }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
 
@@ -35,6 +43,9 @@ hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-6) 0; }
 .muted { color: var(--text-muted); }
 .subtle { color: var(--text-subtle); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Signage voice: condensed, heavy, upper case. Used only on the board and station plates. */
+.signage { font-stretch: var(--width-signage); font-weight: var(--weight-heavy); text-transform: uppercase; letter-spacing: var(--tracking-signage); }
 
 /* No motion until the first layout has settled: movement should only ever mean a change. */
 body:not(.is-ready) *, body:not(.is-ready) *::before, body:not(.is-ready) *::after { transition: none !important; }
