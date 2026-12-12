@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Glaze, the OpsPilot design system</title>
+  <title>Andon, the OpsPilot design system</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/tokens.css">
   <link rel="stylesheet" href="/static/css/base.css">
   <link rel="stylesheet" href="/static/css/components.css">
@@ -25,8 +25,8 @@
     .swatch code { color: var(--text-subtle); }
     .scale-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
     .scale-row code { font-size: var(--text-xs); color: var(--text-subtle); }
-    .space-bar { height: 14px; background: var(--accent); border-radius: 3px; }
-    .radius-box { width: 88px; height: 64px; background: var(--accent-soft); border: 1.5px solid var(--accent); }
+    .space-bar { height: 14px; background: var(--lamp-amber-500); border-radius: 2px; }
+    .radius-box { width: 88px; height: 64px; background: var(--surface-sunken); border: 2px solid var(--text); }
     .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-5); align-items: start; }
     .rules li { margin-bottom: var(--space-2); }
   </style>
@@ -39,28 +39,36 @@
   <div class="guide">
     <header>
       <div class="row row--between">
-        <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 4 A12 12 0 0 1 16 28 Z" fill="currentColor"/></svg><span>Glaze</span></a>
+        <a class="brand" href="/" style="color: var(--text)"><span class="brand__mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand__name">Andon</span></a>
         <button class="btn btn--secondary btn--sm" id="theme" type="button">Switch theme</button>
       </div>
-      <h1>The OpsPilot design system</h1>
-      <p>Cobalt glaze on porcelain, taken from the ceramics the demo client sells, and a night glaze for the dark.
-        Two layers of tokens (primitives, then roles), one typeface, and components that only ever use roles, so both themes come free.</p>
+      <h1 style="font-size: var(--text-3xl)">The OpsPilot design system</h1>
+      <p>Toyota's jidoka, "automation with a human touch": agents run the line, and when anything is abnormal the
+        station's lamp turns amber and a person steps in. Graphite hardware, a concrete floor, lamps whose colours each
+        have one job, and one typeface whose width does the work.</p>
     </header>
 
     <section>
       <h2>Principles</h2>
       <ul class="rules">
-        <li><strong>Movement means change.</strong> Nothing animates for decoration. A message moves across the floor because its state changed; a dial slides because autonomy changed.</li>
-        <li><strong>Numbers live in sentences.</strong> The headline of a view is a sentence with its numbers in bold, not a row of big-number cards.</li>
-        <li><strong>Status has one colour each.</strong> Cobalt is the system acting, ochre is waiting on a person, celadon is done, oxblood is wrong.</li>
-        <li><strong>Autonomy is visible.</strong> Shadow, assisted and autonomous each tint their lane, so the floor shows how much freedom every team has.</li>
+        <li><strong>The lamp is the atom.</strong> State is a small lit square: green running, amber needs a person, red stopped, blue a person acting, dark idle. Nothing else gets those colours.</li>
+        <li><strong>The board is hardware.</strong> The rail and the andon board are graphite in both themes; the work around them changes with the light.</li>
+        <li><strong>Width does the work.</strong> Archivo condensed and heavy for signage and counters, normal width for everything you read.</li>
+        <li><strong>Movement means change.</strong> A token moves because its message moved; a lamp swings when a cord is pulled. No decoration.</li>
         <li><strong>Untrusted text stays text.</strong> Content from outside senders is never rendered as markup.</li>
       </ul>
     </section>
 
     <section>
+      <h2>Lamps</h2>
+      <div class="board" style="padding: var(--space-5)">
+        <div class="board__legend" style="font-size: var(--text-sm)" id="lamps"></div>
+      </div>
+    </section>
+
+    <section>
       <h2>Colour roles</h2>
-      <p>Components use these roles. Each has a light and a night value.</p>
+      <p>Components use these roles. Each has a day-shift and a night-shift value.</p>
       <div class="swatches" id="roles"></div>
       <h3>Primitives</h3>
       <div class="swatches" id="primitives"></div>
@@ -68,7 +76,7 @@
 
     <section>
       <h2>Type</h2>
-      <p>Familjen Grotesk at a 1.2 modular scale from 15px. JetBrains Mono only where content is literally code or JSON.</p>
+      <p>Archivo, one variable family. Width 62 to 72% and weight 800 for signage and counters; 100% for text. JetBrains Mono only where content is literally code or JSON.</p>
       <div id="type"></div>
     </section>
 

@@ -1,16 +1,16 @@
-// Renders the Glaze style guide from the live CSS tokens, using the real components.
+// Renders the Andon style guide from the live CSS tokens, using the real components.
 import { $, fill, h } from "./lib/dom.js";
 import { badge, emptyState, field, kv, meter, monogram, segmented, table, toast, toggle } from "./components/ui.js";
 
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 const ROLES = ["--bg", "--surface", "--surface-raised", "--surface-sunken", "--border", "--border-strong", "--text", "--text-muted",
-  "--text-subtle", "--accent", "--accent-hover", "--accent-soft", "--success", "--success-soft", "--warning", "--warning-soft",
-  "--danger", "--danger-soft", "--level-shadow", "--level-assisted", "--level-autonomous"];
-const PRIMITIVES = ["cobalt-100", "cobalt-300", "cobalt-500", "cobalt-700", "cobalt-900", "ink-300", "ink-500", "ink-700",
-  "porcelain-50", "porcelain-200", "celadon-200", "celadon-500", "ochre-100", "ochre-500", "oxblood-100", "oxblood-500",
-  "night-900", "night-800", "night-600"].map((n) => `--${n}`);
-const TYPE = [["--text-4xl", "Display, rarely"], ["--text-3xl", "Page title"], ["--text-2xl", "Ledger sentence"], ["--text-xl", "Section title"],
+  "--text-subtle", "--accent", "--accent-soft", "--rail-bg", "--board-bg", "--board-tile", "--lamp-run", "--lamp-wait", "--lamp-stop",
+  "--lamp-off", "--success-soft", "--warning-soft", "--danger-soft"];
+const PRIMITIVES = ["graphite-950", "graphite-900", "graphite-800", "graphite-600", "graphite-400", "graphite-200",
+  "concrete-0", "concrete-50", "concrete-100", "concrete-200", "lamp-green-500", "lamp-green-300", "lamp-amber-500", "lamp-amber-300",
+  "lamp-red-500", "lamp-red-300", "signal-blue-500", "signal-blue-300"].map((n) => `--${n}`);
+const TYPE = [["--text-numeral", "Station counter"], ["--text-3xl", "Display"], ["--text-2xl", "Report sentence"], ["--text-xl", "Section title"],
   ["--text-lg", "Card title"], ["--text-md", "Body"], ["--text-sm", "Secondary text"], ["--text-xs", "Labels and meta"]];
 const SPACE = ["--space-1", "--space-2", "--space-3", "--space-4", "--space-5", "--space-6", "--space-8", "--space-10", "--space-12"];
 const RADII = ["--radius-sm", "--radius-md", "--radius-lg", "--radius-xl"];
@@ -23,11 +23,14 @@ function swatch(name) {
 }
 
 function render() {
+  fill($("#lamps"), [["run", "Running"], ["wait", "Needs a person"], ["stop", "Stopped"], ["act", "A person acting"], ["off", "Idle"]]
+    .map(([state, text]) => h("span", {}, h("span", { class: "lamp", "data-state": state, style: { width: "16px", height: "16px" } }), text)));
   fill($("#roles"), ROLES.map(swatch));
   fill($("#primitives"), PRIMITIVES.map(swatch));
   fill($("#type"), TYPE.map(([token, use]) => h("div", { class: "scale-row" },
     h("code", {}, `${token.replace("--", "")} ${Math.round(parseFloat(css(token)) * 16)}px`),
-    h("span", { style: { fontSize: `var(${token})`, lineHeight: 1.2 } }, `${use}: Refund held for a person`))));
+    h("span", { style: { fontSize: `var(${token})`, lineHeight: 1.1, fontStretch: token === "--text-numeral" ? "62%" : null,
+      fontWeight: token === "--text-numeral" ? 800 : null } }, token === "--text-numeral" ? "97" : `${use}: refund held for a person`))));
   fill($("#space"), SPACE.map((t) => h("div", { class: "scale-row" }, h("code", {}, `${t.replace("--", "")} ${css(t)}`),
     h("div", { class: "space-bar", style: { width: `var(${t})` } }))));
   fill($("#radius"), RADII.map((t) => h("div", { class: "stack", style: { gap: "4px" } },
@@ -79,10 +82,10 @@ function components() {
     [{ key: "outcome", label: "Outcome" }, { key: "count", label: "Count", num: true }, { key: "amount", label: "Amount", num: true }],
     { foot: { outcome: "Total", count: 2, amount: "$9.00" } })),
     demo("Empty state", emptyState("Nothing needs you.", "Risky actions appear here before they happen.")),
-    demo("Floor chips", h("div", { style: { position: "relative", height: "112px" } },
-      h("span", { class: "chip", "data-status": "working", style: { transform: "translate(0, 0)" } }, h("span", { class: "chip__dot" }), h("span", { class: "chip__label" }, "Working")),
-      h("span", { class: "chip has-pending", style: { transform: "translate(0, 38px)" } }, h("span", { class: "chip__dot" }), h("span", { class: "chip__label" }, "Waiting for you")),
-      h("span", { class: "chip", "data-status": "completed", style: { transform: "translate(0, 76px)" } }, h("span", { class: "chip__dot" }), h("span", { class: "chip__label" }, "Done")))));
+    demo("Line tokens", h("div", { style: { position: "relative", height: "128px", background: "var(--board-bg)", borderRadius: "var(--radius-md)", padding: "8px" } },
+      h("span", { class: "chip", "data-status": "working", style: { transform: "translate(10px, 10px)" } }, h("span", { class: "chip__dot" }), h("span", { class: "chip__label" }, "Working")),
+      h("span", { class: "chip has-pending", style: { transform: "translate(10px, 48px)" } }, h("span", { class: "chip__dot" }), h("span", { class: "chip__label" }, "Waiting for you")),
+      h("span", { class: "chip", "data-status": "completed", style: { transform: "translate(10px, 86px)" } }, h("span", { class: "chip__dot" }), h("span", { class: "chip__label" }, "Done")))));
 }
 
 $("#theme").addEventListener("click", () => {
