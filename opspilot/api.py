@@ -1,17 +1,21 @@
-"""HTTP API and the operations dashboard."""
+"""HTTP API, live event stream, A2A endpoint and the mission-control dashboard."""
 
 from __future__ import annotations
 
+import asyncio
+import json
+import os
 import threading
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import approvals, db, orchestrator, tracing
+from . import __version__, a2a, approvals, db, events, metrics, missions, orchestrator, state, tracing
+from .agents import AGENTS
 from .config import get_settings
 from .evals import load_cases
 from .tools import ToolError
@@ -29,19 +33,26 @@ RECORD_TABLES = {
     "tasks": "SELECT * FROM tasks ORDER BY id DESC",
     "audit_log": "SELECT * FROM audit_log ORDER BY id DESC LIMIT 200",
 }
-# At most two inbound messages are worked at once, to stay inside API rate limits.
-_workers = threading.BoundedSemaphore(2)
-
+pilot = None
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    global pilot
     db.init_db()
+    if os.environ.get("OPSPILOT_AUTOPILOT", "1") != "0":
+        from .autopilot import Autopilot
+
+        pilot = Autopilot()
+        pilot.start()
     yield
+    if pilot:
+        pilot.stop()
 
 
-app = FastAPI(title="OpsPilot", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="OpsPilot", version=__version__, lifespan=lifespan)
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
+app.include_router(a2a.router)
 
 
 @app.get("/", include_in_schema=False)
@@ -49,12 +60,52 @@ def index() -> FileResponse:
     return FileResponse(STATIC / "index.html")
 
 
+# --- system state -----------------------------------------------------------------
 @app.get("/api/health")
 def health() -> dict:
     s = get_settings()
-    return {"ok": True, "model": s.model, "effort": s.effort, "auto_refund_limit": s.auto_refund_limit}
+    return {"ok": True, "version": __version__, "model": s.model, "effort": s.effort}
 
 
+@app.get("/api/state")
+def get_state() -> dict:
+    return {**state.snapshot(), "worker": pilot.status() if pilot else {"alive": False, "inflight": []}}
+
+
+class Toggle(BaseModel):
+    enabled: bool
+
+
+@app.put("/api/autopilot")
+def put_autopilot(body: Toggle) -> dict:
+    state.set_autopilot(body.enabled)
+    return get_state()
+
+
+class Level(BaseModel):
+    level: str
+
+
+@app.put("/api/autonomy/{agent}")
+def put_autonomy(agent: str, body: Level) -> dict:
+    try:
+        state.set_autonomy(agent, body.level)  # type: ignore[arg-type]
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return get_state()
+
+
+@app.get("/api/agents")
+def list_agents() -> list[dict]:
+    per_agent = metrics.compute()["per_agent"]
+    return [{
+        "name": spec.name, "description": spec.description, "tools": list(spec.tools),
+        "autonomy": state.autonomy(spec.name) if spec.name in state.AGENTS_WITH_AUTONOMY else None,
+        **per_agent.get(spec.name, {"runs": 0, "completed": 0, "touchless": 0}),
+    } for spec in AGENTS.values()]
+
+
+# --- inbox ------------------------------------------------------------------------
 @app.get("/api/scenarios")
 def scenarios() -> list[dict]:
     return [{k: c[k] for k in ("id", "title", "sender", "subject", "body")} for c in load_cases()]
@@ -66,19 +117,11 @@ class Inbound(BaseModel):
     body: str
 
 
-def _work(inbound_id: int) -> None:
-    with _workers:
-        try:
-            orchestrator.process(inbound_id)
-        except Exception as exc:  # noqa: BLE001 - surface any crash on the inbox row
-            db.execute("UPDATE inbound SET status = 'failed', error = ? WHERE id = ?", (str(exc), inbound_id))
-
-
 @app.post("/api/inbound", status_code=202)
 def post_inbound(msg: Inbound) -> dict:
-    inbound_id = orchestrator.submit(msg.sender, msg.subject, msg.body)
-    threading.Thread(target=_work, args=(inbound_id,), daemon=True).start()
-    return {"inbound_id": inbound_id, "status": "queued"}
+    """Queue a message; the autopilot picks it up on its next tick."""
+    return {"inbound_id": orchestrator.submit(msg.sender, msg.subject, msg.body, source="dashboard"),
+            "status": "queued", "autopilot": state.autopilot_enabled()}
 
 
 @app.get("/api/inbound")
@@ -86,6 +129,7 @@ def list_inbound() -> list[dict]:
     return db.query("SELECT * FROM inbound ORDER BY id DESC LIMIT 100")
 
 
+# --- runs and approvals -----------------------------------------------------------
 @app.get("/api/runs")
 def list_runs(agent: str | None = None) -> list[dict]:
     sql = ("SELECT id, parent_id, agent, status, channel, input_tokens, output_tokens, cost_usd, "
@@ -124,6 +168,40 @@ def decide(approval_id: int, action: str, decision: Decision) -> dict:
         raise HTTPException(409, str(exc)) from exc
 
 
+# --- missions and briefings ---------------------------------------------------------
+@app.get("/api/missions")
+def list_missions() -> list[dict]:
+    return missions.list_missions()
+
+
+@app.put("/api/missions/{name}")
+def toggle_mission(name: str, body: Toggle) -> list[dict]:
+    if name not in missions.MISSIONS:
+        raise HTTPException(404, "unknown mission")
+    missions.set_enabled(name, body.enabled)
+    return missions.list_missions()
+
+
+@app.post("/api/missions/{name}/run", status_code=202)
+def run_mission(name: str) -> dict:
+    if name not in missions.MISSIONS:
+        raise HTTPException(404, "unknown mission")
+    threading.Thread(target=missions.run, args=(name,), daemon=True).start()
+    return {"started": name}
+
+
+@app.get("/api/briefing")
+def latest_briefing() -> dict | None:
+    row = db.query_one("SELECT * FROM briefings ORDER BY id DESC LIMIT 1")
+    return {**row, "content": json.loads(row["content"])} if row else None
+
+
+# --- metrics, records, events -------------------------------------------------------
+@app.get("/api/metrics")
+def get_metrics() -> dict:
+    return metrics.compute()
+
+
 @app.get("/api/records/{table}")
 def records(table: str) -> list[dict]:
     if table not in RECORD_TABLES:
@@ -131,54 +209,30 @@ def records(table: str) -> list[dict]:
     return db.query(RECORD_TABLES[table])
 
 
-@app.get("/api/metrics")
-def metrics() -> dict:
-    settings = get_settings()
-    specialist = db.query(
-        "SELECT r.id, r.agent, r.status, r.duration_ms, "
-        "(SELECT COUNT(*) FROM approvals a WHERE a.run_id = r.id) AS approvals, "
-        "(SELECT COUNT(*) FROM steps s WHERE s.run_id = r.id AND s.name = 'create_task') AS handoffs "
-        "FROM runs r WHERE r.agent != 'router'"
-    )
-    completed = [r for r in specialist if r["status"] == "completed"]
-    touchless = [r for r in completed if not r["approvals"] and not r["handoffs"]]
-    # Touchless work saves the full manual time; assisted work (a person still approves or
-    # takes a hand-off) is counted at half.
-    minutes = sum(
-        settings.manual_minutes.get(r["agent"], 0) * (1 if r in touchless else 0.5) for r in completed
-    )
-    totals = db.query_one(
-        "SELECT COUNT(*) AS runs, COALESCE(SUM(cost_usd), 0) AS cost, "
-        "COALESCE(SUM(input_tokens), 0) AS tin, COALESCE(SUM(output_tokens), 0) AS tout FROM runs"
-    )
-    inbound = db.query("SELECT route, status, COUNT(*) AS n FROM inbound GROUP BY route, status")
-    n_inbound = sum(r["n"] for r in inbound)
-    durations = sorted(r["duration_ms"] or 0 for r in completed)
-    return {
-        "inbound": n_inbound,
-        "by_route": _group(inbound, "route"),
-        "by_status": _group(inbound, "status"),
-        "specialist_runs": len(specialist),
-        "completed": len(completed),
-        "failed": sum(r["status"] == "failed" for r in specialist),
-        "touchless_rate": round(len(touchless) / len(completed), 3) if completed else 0,
-        "pending_approvals": db.query_one("SELECT COUNT(*) AS n FROM approvals WHERE status = 'pending'")["n"],
-        "hours_saved": round(minutes / 60, 2),
-        "cost_usd": round(totals["cost"], 4),
-        "cost_per_message": round(totals["cost"] / n_inbound, 4) if n_inbound else 0,
-        "tokens": {"input": totals["tin"], "output": totals["tout"]},
-        "median_ms": durations[len(durations) // 2] if durations else 0,
-    }
+@app.get("/api/events")
+def list_events(after: int = 0, limit: int = 100) -> list[dict]:
+    return events.since(after, limit)
 
 
-def _group(rows: list[dict], key: str) -> dict:
-    out: dict[str, int] = {}
-    for row in rows:
-        out[row[key] or "pending"] = out.get(row[key] or "pending", 0) + row["n"]
-    return out
+@app.get("/api/stream")
+async def stream(request: Request, after: int = 0) -> StreamingResponse:
+    """Server-sent events: the activity feed, pushed as it happens."""
+
+    async def gen():
+        last = after or (events.since(0, 1) or [{"id": 0}])[-1]["id"]
+        yield "retry: 2000\n\n"
+        while not await request.is_disconnected():
+            for event in events.since(last, 50):
+                last = event["id"]
+                yield f"id: {event['id']}\nevent: activity\ndata: {json.dumps(event)}\n\n"
+            yield ": keep-alive\n\n"
+            await asyncio.sleep(1)
+
+    return StreamingResponse(gen(), media_type="text/event-stream", headers={"Cache-Control": "no-cache"})
 
 
 @app.post("/api/reset")
 def reset() -> dict:
     db.init_db(reset=True)
+    events.emit("system", "demo data restored", level="warning")
     return {"reset": True}
