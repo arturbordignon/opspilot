@@ -14,7 +14,9 @@ from typing import Any, Literal
 
 from pydantic import BaseModel
 
+from opspilot.core import policy as policy_store
 from opspilot.core.config import Settings
+from opspilot.core.policy import Policy
 
 
 class ToolError(Exception):
@@ -28,6 +30,7 @@ class ToolContext:
     settings: Settings
     actor: str = "agent"
     autonomy: str = "assisted"  # shadow | assisted | autonomous
+    policy: Policy = field(default_factory=policy_store.active)
 
     @property
     def autonomous(self) -> bool:

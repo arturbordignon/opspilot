@@ -82,7 +82,8 @@ def _refund_precheck(args: IssueRefund, ctx: ToolContext) -> None:
 
 
 def _refund_approval(args: IssueRefund, ctx: ToolContext) -> str | None:
-    limit = ctx.settings.autonomous_refund_limit if ctx.autonomous else ctx.settings.auto_refund_limit
+    limits = ctx.policy.limits
+    limit = limits.refund_autonomous if ctx.autonomous else limits.refund_assisted
     if args.amount > limit:
         return f"Refund of ${args.amount:.2f} is above the ${limit:.0f} {ctx.autonomy} limit."
     return None

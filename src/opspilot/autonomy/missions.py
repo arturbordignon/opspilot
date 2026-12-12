@@ -13,7 +13,7 @@ import time
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from opspilot.core import db, events, state
+from opspilot.core import db, events, policy, state
 from opspilot.core.config import get_settings
 from opspilot.core.llm import LLM, default_llm
 from opspilot.core.tools import ToolContext, ToolError, get_tool
@@ -34,7 +34,7 @@ def sla_watchdog(llm: Callable[[], LLM]) -> str:
     """Tickets left waiting past the SLA get a status update or an escalation."""
     from opspilot.autonomy.orchestrator import run_task
 
-    minutes = get_settings().sla_minutes
+    minutes = policy.active().limits.sla_minutes
     tickets = db.query(
         "SELECT * FROM tickets WHERE status IN ('open', 'pending_internal') AND sla_checked_at IS NULL "
         "AND (julianday('now') - julianday(created_at)) * 1440 > ? ORDER BY id LIMIT 3",
@@ -85,7 +85,7 @@ def lead_followup(llm: Callable[[], LLM]) -> str:
     """Qualified leads with no follow-up after N hours get a nudge from the sales agent."""
     from opspilot.autonomy.orchestrator import run_task
 
-    hours = get_settings().lead_followup_hours
+    hours = policy.active().limits.lead_followup_hours
     leads = db.query(
         "SELECT * FROM leads WHERE status = 'qualified' AND followed_up_at IS NULL "
         "AND (julianday('now') - julianday(created_at)) * 24 > ? ORDER BY score DESC LIMIT 2",

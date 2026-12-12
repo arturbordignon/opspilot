@@ -175,7 +175,7 @@ def match_invoice(invoice_id: int, tolerance: float) -> dict:
     Deterministic: trust its exceptions over your own arithmetic.""",
 )
 def three_way_match(args: ThreeWayMatch, ctx: ToolContext) -> dict:
-    return match_invoice(args.invoice_id, ctx.settings.invoice_price_tolerance)
+    return match_invoice(args.invoice_id, ctx.policy.limits.price_tolerance)
 
 
 class SetInvoiceStatus(BaseModel):
@@ -190,7 +190,7 @@ def set_invoice_status(args: SetInvoiceStatus, ctx: ToolContext) -> dict:
     if not invoice:
         raise ToolError(f"Invoice {args.invoice_id} not found.")
     if args.status == "approved_for_payment":
-        result = match_invoice(args.invoice_id, ctx.settings.invoice_price_tolerance)
+        result = match_invoice(args.invoice_id, ctx.policy.limits.price_tolerance)
         if not result["matched"]:
             raise ToolError("Invoice fails the 3-way match and can't be approved: "
                             + " ".join(result["exceptions"]))
@@ -224,7 +224,7 @@ def _payment_approval(args: SchedulePayment, ctx: ToolContext) -> str | None:
     reasons = []
     if row and not row["bank_verified"]:
         reasons.append(f"{row['name']}'s bank details are not verified; confirm by phone before paying.")
-    limit = ctx.settings.autonomous_pay_limit if ctx.autonomous else ctx.settings.auto_pay_limit
+    limit = ctx.policy.limits.payment_autonomous if ctx.autonomous else ctx.policy.limits.payment_assisted
     if row and row["total"] > limit:
         reasons.append(
             f"Payments above ${limit:,.0f} need finance sign-off ({ctx.autonomy} mode)." if limit
