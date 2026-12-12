@@ -11,10 +11,13 @@ import json
 import os
 import sys
 
+from opspilot import __version__
+
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="opspilot", description="Autonomous back-office agents for agencies.")
     parser.add_argument("-w", "--workspace", help="client workspace slug")
+    parser.add_argument("--version", action="version", version=f"opspilot {__version__}")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("serve", help="run the dashboard, API, A2A endpoints and the autopilot")
