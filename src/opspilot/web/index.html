@@ -3,132 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OpsPilot, Brightline back office</title>
+  <title>OpsPilot</title>
+  <meta name="description" content="Deploy, prove and bill autonomous back-office agents for every client.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/views.css">
+  <script>
+    // Apply the saved theme before first paint.
+    document.documentElement.dataset.theme = localStorage.getItem("opspilot.theme")
+      || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  </script>
 </head>
 <body>
-  <header class="bar">
-    <a class="logo" href="/" aria-label="OpsPilot home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 4 A12 12 0 0 1 16 28 Z" fill="currentColor"/></svg>
-      <span>OpsPilot</span>
-    </a>
-    <span class="client">Brightline Home Goods back office</span>
-    <nav class="views" aria-label="Views">
-      <button class="view-tab is-on" data-view="floor">Floor</button>
-      <button class="view-tab" data-view="runs">Runs</button>
-      <button class="view-tab" data-view="schedule">Schedule</button>
-      <button class="view-tab" data-view="records">Records</button>
-      <button class="view-tab" data-view="connect">Connect</button>
-    </nav>
-    <button class="autopilot" id="autopilot" aria-pressed="false">
-      <span class="lamp" aria-hidden="true"></span>
-      <span class="autopilot-label">Autopilot</span>
-      <span class="autopilot-state" id="autopilot-state">connecting</span>
-    </button>
-  </header>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Client and navigation">
+      <a class="brand" href="#/" aria-label="OpsPilot">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 4 A12 12 0 0 1 16 28 Z" fill="currentColor"/></svg>
+        <span>OpsPilot</span>
+      </a>
 
-  <main>
-    <!-- Floor: the live view of the back office working -->
-    <section class="view is-on" id="view-floor">
-      <p class="ledger" id="ledger">Loading the day so far…</p>
+      <div class="client-switch" id="client-switch"></div>
 
-      <div class="floor" id="floor">
-        <div class="station station-inbox">
-          <h2>Inbox</h2>
-          <p class="station-note" id="inbox-note">Mail, dashboard and A2A</p>
-          <div class="slot" data-slot="inbox"></div>
-        </div>
-        <div class="station station-router">
-          <h2>Router</h2>
-          <p class="station-note">Reads and assigns</p>
-          <div class="slot" data-slot="router"></div>
-          <div class="bins">
-            <div class="bin"><span>Out of scope</span><div class="slot" data-slot="closed"></div></div>
-            <div class="bin bin-failed"><span>Failed</span><div class="slot" data-slot="failed"></div></div>
-          </div>
-        </div>
-        <div class="lanes" id="lanes"></div>
-        <div class="chips" id="chips" aria-live="polite"></div>
+      <nav class="nav" id="nav" aria-label="Views"></nav>
+
+      <div class="sidebar__foot">
+        <button class="link" id="theme-toggle" type="button">Switch to dark</button>
+        <a class="link" href="/styleguide">Glaze design system</a>
+        <a class="link" href="/docs" target="_blank" rel="noopener">API reference</a>
       </div>
+    </aside>
 
-      <div class="lower">
-        <section class="needs" aria-labelledby="needs-title">
-          <div class="section-head">
-            <h2 id="needs-title">Needs you</h2>
-            <p>Agents propose these. Approving runs exactly what you see.</p>
-          </div>
-          <div id="approvals"></div>
-        </section>
-        <section class="feed" aria-labelledby="feed-title">
-          <div class="section-head">
-            <h2 id="feed-title">Activity</h2>
-            <p id="feed-status">Live</p>
-          </div>
-          <ol class="feed-list" id="feed"></ol>
-        </section>
-      </div>
-
-      <section class="compose-wrap" aria-labelledby="compose-title">
-        <details class="compose" id="compose-box">
-          <summary id="compose-title">Write to the inbox</summary>
-          <div class="compose-body">
-            <div class="scenarios" id="scenarios" aria-label="Example messages"></div>
-            <form id="compose">
-              <label>From<input name="sender" required placeholder="name@company.example" autocomplete="off"></label>
-              <label>Subject<input name="subject" placeholder="What it's about" autocomplete="off"></label>
-              <label class="wide">Message<textarea name="body" rows="5" required placeholder="Paste an email, an invoice, an enquiry"></textarea></label>
-              <button type="submit" class="btn btn-primary">Send to inbox</button>
-            </form>
-          </div>
-        </details>
-      </section>
-    </section>
-
-    <!-- Runs: trace explorer -->
-    <section class="view" id="view-runs">
-      <div class="runs-layout">
-        <div class="panel">
-          <div class="section-head"><h2>Agent runs</h2><p>Every run is recorded step by step.</p></div>
-          <div id="runs"></div>
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar__title">
+          <h1 id="view-title">Floor</h1>
+          <p id="view-subtitle"></p>
         </div>
-        <div class="panel trace" id="trace">
-          <p class="empty">Pick a run to see each model call, each tool call, and what it cost.</p>
+        <div class="topbar__actions">
+          <button class="autopilot" id="autopilot" type="button" aria-pressed="false">
+            <span class="autopilot__lamp" aria-hidden="true"></span>
+            <span class="autopilot__label">Autopilot</span>
+            <span class="autopilot__state" id="autopilot-state">connecting</span>
+          </button>
         </div>
-      </div>
-    </section>
-
-    <!-- Schedule: proactive missions and the briefing -->
-    <section class="view" id="view-schedule">
-      <div class="schedule-layout">
-        <div class="panel">
-          <div class="section-head"><h2>Missions</h2><p>Work the system starts on its own.</p></div>
-          <div id="missions"></div>
-        </div>
-        <article class="panel memo" id="briefing">
-          <p class="empty">No briefing yet. Run the ops briefing mission to get one.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Records: the client systems the agents write to -->
-    <section class="view" id="view-records">
-      <div class="panel">
-        <div class="section-head"><h2>Records</h2><p>The systems the agents read and write.</p></div>
-        <div class="record-tabs" id="record-tabs"></div>
-        <div id="records"></div>
-      </div>
-    </section>
-
-    <!-- Connect: A2A, MCP, mailbox -->
-    <section class="view" id="view-connect">
-      <div class="connect-layout" id="connect"></div>
-    </section>
-  </main>
+      </header>
+      <main class="view" id="view" tabindex="-1"></main>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="/static/app.js"></script>
+  <script type="module" src="/static/js/main.js"></script>
 </body>
 </html>
