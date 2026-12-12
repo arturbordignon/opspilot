@@ -238,6 +238,7 @@ and the circuit breaker, lessons, the ledger, A2A and the API:
 │   └── cli.py           the `opspilot` command
 ├── evals/cases.json     scenarios and expected behaviour
 ├── examples/            sample mail, an A2A script, an MCP config
+├── site/                marketing website: landing page and use cases (static HTML)
 ├── tests/               offline test suite
 └── docs/                product, architecture, case study, design system, screenshots
 ```
