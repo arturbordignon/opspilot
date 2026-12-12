@@ -1,8 +1,8 @@
 import pytest
 
-from opspilot import db
+from opspilot.core import db
+from opspilot.core.tools import REGISTRY, ToolError
 from opspilot.integrations import crm, erp, helpdesk
-from opspilot.tools import REGISTRY, ToolError
 
 
 def test_every_tool_has_a_valid_schema():

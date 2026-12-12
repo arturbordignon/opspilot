@@ -2,9 +2,11 @@ import pytest
 from conftest import SUPPORT_OUTCOME, submit_outcome
 from fastapi.testclient import TestClient
 
-from opspilot import api, db, orchestrator
-from opspilot.demo import SCRIPTS
-from opspilot.llm import ScriptedLLM
+from opspilot.api.app import app
+from opspilot.autonomy import orchestrator
+from opspilot.core import db
+from opspilot.core.llm import ScriptedLLM
+from opspilot.demo.replay import SCRIPTS
 
 A2A = {"A2A-Version": "1.0"}
 
@@ -13,7 +15,7 @@ A2A = {"A2A-Version": "1.0"}
 def client(monkeypatch):
     monkeypatch.setattr(orchestrator, "default_llm",
                         lambda: ScriptedLLM([dict(t) for t in SCRIPTS["support-damaged-small"]]))
-    with TestClient(api.app) as c:
+    with TestClient(app) as c:
         yield c
 
 

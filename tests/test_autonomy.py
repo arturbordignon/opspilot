@@ -5,10 +5,11 @@ import time
 import pytest
 from conftest import submit_outcome
 
-from opspilot import db, missions, orchestrator, state
-from opspilot.autopilot import Autopilot, poll_mailbox, read_mail_file, recover
-from opspilot.config import get_settings
-from opspilot.llm import ScriptedLLM
+from opspilot.autonomy import missions, orchestrator
+from opspilot.autonomy.autopilot import Autopilot, poll_mailbox, read_mail_file, recover
+from opspilot.core import db, state
+from opspilot.core.config import get_settings
+from opspilot.core.llm import ScriptedLLM
 
 
 def route_other():

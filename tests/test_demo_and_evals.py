@@ -1,5 +1,5 @@
-from opspilot import db
-from opspilot.demo import run_demo
+from opspilot.core import db
+from opspilot.demo.replay import run_demo
 from opspilot.evals import grade, load_cases
 
 

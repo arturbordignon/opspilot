@@ -1,8 +1,8 @@
 import pytest
 
-from opspilot import db
-from opspilot.config import get_settings
-from opspilot.tools import ToolContext
+from opspilot.core import db
+from opspilot.core.config import get_settings
+from opspilot.core.tools import ToolContext
 
 
 @pytest.fixture(autouse=True)

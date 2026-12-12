@@ -1,10 +1,10 @@
 from conftest import SUPPORT_OUTCOME, submit_outcome
 
-from opspilot import db, state
 from opspilot.agents import AGENTS
-from opspilot.config import Settings
-from opspilot.llm import ScriptedLLM
-from opspilot.runtime import run_agent
+from opspilot.core import db, state
+from opspilot.core.config import Settings
+from opspilot.core.llm import ScriptedLLM
+from opspilot.core.runtime import run_agent
 
 SUPPORT = AGENTS["support"]
 

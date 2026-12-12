@@ -1,7 +1,7 @@
 import pytest
 
-from opspilot import approvals, db, events
-from opspilot.tools import ToolError
+from opspilot.core import approvals, db, events
+from opspilot.core.tools import ToolError
 
 
 def _request_refund(amount=149):

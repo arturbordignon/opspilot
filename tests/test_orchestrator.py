@@ -1,7 +1,8 @@
 from conftest import SUPPORT_OUTCOME, submit_outcome
 
-from opspilot import db, orchestrator
-from opspilot.llm import ScriptedLLM
+from opspilot.autonomy import orchestrator
+from opspilot.core import db
+from opspilot.core.llm import ScriptedLLM
 
 
 def route(name):
