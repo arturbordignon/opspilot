@@ -24,6 +24,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--subject", default="")
     p.add_argument("--body")
 
+    sub.add_parser("demo", help="fill the dashboard with scripted runs (offline, no API key)")
+
     p = sub.add_parser("eval", help="run the scenario evals against the live model")
     p.add_argument("--only", nargs="*", help="case ids to run")
     p.add_argument("--workers", type=int, default=4)
@@ -61,6 +63,12 @@ def main(argv: list[str] | None = None) -> int:
             parser.error("give --scenario, or --sender and --body")
         result = orchestrator.process(orchestrator.submit(sender, subject, body))
         print(json.dumps(result, indent=2, default=str))
+    elif args.cmd == "demo":
+        from .demo import run_demo
+
+        for r in run_demo():
+            print(f"inbound {r['inbound_id']}: {r.get('route')} -> {r['status']}")
+        print("Demo data ready. Pending approvals: `opspilot approvals`, or open the dashboard.")
     elif args.cmd == "eval":
         from .evals import run, to_markdown
 
