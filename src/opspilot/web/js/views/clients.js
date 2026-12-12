@@ -26,7 +26,7 @@ export default {
           { key: "name", label: "Client", render: (c) => h("div", { class: "client-cell" }, monogram(c.name, c.accent),
             h("div", {}, h("strong", {}, c.name), h("small", {}, c.industry))) },
           { key: "health", label: "Health", render: (c) => h("div", { title: c.health_reason }, badge(c.health, HEALTH[c.health] || "neutral")) },
-          { key: "autonomy", label: "Stations", render: (c) => h("span", { class: "lamps", title: Object.entries(c.autonomy).map(([a, l]) => `${a}: ${l}`).join(", ") },
+          { key: "autonomy", label: "Autonomy", render: (c) => h("span", { class: "lamps", title: Object.entries(c.autonomy).map(([a, l]) => `${a}: ${l}`).join(", ") },
             Object.values(c.autonomy).map((level) => h("span", { class: "lamp", "data-state": level === "shadow" ? "off" : level === "autonomous" ? "act" : "run" }))) },
           { key: "autopilot", label: "Autopilot", render: (c) => (c.autopilot ? "on" : "paused") },
           { key: "trust", label: "Trust", num: true, render: (c) => c.trust ?? "–" },
@@ -37,7 +37,7 @@ export default {
           { key: "value_usd", label: "Value", num: true, render: (c) => money(c.value_usd, 0) },
           { key: "pipeline_usd", label: "Pipeline", num: true, render: (c) => moneyShort(c.pipeline_usd) },
           { key: "spent_today", label: "AI today", num: true, render: (c) => `${money(c.spent_today)} / ${money(c.daily_budget, 0)}` },
-        ], { onRow: (c) => go("floor", "", c.slug),
+        ], { onRow: (c) => go("home", "", c.slug),
           foot: { name: "Total", outcomes: t.outcomes, billed_usd: money(t.billed_usd), margin_pct: t.margin_pct == null ? "–" : pct(t.margin_pct),
             value_usd: money(t.value_usd, 0), pipeline_usd: moneyShort(t.pipeline_usd) } })));
 

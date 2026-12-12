@@ -1,13 +1,13 @@
-// Trust and lessons: how much each agent has earned, the evidence, and what people taught it.
+// Agents and trust: how much each agent has earned, the evidence, and what people taught it.
 import { get, post, put } from "../lib/api.js";
 import { fill, h } from "../lib/dom.js";
 import { AGENT_TITLES, ago, LEVEL_TITLES, LEVELS, pct, plural } from "../lib/format.js";
-import { badge, drawer, emptyState, field, meter, segmented, toast, toggle } from "../components/ui.js";
+import { avatar, badge, drawer, emptyState, field, meter, segmented, toast, toggle } from "../components/ui.js";
 
 const SOURCE_TITLES = { edit: "Edited before approval", rejection: "Rejected", shadow: "Shadow disagreement", manual: "Written by a person" };
 
 export default {
-  title: "Trust and lessons",
+  title: "Agents and trust",
   subtitle: () => "Autonomy is earned from evidence and lost automatically",
   async mount(root) {
     const cards = h("div", { class: "grid-3" });
@@ -23,12 +23,12 @@ export default {
 
     function card(t) {
       const tone = t.score == null ? "accent" : t.score >= 90 ? "success" : t.score >= 75 ? "accent" : t.score >= 60 ? "warning" : "danger";
-      const lamp = t.breaker ? "stop" : t.recommendation && LEVELS.indexOf(t.recommendation) < LEVELS.indexOf(t.level) ? "wait" : "run";
+      const state = t.breaker ? "stopped" : t.recommendation && LEVELS.indexOf(t.recommendation) < LEVELS.indexOf(t.level) ? "waiting" : "idle";
+      const levelTone = { shadow: "neutral", assisted: "accent", autonomous: "success" }[t.level];
       return h("section", { class: "panel trust-card" },
         h("div", { class: "trust-card__plate" },
-          h("div", { class: "row row--between" }, h("h2", {}, AGENT_TITLES[t.agent]),
-            h("span", { class: "row", style: { gap: "8px" } }, h("span", { class: "lamp", "data-state": lamp }),
-              h("span", { class: "station__level" }, LEVEL_TITLES[t.level]))),
+          h("div", { class: "row" }, avatar(t.agent, { size: "lg", state }), h("h2", {}, AGENT_TITLES[t.agent]),
+            h("span", { style: { marginLeft: "auto" } }, badge(LEVEL_TITLES[t.level], levelTone))),
           h("div", { class: "counter" },
             h("div", { class: "counter__figure" }, h("span", { class: `counter__value ${t.score == null ? "is-dim" : ""}` }, t.score ?? "–"),
               h("span", { class: "counter__label" }, t.score == null ? "No reviewed decisions yet" : "Trust"))),

@@ -3,7 +3,7 @@ import { get } from "../lib/api.js";
 import { fill, h } from "../lib/dom.js";
 import { AGENT_TITLES, money, ms, parseJSON, pretty } from "../lib/format.js";
 import { store } from "../lib/store.js";
-import { emptyState, kv, statusBadge, table } from "../components/ui.js";
+import { avatar, emptyState, kv, statusBadge, table } from "../components/ui.js";
 import { go } from "../main.js";
 
 const KIND_NAMES = { llm: "Model", tool: "Tool", approval: "Held for a person", simulated: "Shadow, not executed",
@@ -23,7 +23,8 @@ export default {
       fill(list, h("div", { class: "panel__head" }, h("h2", {}, "Agent runs"), h("p", {}, `${rows.length} recorded`)),
         table(rows, [
           { key: "id", label: "Run" },
-          { key: "agent", label: "Agent", render: (r) => AGENT_TITLES[r.agent] || r.agent },
+          { key: "agent", label: "Agent", render: (r) => h("span", { class: "agent-cell" }, avatar(r.agent, { size: "sm" }),
+          AGENT_TITLES[r.agent] || r.agent) },
           { key: "status", label: "State", render: (r) => statusBadge(r.status) },
           { key: "channel", label: "Started by", render: (r) => (r.channel || "").replace("mission:", "mission ") },
           { key: "cost_usd", label: "Cost", num: true, render: (r) => money(r.cost_usd, 4) },
