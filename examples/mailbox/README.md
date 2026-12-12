@@ -1,11 +1,12 @@
 # Sample mail
 
-Copy any of these into the mailbox folder (`data/mailbox/` by default) while the server runs.
-The autopilot picks them up within a couple of seconds and moves them to `processed/`.
+Each client has its own mailbox folder: `data/workspaces/<client>/mailbox/`. Copy any of these
+into Brightline's while the server runs; the autopilot picks them up within a couple of seconds
+and moves them to `processed/`.
 
 ```bash
-cp examples/mailbox/*.eml examples/mailbox/*.json data/mailbox/
+cp examples/mailbox/*.eml examples/mailbox/*.json data/workspaces/brightline/mailbox/
 ```
 
 `.eml` files are parsed as real email (From, Subject, plain-text body). `.json` files need
-`sender`, `subject` and `body`.
+`sender`, `subject` and `body`. The Connect view shows each client's exact path.

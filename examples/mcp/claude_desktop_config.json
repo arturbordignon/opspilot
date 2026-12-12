@@ -4,7 +4,8 @@
       "command": "/absolute/path/to/opspilot/.venv/bin/opspilot",
       "args": ["mcp"],
       "env": {
-        "OPSPILOT_DB": "/absolute/path/to/opspilot/data/opspilot.db"
+        "OPSPILOT_DATA": "/absolute/path/to/opspilot/data",
+        "OPSPILOT_WORKSPACE": "brightline"
       }
     }
   }

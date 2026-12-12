@@ -7,8 +7,7 @@ COPY evals ./evals
 RUN pip install --no-cache-dir ".[mcp]"
 
 ENV OPSPILOT_HOME=/app \
-    OPSPILOT_DB=/data/opspilot.db \
-    OPSPILOT_MAILBOX=/data/mailbox \
+    OPSPILOT_DATA=/data \
     PYTHONUNBUFFERED=1
 VOLUME /data
 EXPOSE 8000

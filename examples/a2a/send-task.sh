@@ -1,8 +1,9 @@
 #!/usr/bin/env sh
-# Hand OpsPilot a task over A2A v1.0 (JSON-RPC binding), the way another agent would.
-# Usage: ./send-task.sh [base-url]
+# Hand a client's back office a task over A2A v1.0 (JSON-RPC binding), the way another agent would.
+# Each client is its own agent at /w/<client>.
+# Usage: ./send-task.sh [client-base-url]     e.g. http://localhost:8000/w/lumen
 set -eu
-BASE="${1:-http://localhost:8000}"
+BASE="${1:-http://localhost:8000/w/brightline}"
 
 echo "Agent card:"
 curl -s "$BASE/.well-known/agent-card.json" | python3 -m json.tool | head -20
