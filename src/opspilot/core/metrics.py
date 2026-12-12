@@ -3,11 +3,9 @@
 from __future__ import annotations
 
 from opspilot.core import db
-from opspilot.core.config import get_settings
 
 
 def compute() -> dict:
-    settings = get_settings()
     specialist = db.query(
         "SELECT r.id, r.agent, r.status, r.duration_ms, "
         "(SELECT COUNT(*) FROM approvals a WHERE a.run_id = r.id) AS approvals, "
@@ -16,11 +14,7 @@ def compute() -> dict:
     )
     completed = [r for r in specialist if r["status"] == "completed"]
     touchless = {r["id"] for r in completed if not r["approvals"] and not r["handoffs"]}
-    # Touchless work saves the full manual time; assisted work (a person still approves or
-    # takes a hand-off) is counted at half.
-    minutes = sum(
-        settings.manual_minutes.get(r["agent"], 0) * (1 if r["id"] in touchless else 0.5) for r in completed
-    )
+    minutes = db.query_one("SELECT COALESCE(SUM(minutes_saved), 0) AS m FROM outcomes")["m"]
     totals = db.query_one(
         "SELECT COUNT(*) AS runs, COALESCE(SUM(cost_usd), 0) AS cost, "
         "COALESCE(SUM(input_tokens), 0) AS tin, COALESCE(SUM(output_tokens), 0) AS tout FROM runs"
@@ -42,7 +36,10 @@ def compute() -> dict:
         "completed": len(completed),
         "failed": sum(r["status"] == "failed" for r in specialist),
         "touchless_rate": round(len(touchless) / len(completed), 3) if completed else 0,
-        "pending_approvals": db.query_one("SELECT COUNT(*) AS n FROM approvals WHERE status = 'pending'")["n"],
+        "pending_approvals": db.query_one(
+            "SELECT COUNT(*) AS n FROM approvals WHERE status = 'pending' AND mode = 'gate'")["n"],
+        "shadow_reviews": db.query_one(
+            "SELECT COUNT(*) AS n FROM approvals WHERE status = 'pending' AND mode = 'shadow'")["n"],
         "open_tasks": db.query_one("SELECT COUNT(*) AS n FROM tasks WHERE status = 'open'")["n"],
         "hours_saved": round(minutes / 60, 2),
         "cost_usd": round(totals["cost"], 4),

@@ -10,7 +10,7 @@ import html
 import time
 
 from opspilot.agents import AGENTS
-from opspilot.core import db, events
+from opspilot.core import db, events, ledger
 from opspilot.core.config import get_settings
 from opspilot.core.llm import LLM, default_llm
 from opspilot.core.runtime import RunResult, run_agent
@@ -92,6 +92,7 @@ def process(inbound_id: int, llm: LLM | None = None) -> dict:
     result = run_agent(AGENTS[route], header + message, llm, parent_id=routed.run_id, channel=route)
     if result.status == "completed":
         _update(inbound_id, status="completed", run_id=result.run_id, error=None)
+        ledger.record(result.run_id)
         summary = (result.outcome or {}).get("summary", "done")
         events.emit("completed", summary, agent=route, ref=f"run:{result.run_id}", level="success")
         status = "completed"
