@@ -10,7 +10,7 @@ site/
 ├── use-cases/<name>/index.html     one page per use case
 ├── 404.html
 ├── assets/site.css                 all styles (light page, one indigo accent, Mona Sans and Inter)
-├── assets/site.js                  the live app window, approve/edit/reject, copy buttons
+├── assets/site.js                  the scenario playground, the limit slider, cases on use-case pages
 ├── assets/img/                     product screenshots (WebP)
 ├── assets/og/                      share images, 1200 × 630, one per page
 ├── sitemap.xml, robots.txt         for search engines
@@ -53,6 +53,10 @@ grep -rl "opspilot.netlify.app" site | xargs sed -i '' 's#https://opspilot.netli
   so its links start with `/`.
 - Claims must stay true to the product: say what OpsPilot does today, and mark anything planned as
   the roadmap. The cases shown are the product's demo data from fictional businesses.
+- Every statistic or incident on the site links to its source, and the same sources are listed at the
+  bottom of each use-case page and in `llms.txt`. Add the link whenever you add a number.
+- The playground's six scenarios live as JSON in the `<script id="scenarios">` block of `index.html`; each
+  mirrors what OpsPilot does in its scenario tests (`evals/cases.json`), so keep them in step.
 
 ## Image sources
 
