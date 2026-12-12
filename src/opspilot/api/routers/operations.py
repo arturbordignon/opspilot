@@ -1,4 +1,4 @@
-"""Running the floor: inbox, runs, approvals, missions, autonomy, live events."""
+"""Running the work: inbox, cases, runs, approvals, missions, autonomy, live events."""
 
 from __future__ import annotations
 
