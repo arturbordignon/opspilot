@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "opspilot": {
+      "command": "/absolute/path/to/opspilot/.venv/bin/opspilot",
+      "args": ["mcp"],
+      "env": {
+        "OPSPILOT_DB": "/absolute/path/to/opspilot/data/opspilot.db"
+      }
+    }
+  }
+}
