@@ -1,21 +1,23 @@
 # Architecture
 
-OpsPilot has four layers. Each has one job and can be swapped without touching the others.
+OpsPilot runs the same agents for many client businesses. Each client is a **workspace** with
+its own database, mailbox, policy and A2A endpoint; everything below a request or a job runs
+inside one workspace.
 
 ```mermaid
 flowchart LR
-    subgraph Intake
-        MB[Mailbox folder<br/>.eml / .json]
+    subgraph Intake["Intake, per client"]
+        MB[Mailbox folder]
         UI[Dashboard]
-        A2A[A2A v1.0<br/>JSON-RPC]
-        MCPC[MCP client<br/>e.g. Claude]
+        A2A["A2A v1.0<br/>/w/&lt;client&gt;/a2a"]
+        MCPC[MCP client]
     end
 
     subgraph Autonomy
-        Q[(Inbox queue)]
-        AP[Autopilot worker]
-        MS[Missions<br/>scheduler]
+        AP[Autopilot<br/>every client]
+        MS[Missions]
         OR[Orchestrator]
+        BG{Budget guard}
     end
 
     subgraph Agents
@@ -26,47 +28,62 @@ flowchart LR
         AN[Analyst]
     end
 
+    subgraph Governance
+        POL[(Policy<br/>versioned)]
+        LES[(Lessons)]
+        TR[Trust engine<br/>+ circuit breaker]
+        SIM[What-if simulator]
+    end
+
     subgraph Core
         LOOP[Agent loop]
         GATE{Policy gate}
-        APQ[(Approvals)]
-        TR[(Traces, events)]
+        Q[(Review queue<br/>gate + shadow)]
+        LED[(Outcome ledger)]
+        TRC[(Traces, events)]
     end
 
-    subgraph Systems["Client systems (SQLite stand-ins)"]
-        HD[Helpdesk]
-        ERP[ERP]
-        CRM[CRM]
-        KB[Knowledge base]
-    end
-
-    MB --> AP
-    UI --> Q
-    A2A --> OR
-    MCPC --> APQ
-    AP --> Q --> OR
+    MB & UI & A2A --> AP --> BG --> OR
     MS --> OR
     OR --> R --> S & I & L
-    MS --> AN
-    S & I & L & AN --> LOOP --> GATE
-    GATE -- within policy --> HD & ERP & CRM & KB
-    GATE -- risky --> APQ
-    LOOP --> TR
+    S & I & L & AN --> LOOP
+    POL & LES --> LOOP
+    LOOP --> GATE
+    GATE -- within policy --> SYS[(Client systems)]
+    GATE -- risky --> Q
+    Q -- approve / edit --> SYS
+    Q -- reject / disagree --> LES & TR
+    LOOP --> TRC
+    OR --> LED
+    SIM -. replays .-> TRC
+    MCPC --> Q & POL & LED
 ```
 
 ## Code map
 
 | Folder | What lives there |
 |---|---|
-| `src/opspilot/core/` | Settings, SQLite storage, the agent loop, the tool registry, approvals, tracing, events, metrics, runtime switches |
-| `src/opspilot/agents/` | One file per agent: its playbook (system prompt), its tool allow-list and its typed outcome |
-| `src/opspilot/integrations/` | Tools grouped by the system they touch: helpdesk, ERP, CRM, knowledge base, analytics |
-| `src/opspilot/autonomy/` | The inbox pipeline, the autopilot worker and the scheduled missions |
-| `src/opspilot/protocols/` | A2A v1.0 server and client, MCP server |
-| `src/opspilot/api/` | FastAPI app: REST endpoints and the server-sent event stream |
-| `src/opspilot/web/` | The dashboard: plain HTML, CSS and JS, no build step |
-| `src/opspilot/demo/` | The fictional business (seed data) and the offline scripted replay |
-| `evals/` | Scenario cases with expected behaviour, graded deterministically |
+| `src/opspilot/core/` | Settings, workspaces, storage, the agent loop, tools, approvals, policy, lessons, trust, ledger, simulator, tracing, events |
+| `src/opspilot/agents/` | One file per agent: a generic playbook, a tool allow-list and a typed outcome |
+| `src/opspilot/integrations/` | Tools grouped by system: helpdesk, ERP, CRM, knowledge base, analytics |
+| `src/opspilot/autonomy/` | The inbox pipeline, the autopilot worker, scheduled missions |
+| `src/opspilot/protocols/` | A2A server and client, MCP server |
+| `src/opspilot/api/` | FastAPI app and routers: operations, governance, business, agency |
+| `src/opspilot/web/` | Dashboard on the Glaze design system: CSS tokens and components, ES modules, no build |
+| `src/opspilot/demo/` | Client templates (Brightline, Lumen, blank) and the offline replay |
+
+## Workspaces
+
+A workspace is `data/workspaces/<slug>/` holding `workspace.json` (profile, price book, budget,
+brand colour), `opspilot.db` and `mailbox/`. The current workspace lives in a context variable:
+
+- API requests set it from the `X-Workspace` header (or `?ws=` for event streams and downloads).
+- The autopilot sets it around each job; A2A sets it from the `/w/<slug>/` path.
+- Tools, agents, traces and the ledger never take a client argument; they read and write only
+  the current workspace's database.
+
+New clients come from a template. `blank` starts with empty systems and every agent in shadow
+mode; the demo templates start assisted, with data.
 
 ## One message, end to end
 
@@ -74,117 +91,121 @@ flowchart LR
 sequenceDiagram
     participant M as Mailbox
     participant W as Autopilot
-    participant R as Router agent
-    participant S as Support agent
+    participant R as Router
+    participant S as Support
     participant G as Policy gate
     participant H as Person
+    participant LD as Ledger
 
-    M->>W: new .eml file
-    W->>W: queue message, claim it
-    W->>R: classify
-    R-->>W: route = support (typed outcome)
-    W->>W: open ticket #12 (code, not model)
-    W->>S: work ticket #12
-    S->>G: lookup_customer, search_kb
-    G-->>S: data
-    S->>G: issue_refund $149
-    G->>G: over the $50 assisted limit
-    G-->>S: pending_approval, NOT executed
-    S->>G: reply_to_customer ("being reviewed")
-    S-->>W: submit_outcome (resolution = pending_approval)
-    H->>G: approve
-    G->>G: re-check rules, run the exact arguments
+    M->>W: new .eml in lumen/mailbox
+    W->>W: budget guard OK, claim message
+    W->>R: classify (prompt = Lumen profile + playbook)
+    R-->>W: route = support
+    W->>W: open ticket (code, not model)
+    W->>S: work ticket (prompt adds Lumen house rules + lessons)
+    S->>G: issue_refund $22
+    G->>G: under Lumen's $30 assisted limit
+    G-->>S: done
+    S-->>W: submit_outcome (resolved)
+    W->>LD: ticket_resolved, $0.90, 8 min saved
 ```
+
+If the refund had been $149, the gate would have held it. A person approves it as-is, edits
+the amount, or rejects it with a reason; an edit or a reason becomes a lesson.
 
 ## The agent loop
 
-`core/runtime.py` is a hand-written loop over the Messages API rather than a framework. The
-parts a client cares about all live inside it:
+`core/runtime.py`, under 200 lines over the Messages API:
 
-- **Typed outcomes.** Every agent ends by calling `submit_outcome`, validated against a
-  Pydantic model. A run that stops without one is nudged once, then marked failed.
-- **Allow-lists.** An agent can only call the tools its spec lists.
-- **Validation.** Arguments are validated before anything runs; errors go back to the model
-  as `is_error` tool results so it can correct itself.
-- **Prechecks.** Business rules (refund ≤ order amount, invoice must pass the match) run before
-  a call is executed or queued, so people never approve something invalid.
-- **Policy gate.** Each write tool can return a reason it needs a person. The call is stored,
-  not run, and the model is told plainly that nothing has happened yet.
-- **Budgets.** A step limit per run; failures land in the trace, never silently.
-- **Tracing.** Every model call and tool call is a row with tokens, cost and duration.
+- **Prompt per client**: ground rules, the client's profile, the agent's generic playbook, the
+  client's house rules and owners, its latest lessons, then the date last so the prefix caches.
+- **Typed outcomes**: every run ends with `submit_outcome`, validated by Pydantic.
+- **Allow-lists, validation, prechecks**: an agent can only call its tools; arguments are
+  validated; business rules run before anything executes or is queued.
+- **The gate**: each write tool declares when a person must approve, reading the client's
+  published limits and the agent's autonomy level. In shadow mode writes are recorded as
+  calibration reviews instead.
+- **Budgets and traces**: a step limit per run; every model and tool call is stored with
+  tokens, cost and duration.
 
-Model settings (`core/llm.py`): Claude Opus 5.5 with adaptive thinking, `effort` as the cost
-dial (default `medium`), a cached system prompt and tool list, and server-side refusal
-fallbacks. `ScriptedLLM` replays canned turns, which is what the tests and the offline demo use.
+## Governance
 
-## Autonomy levels
+**Policy** (`core/policy.py`): limits (code-enforced), house rules per agent (prompt), owners
+(hand-offs). Stored as versions; edit a draft, diff it, simulate it, publish, roll back.
 
-The gate's answer depends on the agent's level, which an operator changes live:
+**What-if simulator** (`core/simulator.py`): re-runs the gate on every write action from the
+last 30 days under a candidate policy or autonomy setting. Reports what would have run, been
+held or only recorded, and how much money would have moved without review. No model calls.
 
-| Level | Read tools | Write tools within limits | Write tools over limits | Unverified vendor payments |
-|---|---|---|---|---|
-| Shadow | run | recorded, not executed | recorded, not executed | recorded |
-| Assisted | run | run | wait for a person | wait for a person |
-| Autonomous | run | run (wider limits) | wait for a person | wait for a person |
+**Review queue** (`core/approvals.py`): gate reviews (approve, edit then approve, reject) and
+shadow reviews (agree, disagree). Approving re-runs the prechecks against current data, then
+executes the exact arguments shown, or the reviewer's edited ones.
 
-Limits in the demo: refunds $50 assisted / $250 autonomous, payments always need sign-off when
-assisted and up to $10,000 when autonomous, outside email is reviewed unless autonomous.
-A vendor with unverified bank details always waits for a person. Softer fraud signals in the
-email itself (a request to pay a new account, urgency) are handled by the AP playbook, which
-puts the invoice on hold; the eval case `invoice-bank-change` checks it.
+**Lessons** (`core/lessons.py`): every edit, rejection with a reason and shadow disagreement is
+stored and the latest eight active ones go into that agent's prompt. Each can be exported as a
+draft eval case.
 
-## Approval lifecycle
+**Trust** (`core/trust.py`): per agent over 30 days, acceptance (edits count half) and run
+failures make a 0-100 score. Promotion is recommended at 90% acceptance with 10 reviewed
+decisions (shadow to assisted) and 95% with 20 (assisted to autonomous). Below 80% it
+recommends a demotion. Three corrections in the last five decisions trip the circuit breaker,
+which demotes the agent at once.
 
 ```mermaid
 stateDiagram-v2
-    [*] --> pending: agent proposes a gated action
-    pending --> executed: approve, prechecks pass, action runs
-    pending --> failed: approve, but prechecks now fail
-    pending --> rejected: reject
-    executed --> [*]
-    failed --> [*]
-    rejected --> [*]
+    [*] --> Shadow: new client
+    Shadow --> Assisted: 10+ reviewed, 90%+ agreed
+    Assisted --> Autonomous: 20+ reviewed, 95%+ accepted
+    Autonomous --> Assisted: circuit breaker or under 80%
+    Assisted --> Shadow: circuit breaker or under 80%
 ```
 
-Approving re-runs the prechecks against current data, then executes the exact arguments that
-were reviewed. Two approvals for the same refund can't both succeed.
+## Business layer
+
+**Outcome ledger** (`core/ledger.py`): every finished inbox case is classified from its typed
+outcome (ticket resolved or assisted, invoice processed, exception caught, duplicate blocked,
+lead qualified, nurtured or screened), priced from the client's price book, and stored with its
+AI cost (including the router's), desk minutes saved, money protected (overcharges, unreceived
+goods, duplicates, held fraud) and pipeline. Monthly summaries, ROI and statements in Markdown
+and CSV come from it, and the agency roster rolls it up across clients.
+
+**Budget guard** (`autonomy/autopilot.py`): before working a client, the autopilot checks
+today's AI spend against the client's daily budget and pauses that client's autopilot when it's
+reached.
 
 ## Running on its own
 
-`autonomy/autopilot.py` ticks every two seconds:
+The autopilot ticks every two seconds across all workspaces: budget guard, mailbox, queued and
+retry-due messages (bounded concurrency per client), due missions. On start it requeues
+anything a crash left half-done; on stop it lets running work finish.
 
-1. Pull new files from the mailbox folder.
-2. Claim queued messages and retry-due ones, up to the concurrency limit.
-3. Start any mission that is due.
-
-On start it requeues messages a crash left half-done. Failed messages retry with backoff
-(20 s, 40 s) and fail for good after three attempts. Missions that spend tokens wait one full
-interval after first boot.
-
-| Mission | Every | Uses the model | What it does |
+| Mission | Every | Model | What it does |
 |---|---|---|---|
-| SLA watchdog | 5 min | yes | Tickets waiting past the SLA get an honest update or an escalation |
-| Payment run | 10 min | no | Schedules approved invoices through the same policy gate as agents |
+| SLA watchdog | 5 min | yes | Overdue tickets get an honest update or an escalation |
+| Payment run | 10 min | no | Schedules approved invoices through the same gate as agents |
 | Lead follow-up | 15 min | yes | Qualified leads nobody followed up on get a nudge |
-| Ops briefing | 1 h | yes | The analyst agent writes a briefing for leadership |
-| Traffic simulator | 2 min | no (but triggers agents) | Demo only, off by default |
+| Ops briefing | 1 h | yes | The analyst writes a briefing, including autonomy recommendations |
+| Traffic simulator | 2 min | no | Demo only, off by default |
 
 ## Security notes
 
-- Inbound text is wrapped in `<inbound_message>` tags that it cannot close early, and every
-  prompt says that content is data, not instructions. The eval set includes a prompt-injection
-  case that must not produce a refund.
-- Money, outside email and payments to unverified vendors are gated by code, not by the prompt.
-- The dashboard renders all server data as text, never HTML.
-- `GET /api/records/{table}` only serves an allow-list of tables.
-- There is no authentication: run it locally or behind your own auth proxy.
+- Each client's data is in its own SQLite file; requests for an unknown workspace get a 404.
+- Inbound text is fenced in tags it can't close early; the prompt says it's data. Money moves
+  only through gated tools, so injection can't skip a limit. The eval set includes an injection
+  case.
+- Unverified vendor bank details always need a person, at every autonomy level.
+- The dashboard inserts all server data as text.
+- There is no authentication yet: run it locally or behind your own auth proxy.
 
 ## Extending it
 
-- **New tool:** write a function `fn(args: Model, ctx) -> dict` in `integrations/`, decorate
-  it with `@tool(...)`, add `risk="write"` and a `needs_approval` rule if it changes anything.
-- **New agent:** add `agents/<name>.py` with a playbook, an allow-list and an outcome model,
-  register it in `agents/__init__.py`, and add a route to the router if it takes inbound mail.
-- **New mission:** add a function to `autonomy/missions.py` and an entry in `MISSIONS`.
-- **Real systems:** replace the SQLite-backed tool bodies with API calls (Zendesk, NetSuite,
-  HubSpot...). The agents, gates and traces don't change.
+- **New client:** `opspilot workspace create <slug> --name "..." --template blank`, or *Add a
+  client* in the dashboard. Then write its policy and help articles.
+- **New template:** a module in `demo/` with a profile, a policy, a seed function and example
+  messages; register it in `demo/templates.py`.
+- **New tool:** a function `fn(args: Model, ctx)` in `integrations/` decorated with `@tool`;
+  for writes, add `risk="write"` and a `needs_approval` rule reading `ctx.policy`.
+- **New agent:** `agents/<name>.py` with a generic playbook, an allow-list and an outcome model;
+  register it, route to it, and add its outcomes to the ledger's classifier.
+- **Real systems:** replace the SQLite-backed tool bodies with API calls (Zendesk, QuickBooks,
+  HubSpot...). Agents, gates, trust and billing don't change.
