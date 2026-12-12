@@ -52,7 +52,11 @@ async def scope_to_workspace(request: Request, call_next):
             and not workspace.exists(slug):
         return JSONResponse({"detail": f"unknown workspace '{slug}'"}, status_code=404)
     with workspace.use(slug):
-        return await call_next(request)
+        response = await call_next(request)
+    if request.url.path.startswith("/static/"):
+        # revalidate on every load (ETags keep it cheap) so an upgrade never runs stale modules
+        response.headers["Cache-Control"] = "no-cache"
+    return response
 
 
 for module in (operations, governance, business, agency):

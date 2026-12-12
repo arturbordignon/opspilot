@@ -126,3 +126,8 @@ def test_support_outcome_fixture_is_valid():
 
     SupportOutcome.model_validate(SUPPORT_OUTCOME)
     assert db.query_one("SELECT COUNT(*) AS n FROM customers")["n"] == 5
+
+
+def test_static_files_revalidate(client):
+    response = client.get("/static/js/main.js")
+    assert response.status_code == 200 and response.headers["cache-control"] == "no-cache"
