@@ -9,12 +9,15 @@ and bill per outcome.**
 ![MCP](https://img.shields.io/badge/MCP-server-23408e)
 ![License: MIT](https://img.shields.io/badge/license-MIT-3e7b5e)
 
-![The OpsPilot floor: messages travel from the inbox through the router into the Support, Accounts payable and Sales lanes, each with its own autonomy dial](docs/img/floor.png)
+![The OpsPilot floor as an andon board: five stations with lamp strips and big counters; Payables and Sales glow amber because a person is needed](docs/img/floor.png)
 
 OpsPilot runs a company's inbox end to end. A router agent reads each message and hands it to
 a specialist that looks things up, applies the company's own rules and acts: it refunds orders,
 matches invoices against purchase orders, qualifies trade leads and writes back. It works on
 its own, around the clock, and asks a person only when it should.
+
+Its dashboard is an **andon board**, after Toyota's *jidoka*, "automation with a human touch":
+each team is a station that runs green and glows amber the moment a person is needed.
 
 It is built for the people who deploy agents for others: **agencies, freelancers and
 forward-deployed engineers**. One install serves many client businesses, each fully isolated,
@@ -51,8 +54,8 @@ The business case, pricing models and unit economics: [docs/product.md](docs/pro
 <td><img src="docs/img/clients.png" alt="All clients: agency roster with health, trust, outcomes, billed, margin and value"><br><b>All clients.</b> The agency's roster: health, trust, money, AI spend today.</td>
 </tr>
 <tr>
-<td><img src="docs/img/floor-dark.png" alt="The floor in the night glaze dark theme, for Lumen Coffee Roasters"><br><b>Night glaze.</b> Every view in light and dark, from one token system.</td>
-<td><img src="docs/img/styleguide.png" alt="The Glaze design system style guide"><br><b>Glaze.</b> The design system, with a live style guide at <code>/styleguide</code>.</td>
+<td><img src="docs/img/floor-dark.png" alt="The andon board on the night shift, for Lumen Coffee Roasters"><br><b>Night shift.</b> Every view in light and dark, from one token system.</td>
+<td><img src="docs/img/styleguide.png" alt="The Andon design system style guide"><br><b>Andon.</b> The design system: lamps, graphite, signage type. Live at <code>/styleguide</code>.</td>
 </tr>
 </table>
 
@@ -200,7 +203,7 @@ and the circuit breaker, lessons, the ledger, A2A and the API:
 │   ├── autonomy/        inbox pipeline, autopilot worker, scheduled missions
 │   ├── protocols/       A2A server and client, MCP server
 │   ├── api/             FastAPI app with operations, governance, business and agency routers
-│   ├── web/             dashboard on the Glaze design system (CSS tokens, ES modules, no build)
+│   ├── web/             dashboard on the Andon design system (CSS tokens, ES modules, no build)
 │   ├── demo/            client templates and the offline replay
 │   ├── evals.py         eval runner and grader
 │   └── cli.py           the `opspilot` command

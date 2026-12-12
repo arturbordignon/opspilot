@@ -69,7 +69,7 @@ flowchart LR
 | `src/opspilot/autonomy/` | The inbox pipeline, the autopilot worker, scheduled missions |
 | `src/opspilot/protocols/` | A2A server and client, MCP server |
 | `src/opspilot/api/` | FastAPI app and routers: operations, governance, business, agency |
-| `src/opspilot/web/` | Dashboard on the Glaze design system: CSS tokens and components, ES modules, no build |
+| `src/opspilot/web/` | Dashboard on the Andon design system: CSS tokens and components, ES modules, no build |
 | `src/opspilot/demo/` | Client templates (Brightline, Lumen, blank) and the offline replay |
 
 ## Workspaces
