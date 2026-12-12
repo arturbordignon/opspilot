@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpsPilot · back-office agents</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">◐</span>
+      <div>
+        <strong>OpsPilot</strong>
+        <span class="sub">Brightline Home Goods · back office</span>
+      </div>
+    </div>
+    <div class="model" id="model">connecting…</div>
+  </header>
+
+  <section class="kpis" id="kpis" aria-label="Key metrics"></section>
+
+  <div class="layout">
+    <nav class="tabs" aria-label="Sections">
+      <button class="tab active" data-view="inbox">Inbox</button>
+      <button class="tab" data-view="approvals">Approvals <span class="badge" id="approval-count">0</span></button>
+      <button class="tab" data-view="runs">Runs</button>
+      <button class="tab" data-view="records">Records</button>
+      <div class="tabs-foot">
+        <button class="link" id="reset">Reset demo data</button>
+        <a class="link" href="/docs" target="_blank" rel="noopener">API docs</a>
+      </div>
+    </nav>
+
+    <main>
+      <section class="view active" id="view-inbox">
+        <div class="split">
+          <div class="panel">
+            <h2>Simulate an inbound email</h2>
+            <p class="hint">Pick a scenario from real back-office work, or write your own.</p>
+            <div class="scenarios" id="scenarios"></div>
+            <form id="compose" class="compose">
+              <label>From <input name="sender" required placeholder="name@company.example"></label>
+              <label>Subject <input name="subject" placeholder="Subject"></label>
+              <label>Body <textarea name="body" rows="7" required placeholder="Message text"></textarea></label>
+              <button type="submit" class="primary">Send to inbox</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h2>Inbox</h2>
+            <p class="hint">Each message is routed, then worked by a specialist agent.</p>
+            <ul class="inbox" id="inbox"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-approvals">
+        <div class="panel">
+          <h2>Waiting for a person</h2>
+          <p class="hint">Agents propose; people decide. Approving runs exactly the action shown.</p>
+          <div id="approvals-pending" class="cards"></div>
+        </div>
+        <div class="panel">
+          <h2>Decided</h2>
+          <div id="approvals-done"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-runs">
+        <div class="split runs-split">
+          <div class="panel">
+            <h2>Agent runs</h2>
+            <div id="runs"></div>
+          </div>
+          <div class="panel trace-panel">
+            <div id="trace"><p class="empty">Select a run to see every model call and tool call.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-records">
+        <div class="panel">
+          <div class="record-tabs" id="record-tabs"></div>
+          <div id="records"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
