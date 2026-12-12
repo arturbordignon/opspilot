@@ -23,11 +23,17 @@ export default {
 
     function card(t) {
       const tone = t.score == null ? "accent" : t.score >= 90 ? "success" : t.score >= 75 ? "accent" : t.score >= 60 ? "warning" : "danger";
+      const lamp = t.breaker ? "stop" : t.recommendation && LEVELS.indexOf(t.recommendation) < LEVELS.indexOf(t.level) ? "wait" : "run";
       return h("section", { class: "panel trust-card" },
-        h("div", { class: "row row--between" }, h("h2", {}, AGENT_TITLES[t.agent]), badge(LEVEL_TITLES[t.level], "accent", { dot: false })),
-        h("div", { class: "trust-card__score" },
-          h("strong", {}, t.score ?? "–"), h("span", { class: "muted" }, t.score == null ? "no reviewed decisions yet" : "trust")),
-        meter(t.score ?? 0, { tone, marks: [80, 90, 95], legend: ["0", "demote below 80", "promote at 90 and 95"] }),
+        h("div", { class: "trust-card__plate" },
+          h("div", { class: "row row--between" }, h("h2", {}, AGENT_TITLES[t.agent]),
+            h("span", { class: "row", style: { gap: "8px" } }, h("span", { class: "lamp", "data-state": lamp }),
+              h("span", { class: "station__level" }, LEVEL_TITLES[t.level]))),
+          h("div", { class: "counter" },
+            h("div", { class: "counter__figure" }, h("span", { class: `counter__value ${t.score == null ? "is-dim" : ""}` }, t.score ?? "–"),
+              h("span", { class: "counter__label" }, t.score == null ? "No reviewed decisions yet" : "Trust"))),
+          meter(t.score ?? 0, { tone, marks: [80, 90, 95], legend: ["0", "demote below 80", "promote at 90 and 95"] })),
+        h("div", { class: "trust-card__body" },
         h("div", { class: "evidence" },
           h("div", {}, h("span", {}, "Reviewed"), h("strong", {}, t.reviewed)),
           h("div", {}, h("span", {}, "Accepted"), h("strong", {}, t.accepted)),
@@ -43,7 +49,7 @@ export default {
             h("button", { class: "link", type: "button", onclick: () => setLevel(t.agent, t.recommendation) }, `Move to ${t.recommendation}`))
           : h("div", { class: "callout" }, t.reason),
         segmented(LEVELS.map((v) => ({ value: v, label: LEVEL_TITLES[v] })), t.level, (level) => setLevel(t.agent, level),
-          { label: `${AGENT_TITLES[t.agent]} autonomy` }));
+          { label: `${AGENT_TITLES[t.agent]} autonomy` })));
     }
 
     async function setLevel(agent, level) {

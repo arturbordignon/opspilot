@@ -26,6 +26,8 @@ export default {
           { key: "name", label: "Client", render: (c) => h("div", { class: "client-cell" }, monogram(c.name, c.accent),
             h("div", {}, h("strong", {}, c.name), h("small", {}, c.industry))) },
           { key: "health", label: "Health", render: (c) => h("div", { title: c.health_reason }, badge(c.health, HEALTH[c.health] || "neutral")) },
+          { key: "autonomy", label: "Stations", render: (c) => h("span", { class: "lamps", title: Object.entries(c.autonomy).map(([a, l]) => `${a}: ${l}`).join(", ") },
+            Object.values(c.autonomy).map((level) => h("span", { class: "lamp", "data-state": level === "shadow" ? "off" : level === "autonomous" ? "act" : "run" }))) },
           { key: "autopilot", label: "Autopilot", render: (c) => (c.autopilot ? "on" : "paused") },
           { key: "trust", label: "Trust", num: true, render: (c) => c.trust ?? "–" },
           { key: "pending", label: "Waiting", num: true },

@@ -24,13 +24,13 @@ export default {
         " in value", v.roi ? [", ", h("strong", {}, `${v.roi}×`), " what it costs the client"] : "", ".")
       : h("p", { class: "ledger" }, `No billable outcomes for ${client} in ${month} yet.`);
 
-    const band = h("div", { class: "value-band" },
-      h("div", {}, h("span", {}, "Billed"), h("strong", {}, money(v.billed_usd)), h("small", {}, `${v.outcomes} outcomes`)),
-      h("div", {}, h("span", {}, "Agency margin"), h("strong", {}, money(v.margin_usd)),
-        h("small", {}, v.margin_pct == null ? "no revenue yet" : `${pct(v.margin_pct, 1)} after ${money(v.ai_cost_usd, 2)} AI cost`)),
-      h("div", {}, h("span", {}, "Value to the client"), h("strong", {}, money(v.value_usd, 0)),
-        h("small", {}, `${v.hours_saved} h saved, ${money(v.money_protected_usd, 0)} protected`)),
-      h("div", {}, h("span", {}, "Pipeline created"), h("strong", {}, moneyShort(v.pipeline_usd)), h("small", {}, "qualified leads, not in ROI")));
+    const cell = (label, value, note) => h("div", {}, h("span", { class: "counter__label" }, label),
+      h("span", { class: "counter__value" }, value), h("small", {}, note));
+    const band = h("div", { class: "counter-strip" },
+      cell("Billed", money(v.billed_usd), `${v.outcomes} outcomes`),
+      cell("Agency margin", money(v.margin_usd), v.margin_pct == null ? "no revenue yet" : `${pct(v.margin_pct, 1)} after ${money(v.ai_cost_usd, 2)} AI cost`),
+      cell("Value to the client", money(v.value_usd, 0), `${v.hours_saved} h saved, ${money(v.money_protected_usd, 0)} protected`),
+      cell("Pipeline created", moneyShort(v.pipeline_usd), "qualified leads, not in ROI"));
 
     const statement = h("section", { class: "panel" },
       h("div", { class: "panel__head" }, h("h2", {}, "Statement"),
