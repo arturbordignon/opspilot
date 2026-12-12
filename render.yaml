@@ -1,0 +1,13 @@
+# Public demo on Render: scripted agents on a loop, no API key, nothing stored.
+# One click: https://render.com/deploy?repo=https://github.com/arturbordignon/opspilot
+services:
+  - type: web
+    name: opspilot-demo
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPSPILOT_DEMO
+        value: "1"
+      - key: FORWARDED_ALLOW_IPS
+        value: "*"

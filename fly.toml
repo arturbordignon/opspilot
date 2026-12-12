@@ -1,0 +1,27 @@
+# Public demo on Fly.io: scripted agents on a loop, no API key, nothing stored.
+#   fly launch --copy-config --no-deploy   (pick your own app name)
+#   fly deploy
+app = "opspilot-demo"
+primary_region = "iad"
+
+[env]
+  OPSPILOT_DEMO = "1"
+  FORWARDED_ALLOW_IPS = "*"   # trust Fly's proxy, so A2A agent cards advertise https URLs
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    path = "/api/health"
+    timeout = "5s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
