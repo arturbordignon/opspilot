@@ -1,0 +1,37 @@
+# OpsPilot
+
+> OpsPilot is free, open-source (MIT) software that runs AI agents on a business's back-office inbox:
+> customer support, accounts payable and B2B lead qualification. A router hands each message to a
+> specialist agent that looks things up, applies the business's own rules and acts. Anything risky,
+> such as refunds over a limit, payments and emails to outside people, waits for a person to approve,
+> edit or reject. It runs on the business's own computer or server and uses Claude through Anthropic's API.
+
+Key facts:
+
+- Limits on money and outside emails are enforced in code, not in the AI's instructions.
+- Autonomy levels per agent: shadow (records only), assisted (acts within limits) and autonomous (higher limits).
+- New agents start in shadow mode. A move up is suggested at 90% agreement over 10 reviewed decisions; a circuit breaker moves an agent down if people correct 3 of its last 5 decisions.
+- Edits and rejections become lessons the agent reads on every later case.
+- An outcome ledger records time saved, money protected, pipeline created and AI cost per case.
+- Policies are versioned and can be tested on the last 30 days of cases before publishing.
+- Integrations today: mailbox folder, dashboard, A2A v1.0 and an MCP server. Shopify, QuickBooks, Xero, Zendesk and HubSpot connectors are on the roadmap, not built yet.
+- Source code: https://github.com/arturbordignon/opspilot
+
+## Use cases
+
+- [Customer support for online stores](https://opspilot.netlify.app/use-cases/ecommerce-customer-support/): OpsPilot's support agent reads each customer email, looks up the customer and their order, checks your help articles and resolves it: a delivery update, a cancellation or a refund. Refunds above your limit wait for a person to approve, edit or reject, and every reply and decision is logged.
+- [Accounts payable and invoice checks](https://opspilot.netlify.app/use-cases/accounts-payable-automation/): OpsPilot's accounts payable agent reads vendor invoices from your inbox, identifies the vendor, checks for duplicates, records the invoice and runs a three-way match against the purchase order and what was actually received. Clean invoices are approved for payment; overcharges, short deliveries, duplicates and changed bank details are held with the reason written down.
+- [Wholesale and B2B lead qualification](https://opspilot.netlify.app/use-cases/b2b-lead-qualification/): OpsPilot's sales agent checks your CRM for the contact, researches the company, scores the enquiry against your criteria, assigns a tier and an owner, creates a follow-up task and drafts a reply. Emails to prospects wait for your review, and qualified leads nobody has followed up get a nudge.
+- [Rolling out AI safely](https://opspilot.netlify.app/use-cases/safe-ai-rollout/): In OpsPilot every agent starts in shadow mode on a new business: it works real cases and records what it would do, but nothing runs. People agree or disagree with each call, and those reviews build a trust score. At 90% agreement over 10 reviewed decisions, OpsPilot suggests moving the agent up a level; if people correct 3 of its last 5 decisions, a circuit breaker moves it back down automatically.
+- [Measuring ROI and changing the rules](https://opspilot.netlify.app/use-cases/ai-agent-roi/): OpsPilot logs every closed case as an outcome: a resolved ticket, a processed invoice, an overcharge caught, a qualified lead. Each carries the desk minutes it saved at your hourly rate, the money it protected and the pipeline it created, next to the AI cost of that case. The Value view adds it up by month, with a statement you can download as Markdown or CSV.
+
+## Questions
+
+- **What is OpsPilot?** OpsPilot is free, open-source software that runs a team of AI agents on your back-office inbox. A router reads each message and hands it to a support, accounts payable or sales agent, which looks things up, applies your rules and acts. Anything risky waits for a person to approve, edit or reject.
+- **Will AI agents replace my team?** OpsPilot is built to take the repetitive steps off your team, not the decisions. Refunds over your limit, every payment and every email to someone outside the company wait for a person. You choose how much each agent may do on its own, and you can turn it back to shadow mode, where it only records what it would do, at any time.
+- **Can it issue refunds or pay invoices on its own?** Only within limits you set, and those limits are enforced in code, not in the AI's instructions, so a message can't talk the agent past them. In the default assisted mode, refunds above your limit and all payments wait for sign-off. Changed vendor bank details are always held, whatever the setting.
+- **How much does OpsPilot cost?** The software is free under the MIT license. You pay for the AI model it uses (Claude, through Anthropic's API). OpsPilot measures that cost on every case and pauses itself when a daily budget you set is reached.
+- **Does it work with Shopify, QuickBooks or Zendesk?** Not out of the box yet. Today messages reach OpsPilot by email files dropped in a folder, through its dashboard, or from other software over the A2A protocol, and it ships with its own helpdesk, purchasing and CRM records. Connectors for Shopify, QuickBooks, Xero, Zendesk and HubSpot are on the roadmap.
+- **Where does my data go?** OpsPilot runs on your own computer or server, and each business keeps its records in its own database file. To decide what to do, the agents send the message and the relevant records to the AI model provider you configure, Anthropic by default.
+- **What if an email tries to trick the agent?** Messages from outside are treated as untrusted text: they're wrapped so they can't pose as instructions, and the limits on money and outside emails are checked in code whatever the message says. OpsPilot's test suite includes a fake urgent system notice to make sure the agent ignores it.
+- **Which AI model does it use?** Claude Opus 5.5 by default, with adaptive thinking. The model and how hard it thinks are both settings, so you can trade cost for quality and measure the difference with the included scenario tests.

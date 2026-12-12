@@ -1,0 +1,5 @@
+# Search engines and AI answer engines are welcome to read everything here.
+User-agent: *
+Allow: /
+
+Sitemap: https://opspilot.netlify.app/sitemap.xml
