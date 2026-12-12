@@ -117,6 +117,18 @@ def narrate_run(run_id: int) -> list[Step]:
     return [s for s in (narrate_step(r) for r in rows) if s]
 
 
+def explain_error(error: str | None) -> str | None:
+    """Turn the errors people actually hit into a next step."""
+    if not error:
+        return None
+    if "authentication" in error.lower() or "api_key" in error.lower():
+        return ("Claude isn't connected, so no agent could read this. "
+                "Run `ant auth login` or set ANTHROPIC_API_KEY, then retry.")
+    if "budget" in error.lower():
+        return f"Paused by the daily AI budget: {error}"
+    return error.strip('"')
+
+
 def cases(limit: int = 20) -> list[dict]:
     """Recent inbound messages as cases: who has it, what it did, what's waiting."""
     rows = db.query(
@@ -127,8 +139,14 @@ def cases(limit: int = 20) -> list[dict]:
         router = db.query_one("SELECT outcome FROM runs WHERE id = ?", (row["router_run_id"],)) \
             if row["router_run_id"] else None
         routed = _load(router["outcome"]) if router and router["outcome"] else {}
-        run = db.query_one("SELECT agent, outcome, status, duration_ms FROM runs WHERE id = ?", (row["run_id"],)) \
-            if row["run_id"] else None
+        run_id = row["run_id"]
+        if not run_id and row["router_run_id"]:
+            # still in progress: the specialist's run is the router run's child
+            child = db.query_one("SELECT id FROM runs WHERE parent_id = ? ORDER BY id DESC LIMIT 1",
+                                 (row["router_run_id"],))
+            run_id = child["id"] if child else None
+        run = db.query_one("SELECT agent, outcome, status, duration_ms FROM runs WHERE id = ?", (run_id,)) \
+            if run_id else None
         outcome = _load(run["outcome"]) if run and run["outcome"] else {}
         steps: list[Step] = []
         if routed:
@@ -136,13 +154,13 @@ def cases(limit: int = 20) -> list[dict]:
             text = (f"Closed as out of scope: {reason}" if target == "other"
                     else f"Routed to {TEAM_NAMES.get(target, target)}: {reason}")
             steps.append({"state": "done", "text": text, "agent": "router"})
-        if row["run_id"]:
-            steps.extend(narrate_run(row["run_id"]))
+        if run_id:
+            steps.extend(narrate_run(run_id))
         out.append({
             "id": row["id"], "subject": row["subject"], "sender": row["sender"], "source": row["source"],
             "status": row["status"], "route": row["route"], "agent": run["agent"] if run else None,
-            "run_id": row["run_id"], "router_run_id": row["router_run_id"], "pending": row["pending"],
-            "created_at": row["created_at"], "error": row["error"], "steps": steps,
+            "run_id": run_id, "router_run_id": row["router_run_id"], "pending": row["pending"],
+            "created_at": row["created_at"], "error": explain_error(row["error"]), "steps": steps,
             "summary": outcome.get("summary") or outcome.get("headline"),
         })
     return out

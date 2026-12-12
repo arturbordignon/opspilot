@@ -42,3 +42,9 @@ def test_cases_include_routing_and_pending():
     assert case["steps"][0]["text"].startswith("Routed to Support:")
     assert any(s["state"] == "held" for s in case["steps"])
     assert narrate.agent_status("support") == {"state": "waiting", "text": "Waiting for you on 1 decision"}
+
+
+def test_missing_credentials_become_a_next_step():
+    raw = '"Could not resolve authentication method. Expected one of api_key, auth_token"'
+    assert "ant auth login" in narrate.explain_error(raw)
+    assert narrate.explain_error(None) is None
