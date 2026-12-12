@@ -5,7 +5,7 @@ decisions are scripted.
 
 from __future__ import annotations
 
-from . import db, orchestrator
+from . import db, missions, orchestrator
 from .evals import load_cases
 from .llm import ScriptedLLM
 
@@ -120,6 +120,28 @@ SCRIPTS: dict[str, list[dict]] = {
 }
 
 
+BRIEFING = [
+    {"tools": [("get_ops_snapshot", {}), ("list_open_work", {"limit": 20})]},
+    {"tools": [("submit_outcome", {
+        "headline": "4 of 5 messages handled end to end; 4 actions wait on a person, including $8,180 in payments.",
+        "highlights": [
+            "Every message was routed correctly; the job application was closed without agent work.",
+            "Kiln & Co's 7.4% overcharge was caught by the 3-way match before any money moved.",
+            "Greenleaf Hotels scored 100 and is tier A: a $250k opportunity with an owner assigned.",
+        ],
+        "risks": [
+            "Oakridge payment ($8,180) and the $149 refund are waiting for sign-off.",
+            "Two outbound emails sit in the approval queue; replies to customers are delayed until reviewed.",
+        ],
+        "recommendations": [
+            "Clear the approval queue twice a day so customers and vendors are not left waiting.",
+            "After 30 clean runs, move support to autonomous: its only held action was within policy.",
+        ],
+        "summary": "Agents handled the whole inbox. People are now the bottleneck: four approvals are open.",
+    })]},
+]
+
+
 def run_demo(reset: bool = True) -> list[dict]:
     db.init_db(reset=reset)
     cases = {c["id"]: c for c in load_cases()}
@@ -129,4 +151,5 @@ def run_demo(reset: bool = True) -> list[dict]:
         case = cases[case_id]
         inbound_id = orchestrator.submit(case["sender"], case["subject"], case["body"])
         results.append(orchestrator.process(inbound_id, ScriptedLLM([dict(t) for t in turns])))
+    missions.run("ops_briefing", lambda: ScriptedLLM([dict(t) for t in BRIEFING]))
     return results
