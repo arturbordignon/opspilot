@@ -9,7 +9,7 @@ and bill per outcome.**
 ![MCP](https://img.shields.io/badge/MCP-server-23408e)
 ![License: MIT](https://img.shields.io/badge/license-MIT-3e7b5e)
 
-![OpsPilot Home: three agents with live status lines, each case told step by step as the agent works it, and a Needs you column of approvals](docs/img/home.png)
+![OpsPilot running: a vendor invoice arrives and the payables agent works it step by step, then a person edits a $149 refund down to $100 before approving, and the correction becomes a lesson](docs/img/demo.gif)
 
 OpsPilot runs a company's inbox end to end. A router agent reads each message and hands it to
 a specialist that looks things up, applies the company's own rules and acts: it refunds orders,
@@ -47,6 +47,9 @@ The business case, pricing models and unit economics: [docs/product.md](docs/pro
 
 <table>
 <tr>
+<td colspan="2"><img src="docs/img/home.png" alt="Home: three agents with live status lines, each case told step by step, and a Needs you column of approvals"><br><b>Home.</b> The agents as teammates: what each is doing now, every case told step by step, and everything that needs you in one column.</td>
+</tr>
+<tr>
 <td width="50%"><img src="docs/img/policy.png" alt="Policy studio: limits, house rules, owners, a diff of unpublished changes and the what-if replay"><br><b>Policy studio.</b> Edit limits and house rules, see the diff, replay the last 30 days, publish.</td>
 <td width="50%"><img src="docs/img/trust.png" alt="Agents and trust: per-agent trust score, evidence and promotion recommendation, plus lessons from reviewers"><br><b>Agents and trust.</b> Autonomy earned from evidence, and what people taught each agent.</td>
 </tr>
@@ -69,6 +72,18 @@ git clone https://github.com/arturbordignon/opspilot.git
 cd opspilot
 uv venv && uv pip install -e ".[dev]"
 ```
+
+### Watch it run, no API key
+
+Demo mode runs the whole product on its own: the agents replay scripted decisions, live and
+paced, through the real tools, gates, review queue, ledger and traces. New messages keep
+arriving and each demo client starts over when it has seen them all. Nothing calls a model.
+
+```bash
+.venv/bin/opspilot serve --demo
+```
+
+It is also what the public demo runs; see [Deploy the public demo](#deploy-the-public-demo).
 
 ### Explore it offline, no API key
 
@@ -105,6 +120,17 @@ from the terminal: `opspilot -w lumen run --scenario support-grinder`.
 ```bash
 ANTHROPIC_API_KEY=... docker compose up --build
 ```
+
+## Deploy the public demo
+
+The repository has ready configs for a public demo: scripted agents on a loop, no API key,
+nothing stored, adding clients turned off, and a banner telling visitors what they're seeing.
+
+- **Render:** [one-click deploy](https://render.com/deploy?repo=https://github.com/arturbordignon/opspilot)
+  from [`render.yaml`](render.yaml) on the free plan.
+- **Fly.io:** `fly launch --copy-config --no-deploy` (pick an app name), then `fly deploy`, from
+  [`fly.toml`](fly.toml). Machines stop when idle and start on the next visit.
+- **Anywhere with Docker:** `docker run -p 8000:8000 -e OPSPILOT_DEMO=1 <image>`.
 
 ## How it works
 
@@ -166,6 +192,7 @@ billing as email.
 
 ```bash
 opspilot serve                         # dashboard, API, A2A and the autopilot
+opspilot serve --demo                  # public demo: scripted agents on a loop, no API key
 opspilot demo                          # reset and replay the demo clients
 opspilot workspace list
 opspilot workspace create harbor --name "Harbor Dental" --template blank
@@ -205,7 +232,7 @@ and the circuit breaker, lessons, the ledger, A2A and the API:
 │   ├── protocols/       A2A server and client, MCP server
 │   ├── api/             FastAPI app with operations, governance, business and agency routers
 │   ├── web/             dashboard on the Tandem design system (CSS tokens, ES modules, no build)
-│   ├── demo/            client templates and the offline replay
+│   ├── demo/            client templates, the offline replay and the live demo mode
 │   ├── evals.py         eval runner and grader
 │   └── cli.py           the `opspilot` command
 ├── evals/cases.json     scenarios and expected behaviour
@@ -218,7 +245,8 @@ and the circuit breaker, lessons, the ledger, A2A and the API:
 
 Environment variables ([`.env.example`](.env.example)) cover the runtime only: `OPSPILOT_MODEL`
 (default `claude-opus-5-5`), `OPSPILOT_EFFORT` (default `medium`, the main cost dial),
-`OPSPILOT_DATA`, `OPSPILOT_WORKSPACE`, `OPSPILOT_CONCURRENCY`, `OPSPILOT_AUTOPILOT`.
+`OPSPILOT_DATA`, `OPSPILOT_WORKSPACE`, `OPSPILOT_CONCURRENCY`, `OPSPILOT_AUTOPILOT`, and
+`OPSPILOT_DEMO` with its pacing (`OPSPILOT_DEMO_PACE`, `_GAP`, `_HOLD`).
 
 Business rules are per client and live in the product: limits, house rules and owners in the
 **Policy** view (versioned); price book, hourly rate, daily AI budget and brand colour in

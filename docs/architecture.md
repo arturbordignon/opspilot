@@ -193,6 +193,19 @@ anything a crash left half-done; on stop it lets running work finish.
 | Ops briefing | 1 h | yes | The analyst writes a briefing, including autonomy recommendations |
 | Traffic simulator | 2 min | no | Demo only, off by default |
 
+### Demo mode
+
+`OPSPILOT_DEMO=1` (`opspilot serve --demo`) is the public demo (`demo/live.py`). Every model
+decision comes from `DemoLLM`, which picks the script matching the message's subject, plays it
+one paced turn at a time, and remaps the record ids the script mentions (ticket, invoice,
+lead) to the ids the real tools returned, so cases replay cleanly in any order. Messages
+nobody scripted are closed with an explanation. When a demo client has nothing in flight, the
+autopilot's demo driver sends its next scripted message (every `OPSPILOT_DEMO_GAP` seconds)
+and, once all have been seen and `OPSPILOT_DEMO_HOLD` seconds have passed, resets the client:
+fresh data, a month of history, the first cases already done. `default_llm()` returns
+`DemoLLM` in this mode, model missions don't run, and adding clients is refused, so a public
+deployment can never spend tokens.
+
 ## Security notes
 
 - Each client's data is in its own SQLite file; requests for an unknown workspace get a 404.
