@@ -1,0 +1,84 @@
+"""Command line: `opspilot init | serve | run | eval | approvals | approve | reject`."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="opspilot")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("init", help="create the database and load demo data")
+    p.add_argument("--reset", action="store_true", help="wipe and re-seed")
+
+    p = sub.add_parser("serve", help="run the API and dashboard")
+    p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8000)
+
+    p = sub.add_parser("run", help="process one inbound message now")
+    p.add_argument("--scenario", help="id from evals/cases.json")
+    p.add_argument("--sender")
+    p.add_argument("--subject", default="")
+    p.add_argument("--body")
+
+    p = sub.add_parser("eval", help="run the scenario evals against the live model")
+    p.add_argument("--only", nargs="*", help="case ids to run")
+    p.add_argument("--workers", type=int, default=4)
+
+    sub.add_parser("approvals", help="list pending approvals")
+    for name in ("approve", "reject"):
+        p = sub.add_parser(name, help=f"{name} a pending action")
+        p.add_argument("approval_id", type=int)
+        p.add_argument("--reviewer", default="cli")
+        p.add_argument("--note", default="")
+
+    args = parser.parse_args(argv)
+    from . import db
+
+    if args.cmd == "init":
+        db.init_db(reset=args.reset)
+        print(f"Database ready at {db.db_path()}")
+    elif args.cmd == "serve":
+        import uvicorn
+
+        uvicorn.run("opspilot.api:app", host=args.host, port=args.port)
+    elif args.cmd == "run":
+        from . import orchestrator
+        from .evals import load_cases
+
+        db.init_db()
+        if args.scenario:
+            case = next((c for c in load_cases() if c["id"] == args.scenario), None)
+            if not case:
+                parser.error(f"unknown scenario {args.scenario}")
+            sender, subject, body = case["sender"], case["subject"], case["body"]
+        elif args.sender and args.body:
+            sender, subject, body = args.sender, args.subject, args.body
+        else:
+            parser.error("give --scenario, or --sender and --body")
+        result = orchestrator.process(orchestrator.submit(sender, subject, body))
+        print(json.dumps(result, indent=2, default=str))
+    elif args.cmd == "eval":
+        from .evals import run, to_markdown
+
+        summary = run(args.only, args.workers)
+        print(to_markdown(summary))
+        return 0 if summary["passed"] == summary["total"] else 1
+    elif args.cmd == "approvals":
+        from . import approvals
+
+        for a in approvals.list_approvals("pending"):
+            print(f"#{a['id']} {a['agent']}.{a['tool']} {json.dumps(a['args'])}\n    {a['reason']}")
+    else:
+        from . import approvals
+
+        fn = approvals.approve if args.cmd == "approve" else approvals.reject
+        print(json.dumps(fn(args.approval_id, args.reviewer, args.note), indent=2, default=str))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
