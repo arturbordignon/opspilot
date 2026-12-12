@@ -16,6 +16,7 @@ from pydantic import BaseModel, ValidationError
 
 from opspilot.agents.base import AgentSpec
 from opspilot.core import approvals, events, state
+from opspilot.core import policy as policy_store
 from opspilot.core.config import Settings, get_settings
 from opspilot.core.llm import LLM, ToolCall
 from opspilot.core.tools import ToolContext, ToolError, clean_schema, get_tool
@@ -73,8 +74,10 @@ def dispatch(call: ToolCall, spec: AgentSpec, ctx: ToolContext) -> tuple[Any, bo
         if tool.precheck:
             tool.precheck(args, ctx)
         if tool.risk == "write" and ctx.autonomy == "shadow":
+            review_id = approvals.request(ctx.run_id, spec.name, tool.name, args.model_dump(),
+                                          "Shadow mode: recorded, not executed. Do you agree?", mode="shadow")
             events.emit("simulated", f"would run {_describe(tool.name, args.model_dump())}",
-                        agent=spec.name, ref=f"run:{ctx.run_id}")
+                        agent=spec.name, ref=f"approval:{review_id}")
             return {
                 "status": "simulated",
                 "note": "Shadow mode: recorded for review, NOT executed. Continue as if a person will "
@@ -111,8 +114,10 @@ def run_agent(
 ) -> RunResult:
     settings = settings or get_settings()
     trace = RunTrace(spec.name, user_content, parent_id, channel)
+    policy = policy_store.active()
     ctx = ToolContext(trace.run_id, spec.name, settings, actor=f"agent:{spec.name}",
-                      autonomy=state.autonomy(spec.name))
+                      autonomy=state.autonomy(spec.name), policy=policy)
+    system = spec.system_prompt(policy)
     tools = [get_tool(name).schema() for name in spec.tools] + [_submit_tool(spec.output_model)]
     messages: list[dict[str, Any]] = [{"role": "user", "content": user_content}]
     nudged = False
@@ -120,7 +125,7 @@ def run_agent(
     try:
         for _ in range(settings.max_steps):
             started = time.monotonic()
-            turn = llm.complete(spec.system_prompt(settings), messages, tools)
+            turn = llm.complete(system, messages, tools)
             trace.step(
                 "llm", turn.model,
                 output={"text": turn.text, "tool_calls": [c.__dict__ for c in turn.tool_calls],
