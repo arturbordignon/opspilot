@@ -15,14 +15,15 @@ from opspilot.core.llm import ScriptedLLM
 from opspilot.demo.templates import DEMO_WORKSPACES, TEMPLATES, create_workspace
 
 
-def replay_workspace(slug: str, template_key: str) -> list[dict]:
+def replay_workspace(slug: str, template_key: str, upto: int | None = None) -> list[dict]:
+    """Reset a demo client and replay its scripted cases (the first `upto` of them, if given)."""
     template = TEMPLATES[template_key]
     create_workspace(slug, template_key, reset=True)
     cases = {c["id"]: c for c in template.scenarios()}
     results = []
     with workspace.use(slug):
         # Record ids in the scripts assume this order on freshly seeded data.
-        for case_id, turns in template.scripts.items():
+        for case_id, turns in list(template.scripts.items())[:upto]:
             case = cases[case_id]
             inbound_id = orchestrator.submit(case["sender"], case["subject"], case["body"])
             results.append(orchestrator.process(inbound_id, ScriptedLLM([dict(t) for t in turns])))
