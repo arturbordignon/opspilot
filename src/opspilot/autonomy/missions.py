@@ -184,5 +184,8 @@ def run(name: str, llm_factory: Callable[[], LLM] = default_llm) -> str:
 
 
 def due() -> list[str]:
+    from opspilot.demo import live
+
     now = time.time()
-    return [r["name"] for r in list_missions() if r["enabled"] and now - r["last_run_at"] >= r["interval_s"]]
+    return [r["name"] for r in list_missions() if r["enabled"] and now - r["last_run_at"] >= r["interval_s"]
+            and not (live.enabled() and r["uses_model"])]  # the public demo has no model to spend

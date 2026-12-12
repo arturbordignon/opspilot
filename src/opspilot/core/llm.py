@@ -126,6 +126,9 @@ class ScriptedLLM:
 
 def default_llm() -> LLM:
     from opspilot.core.config import get_settings
+    from opspilot.demo import live
 
+    if live.enabled():  # the public demo never calls a model
+        return live.DemoLLM()
     settings = get_settings()
     return ClaudeLLM(settings.model, settings.effort)
