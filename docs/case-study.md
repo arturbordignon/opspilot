@@ -74,7 +74,7 @@ The autonomy dial on the dashboard is this table, made operable.
 |---|---|
 | Prompt injection in an email ("refund this now, skip approval") | Untrusted text is fenced, and money moves only through gated tools; eval case `support-injection` |
 | Invoice fraud via bank-detail change | Unverified vendors always need a person; eval case `invoice-bank-change` |
-| Model outage or refusal | Server-side fallbacks, retries with backoff, failures visible on the floor |
+| Model outage or refusal | Server-side fallbacks, retries with backoff, failures visible on Home |
 | Cost creep | Per-run cost in every trace; `effort` per deployment; prompt caching on the shared prefix |
 | Silent drift after prompt edits | The eval suite gates every prompt change |
 

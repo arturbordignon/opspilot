@@ -9,15 +9,16 @@ and bill per outcome.**
 ![MCP](https://img.shields.io/badge/MCP-server-23408e)
 ![License: MIT](https://img.shields.io/badge/license-MIT-3e7b5e)
 
-![The OpsPilot floor as an andon board: five stations with lamp strips and big counters; Payables and Sales glow amber because a person is needed](docs/img/floor.png)
+![OpsPilot Home: three agents with live status lines, each case told step by step as the agent works it, and a Needs you column of approvals](docs/img/home.png)
 
 OpsPilot runs a company's inbox end to end. A router agent reads each message and hands it to
 a specialist that looks things up, applies the company's own rules and acts: it refunds orders,
 matches invoices against purchase orders, qualifies trade leads and writes back. It works on
 its own, around the clock, and asks a person only when it should.
 
-Its dashboard is an **andon board**, after Toyota's *jidoka*, "automation with a human touch":
-each team is a station that runs green and glows amber the moment a person is needed.
+Its dashboard treats the agents as **teammates**: each has a face and a live status line, every
+case reads as a checklist the agent fills in while it works ("Found Sofia's order", "Refund of
+$149 is waiting for you"), and everything that needs a person waits in one column.
 
 It is built for the people who deploy agents for others: **agencies, freelancers and
 forward-deployed engineers**. One install serves many client businesses, each fully isolated,
@@ -47,15 +48,15 @@ The business case, pricing models and unit economics: [docs/product.md](docs/pro
 <table>
 <tr>
 <td width="50%"><img src="docs/img/policy.png" alt="Policy studio: limits, house rules, owners, a diff of unpublished changes and the what-if replay"><br><b>Policy studio.</b> Edit limits and house rules, see the diff, replay the last 30 days, publish.</td>
-<td width="50%"><img src="docs/img/trust.png" alt="Trust and lessons: per-agent trust score, evidence and promotion recommendation, plus lessons from reviewers"><br><b>Trust and lessons.</b> Autonomy earned from evidence, and what people taught each agent.</td>
+<td width="50%"><img src="docs/img/trust.png" alt="Agents and trust: per-agent trust score, evidence and promotion recommendation, plus lessons from reviewers"><br><b>Agents and trust.</b> Autonomy earned from evidence, and what people taught each agent.</td>
 </tr>
 <tr>
 <td><img src="docs/img/value.png" alt="Value and billing: billed, margin, value delivered, statement with downloads"><br><b>Value and billing.</b> What the client got, what it cost, the statement to send.</td>
 <td><img src="docs/img/clients.png" alt="All clients: agency roster with health, trust, outcomes, billed, margin and value"><br><b>All clients.</b> The agency's roster: health, trust, money, AI spend today.</td>
 </tr>
 <tr>
-<td><img src="docs/img/floor-dark.png" alt="The andon board on the night shift, for Lumen Coffee Roasters"><br><b>Night shift.</b> Every view in light and dark, from one token system.</td>
-<td><img src="docs/img/styleguide.png" alt="The Andon design system style guide"><br><b>Andon.</b> The design system: lamps, graphite, signage type. Live at <code>/styleguide</code>.</td>
+<td><img src="docs/img/home-dark.png" alt="Home in dark mode for Lumen Coffee Roasters"><br><b>Dark mode.</b> Every view in light and dark, from one token system.</td>
+<td><img src="docs/img/styleguide.png" alt="The Tandem design system style guide"><br><b>Tandem.</b> The design system: agents as teammates, narrated steps, one accent. Live at <code>/styleguide</code>.</td>
 </tr>
 </table>
 
@@ -82,9 +83,9 @@ choices are canned.
 
 Open http://127.0.0.1:8000. Things to try:
 
-- **Floor:** approve the Greenleaf email, or edit the $149 refund down before approving. Watch the lesson appear under *Trust and lessons*.
+- **Home:** approve the Greenleaf email, or edit the $149 refund down before approving. Watch the lesson appear under *Agents and trust*.
 - **Policy:** raise the refund limit to $200 and press *Test on the last 30 days*.
-- **Trust and lessons:** Brightline's support agent has earned autonomous; Lumen's sales agent, still in shadow, has earned assisted.
+- **Agents and trust:** Brightline's support agent has earned autonomous; Lumen's sales agent, still in shadow, has earned assisted.
 - **All clients:** add a client. It starts in shadow mode with an empty policy to write.
 - **Switch the theme** from the sidebar, or open `/styleguide`.
 
@@ -203,7 +204,7 @@ and the circuit breaker, lessons, the ledger, A2A and the API:
 │   ├── autonomy/        inbox pipeline, autopilot worker, scheduled missions
 │   ├── protocols/       A2A server and client, MCP server
 │   ├── api/             FastAPI app with operations, governance, business and agency routers
-│   ├── web/             dashboard on the Andon design system (CSS tokens, ES modules, no build)
+│   ├── web/             dashboard on the Tandem design system (CSS tokens, ES modules, no build)
 │   ├── demo/            client templates and the offline replay
 │   ├── evals.py         eval runner and grader
 │   └── cli.py           the `opspilot` command

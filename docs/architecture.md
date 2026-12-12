@@ -69,7 +69,7 @@ flowchart LR
 | `src/opspilot/autonomy/` | The inbox pipeline, the autopilot worker, scheduled missions |
 | `src/opspilot/protocols/` | A2A server and client, MCP server |
 | `src/opspilot/api/` | FastAPI app and routers: operations, governance, business, agency |
-| `src/opspilot/web/` | Dashboard on the Andon design system: CSS tokens and components, ES modules, no build |
+| `src/opspilot/web/` | Dashboard on the Tandem design system: CSS tokens and components, ES modules, no build |
 | `src/opspilot/demo/` | Client templates (Brightline, Lumen, blank) and the offline replay |
 
 ## Workspaces
@@ -136,6 +136,12 @@ the amount, or rejects it with a reason; an edit or a reason becomes a lesson.
 **What-if simulator** (`core/simulator.py`): re-runs the gate on every write action from the
 last 30 days under a candidate policy or autonomy setting. Reports what would have run, been
 held or only recorded, and how much money would have moved without review. No model calls.
+
+**Narration** (`core/narrate.py`): turns each trace step into the sentence a person would
+use ("Found Sofia Ramirez with 1 order", "Refund of $149.00 on O-1003 is waiting for you") with
+a state the dashboard can show: done, thought, held, recorded (shadow) or error. `/api/cases`
+returns recent messages as cases with their narrated steps, including a run still in progress,
+and `/api/agents` gives each agent a live status line.
 
 **Review queue** (`core/approvals.py`): gate reviews (approve, edit then approve, reject) and
 shadow reviews (agree, disagree). Approving re-runs the prechecks against current data, then

@@ -84,7 +84,7 @@ finish a case, so the invoice and the audit trail are the same data.
 
 1. Real connectors per vertical: Gmail and IMAP, Shopify, Zendesk, QuickBooks and Xero, HubSpot.
 2. Authentication with roles: agency admin, client ops lead, reviewer; approvals by role.
-3. Client portal: the client's own login to its floor, queue and statements, in its brand colour.
+3. Client portal: the client's own login to its Home, decisions and statements, in its brand colour.
 4. Stripe metering from the outcome ledger, so statements become invoices.
 5. More templates: dental clinics, property management, logistics, each with seed policy and
    house rules an agency can start from.
