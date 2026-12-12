@@ -1,0 +1,192 @@
+/*
+ * Glaze: the OpsPilot design system.
+ * Cobalt glaze on porcelain (light) and night glaze (dark).
+ *
+ * Layer 1, primitives: raw palette and scales. Never use them in components.
+ * Layer 2, semantic roles: what a colour or size is for. Components use only these.
+ */
+
+/* ---- Layer 1: primitives ---------------------------------------------------------- */
+:root {
+  --cobalt-50: #eef2fb;
+  --cobalt-100: #dfe6f6;
+  --cobalt-200: #c3d0ef;
+  --cobalt-300: #97acdf;
+  --cobalt-400: #6683cc;
+  --cobalt-500: #3b5bb5;
+  --cobalt-600: #2d4ca2;
+  --cobalt-700: #23408e;
+  --cobalt-800: #1b3372;
+  --cobalt-900: #13244f;
+
+  --ink-300: #a3abb9;
+  --ink-400: #7a8496;
+  --ink-500: #4b5568;
+  --ink-600: #333d50;
+  --ink-700: #1a2233;
+
+  --porcelain-0: #ffffff;
+  --porcelain-25: #f7f9f8;
+  --porcelain-50: #eef1f0;
+  --porcelain-100: #e4e9e7;
+  --porcelain-200: #d3dbd8;
+  --porcelain-300: #b9c4c0;
+
+  --celadon-50: #eef5f0;
+  --celadon-100: #e1ebe4;
+  --celadon-200: #c9d8cd;
+  --celadon-500: #3e7b5e;
+  --celadon-700: #24553f;
+
+  --ochre-50: #fdf7ea;
+  --ochre-100: #f6e8c9;
+  --ochre-500: #b7790a;
+  --ochre-700: #7a5206;
+
+  --oxblood-50: #fcf0f0;
+  --oxblood-100: #f4dcdc;
+  --oxblood-500: #9b2c2c;
+  --oxblood-700: #6f1d1d;
+
+  /* night glaze */
+  --night-950: #121a30;
+  --night-900: #16203a;
+  --night-850: #1b2745;
+  --night-800: #213052;
+  --night-700: #2c3d66;
+  --night-600: #3a4d7a;
+
+  /* type: Familjen Grotesk, 1.2 modular scale from 15px */
+  --font-sans: "Familjen Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --text-xs: 0.75rem;     /* 12 */
+  --text-sm: 0.8125rem;   /* 13 */
+  --text-md: 0.9375rem;   /* 15, body */
+  --text-lg: 1.0625rem;   /* 17 */
+  --text-xl: 1.25rem;     /* 20 */
+  --text-2xl: 1.5rem;     /* 24 */
+  --text-3xl: 1.8125rem;  /* 29 */
+  --text-4xl: 2.1875rem;  /* 35 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.5;
+  --tracking-tight: -0.015em;
+
+  /* space: 4px grid */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* radius grows with the size of the thing it rounds */
+  --radius-sm: 8px;    /* controls */
+  --radius-md: 12px;   /* items inside panels */
+  --radius-lg: 16px;   /* panels */
+  --radius-xl: 22px;   /* stages, the floor */
+  --radius-pill: 999px;
+
+  /* motion */
+  --duration-quick: 120ms;   /* hover, press */
+  --duration-state: 240ms;   /* a control changes state */
+  --duration-layout: 400ms;  /* something moves place */
+  --duration-travel: 800ms;  /* a message travels the floor */
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  --z-nav: 20;
+  --z-drawer: 40;
+  --z-toast: 50;
+}
+
+/* ---- Layer 2: semantic roles, light (cobalt on porcelain) ------------------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--porcelain-50);
+  --surface: var(--porcelain-0);
+  --surface-raised: var(--porcelain-25);
+  --surface-sunken: var(--porcelain-50);
+  --surface-tint: var(--celadon-100);
+  --border: var(--porcelain-200);
+  --border-strong: var(--porcelain-300);
+
+  --text: var(--ink-700);
+  --text-muted: var(--ink-500);
+  --text-subtle: var(--ink-400);
+  --text-on-accent: #ffffff;
+
+  --accent: var(--cobalt-700);
+  --accent-hover: var(--cobalt-500);
+  --accent-soft: var(--cobalt-100);
+  --accent-softer: var(--cobalt-50);
+  --focus: var(--cobalt-500);
+
+  --success: var(--celadon-500);
+  --success-soft: var(--celadon-100);
+  --success-text: var(--celadon-700);
+  --warning: var(--ochre-500);
+  --warning-soft: var(--ochre-100);
+  --warning-text: var(--ochre-700);
+  --danger: var(--oxblood-500);
+  --danger-soft: var(--oxblood-100);
+  --danger-text: var(--oxblood-700);
+
+  /* autonomy levels have their own colours: grey, celadon, cobalt */
+  --level-shadow: #e6e9ec;
+  --level-assisted: var(--celadon-100);
+  --level-autonomous: var(--cobalt-100);
+
+  --shadow-lift: 0 1px 0 rgba(26, 34, 51, 0.06);
+  --shadow-overlay: 0 16px 40px -12px rgba(19, 36, 79, 0.28);
+  --scrim: rgba(26, 34, 51, 0.28);
+}
+
+/* ---- Layer 2: semantic roles, dark (night glaze) ---------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--night-900);
+  --surface: var(--night-850);
+  --surface-raised: var(--night-800);
+  --surface-sunken: var(--night-950);
+  --surface-tint: #1f3a35;
+  --border: var(--night-700);
+  --border-strong: var(--night-600);
+
+  --text: #e9edf6;
+  --text-muted: #b5bfd4;
+  --text-subtle: #8792ab;
+  --text-on-accent: #0f1730;
+
+  --accent: #9db2f0;
+  --accent-hover: #c0cdf6;
+  --accent-soft: #283a6b;
+  --accent-softer: #1f2d52;
+  --focus: #9db2f0;
+
+  --success: #79c4a0;
+  --success-soft: #1d3a31;
+  --success-text: #a6dcc0;
+  --warning: #e5b04a;
+  --warning-soft: #3d311b;
+  --warning-text: #f0cd85;
+  --danger: #e58b8b;
+  --danger-soft: #432226;
+  --danger-text: #f2b4b4;
+
+  --level-shadow: #222c44;
+  --level-assisted: #1d3a31;
+  --level-autonomous: #283a6b;
+
+  --shadow-lift: 0 1px 0 rgba(0, 0, 0, 0.25);
+  --shadow-overlay: 0 18px 44px -12px rgba(0, 0, 0, 0.6);
+  --scrim: rgba(8, 12, 24, 0.55);
+}

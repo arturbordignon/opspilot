@@ -1,0 +1,44 @@
+/* Glaze: base element styles. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg); }
+body {
+  margin: 0;
+  color: var(--text);
+  font: var(--weight-regular) var(--text-md) / var(--leading-normal) var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01";
+}
+
+h1, h2, h3, h4 { margin: 0; letter-spacing: var(--tracking-tight); line-height: var(--leading-tight); }
+h1 { font-size: var(--text-3xl); font-weight: var(--weight-semibold); }
+h2 { font-size: var(--text-xl); font-weight: var(--weight-semibold); }
+h3 { font-size: var(--text-lg); font-weight: var(--weight-semibold); }
+h4 { font-size: var(--text-md); font-weight: var(--weight-semibold); }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-hover); }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+code, pre { font-family: var(--font-mono); }
+pre {
+  font-size: var(--text-xs); line-height: 1.55; margin: 0;
+  background: var(--surface-sunken); color: var(--text); border-radius: var(--radius-sm);
+  padding: var(--space-3); overflow: auto; max-height: 300px; white-space: pre-wrap; word-break: break-word;
+}
+hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-6) 0; }
+::selection { background: var(--accent-soft); }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--radius-sm); }
+
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-muted); }
+.subtle { color: var(--text-subtle); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* No motion until the first layout has settled: movement should only ever mean a change. */
+body:not(.is-ready) *, body:not(.is-ready) *::before, body:not(.is-ready) *::after { transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
