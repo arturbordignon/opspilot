@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Automate refund and order emails with an AI agent | OpsPilot</title>
-<meta name="description" content="An AI support agent that answers order questions, cancels and refunds within your limits, and asks you before anything bigger. Open source and self-hosted.">
+<title>Automate “Where is my order?” and refund emails | OpsPilot</title>
+<meta name="description" content="Order-status questions are about 18% of e-commerce support requests. An AI agent that answers them, and refunds only within limits you set.">
 <link rel="canonical" href="https://opspilot.netlify.app/use-cases/ecommerce-customer-support/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#fafafb">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="OpsPilot">
-<meta property="og:title" content="Automate refund and order emails with an AI agent | OpsPilot">
-<meta property="og:description" content="An AI support agent that answers order questions, cancels and refunds within your limits, and asks you before anything bigger. Open source and self-hosted.">
+<meta property="og:title" content="Automate “Where is my order?” and refund emails | OpsPilot">
+<meta property="og:description" content="Order-status questions are about 18% of e-commerce support requests. An AI agent that answers them, and refunds only within limits you set.">
 <meta property="og:url" content="https://opspilot.netlify.app/use-cases/ecommerce-customer-support/">
 <meta property="og:image" content="https://opspilot.netlify.app/assets/og/support.png">
 <meta property="og:image:width" content="1200">
@@ -27,8 +27,8 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Answer refund and order emails automatically, with your limits in charge",
-  "description": "An AI support agent that answers order questions, cancels and refunds within your limits, and asks you before anything bigger. Open source and self-hosted.",
+  "headline": "Answer “Where is my order?” and refund emails fast, without a chatbot giving money away",
+  "description": "Order-status questions are about 18% of e-commerce support requests. An AI agent that answers them, and refunds only within limits you set.",
   "url": "https://opspilot.netlify.app/use-cases/ecommerce-customer-support/",
   "datePublished": "2026-12-12",
   "dateModified": "2026-12-12",
@@ -43,6 +43,11 @@
     "name": "OpsPilot",
     "url": "https://opspilot.netlify.app/"
   },
+  "citation": [
+    "https://aircall.io/blog/research/customer-service-wait-time-infographic",
+    "https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/",
+    "https://www.clickpost.ai/en-us/blog/wismo-statistics"
+  ],
   "image": "https://opspilot.netlify.app/assets/og/support.png"
 }
 </script>
@@ -136,11 +141,16 @@
 <li><a href="../../index.html">OpsPilot</a></li>
 <li><a href="../../use-cases/index.html">Use cases</a></li>
 <li aria-current="page">Customer support for online stores</li></ol>
-  <h1 class="display">Answer refund and order emails automatically, with your limits in charge</h1>
+  <h1 class="display">Answer “Where is my order?” and refund emails fast, without a chatbot giving money away</h1>
   <p class="answer-box">OpsPilot&#x27;s support agent reads each customer email, looks up the customer and their order, checks your help articles and resolves it: a delivery update, a cancellation or a refund. Refunds above your limit wait for a person to approve, edit or reject, and every reply and decision is logged.</p>
   <div class="actions"><a class="btn btn--dark" href="../../index.html#start">Run it free</a><a class="btn btn--line" href="https://github.com/arturbordignon/opspilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Star on GitHub</a></div>
 </div></section>
 <div class="page-body"><div class="wrap">
+  <section class="block"><h2>The problem, in numbers</h2>
+<ul class="evidence">
+<li><b>18%</b><p>of e-commerce support requests are “Where is my order?” questions, on average.<cite><a href="https://www.clickpost.ai/en-us/blog/wismo-statistics" rel="noopener">Gorgias merchant data, via ClickPost</a></cite></p></li>
+<li><b>94%</b><p>of online shoppers want an email reply within 24 hours, and 48% within 6 hours.<cite><a href="https://aircall.io/blog/research/customer-service-wait-time-infographic" rel="noopener">Aircall survey of 750 online shoppers, 2019</a></cite></p></li></ul><div class="incidents">
+<article class="incident"><h3>An airline had to honour a refund its chatbot made up</h3><p>Air Canada&#x27;s website chatbot told a customer he could claim a bereavement refund afterwards. The airline refused, then argued the chatbot was responsible for its own words. A British Columbia tribunal ruled the company was liable and ordered it to pay (2024).</p><small>Source: <a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" rel="noopener">American Bar Association, 2024</a></small></article></div></section>
   <div class="page-cols">
     <div>
 <article class="case" id="case-plates" data-play aria-label="Case: Plates arrived broken">
@@ -199,9 +209,14 @@
 <tr><td>Refunds without a person</td><td><span class="no">No</span></td><td>Varies</td><td>Only within your limit</td></tr>
 <tr><td>Learns from your corrections</td><td><span class="no">No</span></td><td>Rarely</td><td><span class="yes">Yes</span></td></tr>
 <tr><td>Shows every step it took</td><td><span class="no">No</span></td><td><span class="no">No</span></td><td><span class="yes">Yes</span></td></tr></tbody></table></div></section>
+  <section class="block sources"><h2>Sources</h2>
+<ol>
+<li><a href="https://www.clickpost.ai/en-us/blog/wismo-statistics" rel="noopener">Gorgias merchant data, via ClickPost</a></li>
+<li><a href="https://aircall.io/blog/research/customer-service-wait-time-infographic" rel="noopener">Aircall survey of 750 online shoppers, 2019</a></li>
+<li><a href="https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/" rel="noopener">American Bar Association, 2024</a></li></ol></section>
   <section class="block"><h2>More ways to use OpsPilot</h2>
 <ul class="use-list">
-<li><a href="../../use-cases/accounts-payable-automation/index.html"><span class="avatar avatar--lg" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Accounts payable and invoice checks</h3><p>3-way matching, duplicate checks and fraud holds before a payment is ever scheduled.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+<li><a href="../../use-cases/accounts-payable-automation/index.html"><span class="avatar avatar--lg" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Invoice fraud and overcharges</h3><p>Holds bank-change requests, matches every invoice to its PO, blocks duplicates before anything is paid.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
 <li><a href="../../use-cases/b2b-lead-qualification/index.html"><span class="avatar avatar--lg" data-agent="leads" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01"/></svg></span><div><h3>Wholesale and B2B lead qualification</h3><p>Research, scoring and routing for trade enquiries, with the reply drafted for you.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
 <li><a href="../../use-cases/safe-ai-rollout/index.html"><span class="avatar avatar--lg" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Rolling out AI safely</h3><p>Shadow mode, trust scores from your reviews, and a circuit breaker that steps agents back down.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
 <li><a href="../../use-cases/ai-agent-roi/index.html"><span class="avatar avatar--lg" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div><h3>Measuring ROI and changing the rules</h3><p>Time saved, money protected and pipeline, against AI cost, plus rules you can test before publishing.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></section>
@@ -221,7 +236,7 @@
     <div><h2>Use cases</h2>
 <ul>
 <li><a href="../../use-cases/ecommerce-customer-support/index.html">Customer support for online stores</a></li>
-<li><a href="../../use-cases/accounts-payable-automation/index.html">Accounts payable and invoice checks</a></li>
+<li><a href="../../use-cases/accounts-payable-automation/index.html">Invoice fraud and overcharges</a></li>
 <li><a href="../../use-cases/b2b-lead-qualification/index.html">Wholesale and B2B lead qualification</a></li>
 <li><a href="../../use-cases/safe-ai-rollout/index.html">Rolling out AI safely</a></li>
 <li><a href="../../use-cases/ai-agent-roi/index.html">Measuring ROI and changing the rules</a></li></ul></div>

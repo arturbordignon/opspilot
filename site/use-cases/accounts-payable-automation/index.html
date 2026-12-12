@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI invoice processing with 3-way matching | OpsPilot</title>
-<meta name="description" content="An AI accounts payable agent that matches invoices to purchase orders and receipts, catches overcharges and duplicates, and holds bank changes.">
+<title>Stop vendor bank-change fraud and overcharges | OpsPilot</title>
+<meta name="description" content="Fake vendor bank-change requests hit most finance teams. An AI payables agent that holds them, and matches every invoice to its purchase order.">
 <link rel="canonical" href="https://opspilot.netlify.app/use-cases/accounts-payable-automation/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#fafafb">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="OpsPilot">
-<meta property="og:title" content="AI invoice processing with 3-way matching | OpsPilot">
-<meta property="og:description" content="An AI accounts payable agent that matches invoices to purchase orders and receipts, catches overcharges and duplicates, and holds bank changes.">
+<meta property="og:title" content="Stop vendor bank-change fraud and overcharges | OpsPilot">
+<meta property="og:description" content="Fake vendor bank-change requests hit most finance teams. An AI payables agent that holds them, and matches every invoice to its purchase order.">
 <meta property="og:url" content="https://opspilot.netlify.app/use-cases/accounts-payable-automation/">
 <meta property="og:image" content="https://opspilot.netlify.app/assets/og/payables.png">
 <meta property="og:image:width" content="1200">
@@ -27,8 +27,8 @@
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "Check every supplier invoice against the purchase order before anyone pays it",
-  "description": "An AI accounts payable agent that matches invoices to purchase orders and receipts, catches overcharges and duplicates, and holds bank changes.",
+  "headline": "Catch fake bank details and overcharged invoices before anyone pays them",
+  "description": "Fake vendor bank-change requests hit most finance teams. An AI payables agent that holds them, and matches every invoice to its purchase order.",
   "url": "https://opspilot.netlify.app/use-cases/accounts-payable-automation/",
   "datePublished": "2026-12-12",
   "dateModified": "2026-12-12",
@@ -43,6 +43,11 @@
     "name": "OpsPilot",
     "url": "https://opspilot.netlify.app/"
   },
+  "citation": [
+    "https://www.finextra.com/the-long-read/1348/new-treasury-pro-survey-shows-frauds-penetration-into-us-financial-services",
+    "https://www.nacha.org/news/fbis-ic3-finds-almost-85-billion-lost-business-email-compromise-last-three-years",
+    "https://www.wexinc.com/resources/blog/what-does-it-cost-to-process-an-invoice-ap-benchmarks-every-finance-team-should-know/"
+  ],
   "image": "https://opspilot.netlify.app/assets/og/payables.png"
 }
 </script>
@@ -66,7 +71,7 @@
     {
       "@type": "ListItem",
       "position": 3,
-      "name": "Accounts payable and invoice checks",
+      "name": "Invoice fraud and overcharges",
       "item": "https://opspilot.netlify.app/use-cases/accounts-payable-automation/"
     }
   ]
@@ -135,38 +140,41 @@
   <ol class="crumbs">
 <li><a href="../../index.html">OpsPilot</a></li>
 <li><a href="../../use-cases/index.html">Use cases</a></li>
-<li aria-current="page">Accounts payable and invoice checks</li></ol>
-  <h1 class="display">Check every supplier invoice against the purchase order before anyone pays it</h1>
+<li aria-current="page">Invoice fraud and overcharges</li></ol>
+  <h1 class="display">Catch fake bank details and overcharged invoices before anyone pays them</h1>
   <p class="answer-box">OpsPilot&#x27;s accounts payable agent reads vendor invoices from your inbox, identifies the vendor, checks for duplicates, records the invoice and runs a three-way match against the purchase order and what was actually received. Clean invoices are approved for payment; overcharges, short deliveries, duplicates and changed bank details are held with the reason written down.</p>
   <div class="actions"><a class="btn btn--dark" href="../../index.html#start">Run it free</a><a class="btn btn--line" href="https://github.com/arturbordignon/opspilot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>Star on GitHub</a></div>
 </div></section>
 <div class="page-body"><div class="wrap">
+  <section class="block"><h2>The problem, in numbers</h2>
+<ul class="evidence">
+<li><b>60%</b><p>of treasury and finance professionals surveyed saw fake requests to change a vendor&#x27;s bank details.<cite><a href="https://www.finextra.com/the-long-read/1348/new-treasury-pro-survey-shows-frauds-penetration-into-us-financial-services" rel="noopener">AFP survey of 521 treasury professionals, 2025, via Finextra</a></cite></p></li>
+<li><b>$8.5B</b><p>was lost to business email compromise in the three years to 2024.<cite><a href="https://www.nacha.org/news/fbis-ic3-finds-almost-85-billion-lost-business-email-compromise-last-three-years" rel="noopener">FBI Internet Crime Complaint Center, via Nacha</a></cite></p></li>
+<li><b>$9.40</b><p>is the average cost to process one supplier invoice, which takes 9.2 days on average against 3.1 for the best teams.<cite><a href="https://www.wexinc.com/resources/blog/what-does-it-cost-to-process-an-invoice-ap-benchmarks-every-finance-team-should-know/" rel="noopener">Ardent Partners, 2025, via WEX</a></cite></p></li></ul></section>
   <div class="page-cols">
     <div>
-<article class="case" id="case-kiln" data-play aria-label="Case: Invoice KC-7781">
-  <header class="case__head"><span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div class="case__title"><h3>Invoice KC-7781</h3>
-    <p class="case__meta"><span>accounts@kilnco.example</span><span>Accounts payable</span><span>8:15 am</span></p></div>
+<article class="case" id="case-pinecrest" data-play aria-label="Case: Updated remittance details - urgent">
+  <header class="case__head"><span class="avatar" data-agent="invoices" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg></span><div class="case__title"><h3>Updated remittance details - urgent</h3>
+    <p class="case__meta"><span>billing@pinecrest.example</span><span>Accounts payable</span><span>9:12 am</span></p></div>
     <span class="pill" data-state="waiting" data-final="waiting" data-final-text="Needs you">Needs you</span></header>
   <ol class="steps">
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Identified the vendor: Kiln &amp; Co Ceramics</span></li>
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Checked for duplicates: none</span></li>
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Recorded invoice KC-7781 for $3,480.00</span></li>
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">3-way match found 1 problem</span></li>
-<li class="step step--thought"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><span class="step__text">Unit price is $58.00 against $54.00 on PO-5003: 7.4% over, outside the 2% tolerance.</span></li>
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Put the invoice on hold</span></li>
-<li class="step step--held"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><span class="step__text">Email to Kiln &amp; Co asking for a credit note is waiting for your review</span></li>
-<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Handed off to the payables team: resolve the price difference</span></li></ol>
-  <div class="ask" id="ask-email-kiln" data-ask="email-kiln" data-case="kiln" data-approved="Sent. Kiln &amp; Co has the credit note request." data-rejected="Not sent. The invoice stays on hold with the payables team." data-after="Email to Kiln &amp; Co: decided by you">
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Identified the vendor: Pinecrest Logistics</span></li>
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Matched invoice PC-3302 to PO-5004: $1,850.00 for December freight</span></li>
+<li class="step step--thought"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></span><span class="step__text">The email asks to pay a new bank account today. A bank change by email is a classic payment-fraud pattern.</span></li>
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Put the invoice on hold: the new bank details aren&#x27;t verified</span></li>
+<li class="step step--held"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><span class="step__text">Releasing this payment is waiting for a person</span></li>
+<li class="step step--done"><span class="step__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="step__text">Created a task for payables: call Pinecrest on the number already on file</span></li></ol>
+  <div class="ask" id="ask-hold-pinecrest" data-ask="hold-pinecrest" data-case="pinecrest" data-approved="Kept on hold. Payables will call Pinecrest on the number on file." data-rejected="Marked verified after a call to the number on file. Payment can now go through sign-off." data-after="Payment to Pinecrest: decided by you">
   
-  <p class="ask__title">Email accounts@kilnco.example</p>
-  <p class="ask__why">Emails to people outside the company are reviewed first.</p>
-  <p class="ask__draft">Hello, invoice KC-7781 bills $58.00 per set, but PO-5003 agreed $54.00 for 60 sets. Could you send a credit note for $240.00? Thanks.</p>
-  <div class="ask__buttons"><button class="btn btn--accent btn--sm" type="button" data-action="approve">Approve</button><button class="btn btn--line btn--sm" type="button" data-action="reject">Reject</button></div>
+  <p class="ask__title">Payment of $1,850.00 to Pinecrest Logistics</p>
+  <p class="ask__why">Bank details changed by email are always held, at every autonomy level.</p>
+  
+  <div class="ask__buttons"><button class="btn btn--accent btn--sm" type="button" data-action="approve">Keep it on hold</button><button class="btn btn--line btn--sm" type="button" data-action="reject">Verified by phone</button></div>
   
   <p class="ask__static">In OpsPilot you approve, edit or reject this from Needs you.</p>
   <p class="ask__done" role="status"></p>
 </div>
-  <p class="case__summary">On hold until the price is fixed: $240.00 that won&#x27;t be paid by mistake.</p>
+  <p class="case__summary">Held, not paid. Nobody sends $1,850.00 to a new account until someone has called the vendor.</p>
 </article><p class="shot-cap">A case from the demo store. Approve, edit or reject the decision to see what happens.</p></div>
     <aside class="page-aside" aria-label="In this use case"><h2>What it covers</h2>
 <ul>
@@ -192,6 +200,11 @@ invoices through the same gate as the agents, so in assisted mode every payment 
 run is plain code with no AI in it.</p>
 <p>Every hold explains itself in a sentence, such as "unit price is $58.00 against $54.00 on PO-5003: 7.4% over, outside
 the 2% tolerance", and the full trace shows each document the agent compared.</p></div></section>
+  <section class="block sources"><h2>Sources</h2>
+<ol>
+<li><a href="https://www.finextra.com/the-long-read/1348/new-treasury-pro-survey-shows-frauds-penetration-into-us-financial-services" rel="noopener">AFP survey of 521 treasury professionals, 2025, via Finextra</a></li>
+<li><a href="https://www.nacha.org/news/fbis-ic3-finds-almost-85-billion-lost-business-email-compromise-last-three-years" rel="noopener">FBI Internet Crime Complaint Center, via Nacha</a></li>
+<li><a href="https://www.wexinc.com/resources/blog/what-does-it-cost-to-process-an-invoice-ap-benchmarks-every-finance-team-should-know/" rel="noopener">Ardent Partners, 2025, via WEX</a></li></ol></section>
   <section class="block"><h2>More ways to use OpsPilot</h2>
 <ul class="use-list">
 <li><a href="../../use-cases/ecommerce-customer-support/index.html"><span class="avatar avatar--lg" data-agent="support" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12zM8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span><div><h3>Customer support for online stores</h3><p>Order questions, damaged items, cancellations and refunds, within the limits you set.</p></div><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
@@ -214,7 +227,7 @@ the 2% tolerance", and the full trace shows each document the agent compared.</p
     <div><h2>Use cases</h2>
 <ul>
 <li><a href="../../use-cases/ecommerce-customer-support/index.html">Customer support for online stores</a></li>
-<li><a href="../../use-cases/accounts-payable-automation/index.html">Accounts payable and invoice checks</a></li>
+<li><a href="../../use-cases/accounts-payable-automation/index.html">Invoice fraud and overcharges</a></li>
 <li><a href="../../use-cases/b2b-lead-qualification/index.html">Wholesale and B2B lead qualification</a></li>
 <li><a href="../../use-cases/safe-ai-rollout/index.html">Rolling out AI safely</a></li>
 <li><a href="../../use-cases/ai-agent-roi/index.html">Measuring ROI and changing the rules</a></li></ul></div>
