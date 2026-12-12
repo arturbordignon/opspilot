@@ -7,7 +7,7 @@
   <meta name="description" content="Deploy, prove and bill autonomous back-office agents for every client.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/tokens.css">
   <link rel="stylesheet" href="/static/css/base.css">
   <link rel="stylesheet" href="/static/css/components.css">
@@ -23,7 +23,11 @@
   <div class="shell">
     <aside class="sidebar" aria-label="Client and navigation">
       <a class="brand" href="#/" aria-label="OpsPilot">
-        <span class="brand__mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="2" width="13" height="13" rx="4" fill="var(--accent)"/>
+          <rect x="9" y="9" width="13" height="13" rx="4" fill="var(--text)" fill-opacity="0.9"/>
+          <rect x="9" y="9" width="6" height="6" rx="1.5" fill="var(--surface)"/>
+        </svg>
         <span class="brand__name">OpsPilot</span>
       </a>
 
@@ -33,7 +37,7 @@
 
       <div class="sidebar__foot">
         <button class="link" id="theme-toggle" type="button">Switch to dark</button>
-        <a class="link" href="/styleguide">Andon design system</a>
+        <a class="link" href="/styleguide">Tandem design system</a>
         <a class="link" href="/docs" target="_blank" rel="noopener">API reference</a>
       </div>
     </aside>
@@ -41,7 +45,7 @@
     <div class="main">
       <header class="topbar">
         <div class="topbar__title">
-          <h1 id="view-title">Floor</h1>
+          <h1 id="view-title">Home</h1>
           <p id="view-subtitle"></p>
         </div>
         <div class="topbar__actions">

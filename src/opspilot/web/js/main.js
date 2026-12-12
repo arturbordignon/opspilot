@@ -3,17 +3,19 @@
 import { get, put } from "./lib/api.js";
 import { $, fill, h } from "./lib/dom.js";
 import { currentClient, setClient, store } from "./lib/store.js";
+import { icon } from "./components/icons.js";
 import { monogram, toast } from "./components/ui.js";
 
 const NAV = [
   { label: "Operate", items: [
-    { view: "floor", title: "Floor" }, { view: "runs", title: "Runs" },
+    { view: "home", title: "Home" }, { view: "runs", title: "Runs" },
     { view: "schedule", title: "Schedule" }, { view: "records", title: "Records" }] },
-  { label: "Govern", items: [{ view: "policy", title: "Policy" }, { view: "trust", title: "Trust and lessons" }] },
+  { label: "Govern", items: [{ view: "policy", title: "Policy" }, { view: "trust", title: "Agents and trust" }] },
   { label: "Business", items: [{ view: "value", title: "Value and billing" }, { view: "settings", title: "Client settings" }] },
   { label: "Agency", items: [{ view: "clients", title: "All clients" }, { view: "connect", title: "Connect" }] },
 ];
 const VIEWS = new Set(NAV.flatMap((g) => g.items.map((i) => i.view)));
+const ALIASES = { floor: "home" };   // old links keep working
 
 let current = null;      // the mounted view: { refresh, unmount }
 let stream = null;       // EventSource for the open client
@@ -26,7 +28,8 @@ export function go(view, param = "", client = store.client) {
 
 function parseHash() {
   const [client, view, ...rest] = location.hash.replace(/^#\/?/, "").split("/");
-  return { client: client || store.client, view: VIEWS.has(view) ? view : "floor", param: rest.join("/") };
+  const name = ALIASES[view] || view;
+  return { client: client || store.client, view: VIEWS.has(name) ? name : "home", param: rest.join("/") };
 }
 
 async function route() {
@@ -84,7 +87,7 @@ function renderNav(active) {
     h("div", { class: "nav__label" }, group.label),
     group.items.map((item) => h("a", { class: "nav__link", href: `#/${store.client}/${item.view}`,
       "aria-current": item.view === active ? "page" : null, "data-view": item.view },
-      h("span", {}, item.title), h("span", { class: "nav__count", hidden: true }))))));
+      icon(item.view), h("span", {}, item.title), h("span", { class: "nav__count", hidden: true }))))));
 }
 
 // ---- autopilot, counts --------------------------------------------------------------------
@@ -95,9 +98,9 @@ async function refreshChrome() {
     const btn = $("#autopilot");
     btn.setAttribute("aria-pressed", String(s.autopilot));
     const busy = s.worker.inflight?.length || 0;
-    $("#autopilot-state").textContent = !s.worker.alive ? "offline" : !s.autopilot ? "paused" : busy ? `working on ${busy}` : "watching";
+    $("#autopilot-state").textContent = !s.worker.alive ? "offline" : !s.autopilot ? "paused" : busy ? `${busy} in progress` : "on";
     const waiting = m.pending_approvals + m.shadow_reviews;
-    const count = $('.nav__link[data-view="floor"] .nav__count');
+    const count = $('.nav__link[data-view="home"] .nav__count');
     if (count) { count.hidden = !waiting; count.textContent = waiting; }
   } catch (err) {
     console.error(err);
@@ -107,7 +110,7 @@ async function refreshChrome() {
 $("#autopilot").addEventListener("click", async () => {
   const on = $("#autopilot").getAttribute("aria-pressed") !== "true";
   await put("/api/autopilot", { enabled: on });
-  toast(on ? `Autopilot engaged for ${currentClient().name}.` : `Autopilot paused for ${currentClient().name}. New work waits in the inbox.`);
+  toast(on ? `Autopilot on for ${currentClient().name}. Agents pick up new work as it arrives.` : `Autopilot paused for ${currentClient().name}. New work waits in the inbox.`);
   refreshChrome();
 });
 
@@ -150,7 +153,7 @@ async function start() {
   [store.clients, store.health] = await Promise.all([get("/api/workspaces"), get("/api/health")]);
   if (!store.clients.some((c) => c.slug === store.client) && store.clients.length) setClient(store.clients[0].slug);
   window.addEventListener("hashchange", route);
-  if (!location.hash || location.hash === "#/") go("floor");
+  if (!location.hash || location.hash === "#/") go("home");
   else await route();
   await document.fonts?.ready;
   requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("is-ready")));
