@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 
-from . import db
+from . import db, events
 from .config import get_settings
 from .tools import ToolContext, ToolError, get_tool
 
@@ -60,6 +60,8 @@ def approve(approval_id: int, reviewer: str, note: str = "") -> dict:
         (status, json.dumps(result, default=str), reviewer, note, approval_id),
     )
     db.audit(f"human:{reviewer}", f"approval.{status}", {"approval_id": approval_id, "tool": row["tool"]})
+    events.emit("decision", f"{reviewer} approved {row['tool']} ({status})", agent=row["agent"],
+                ref=f"approval:{approval_id}", level="success" if status == "executed" else "error")
     return {"approval_id": approval_id, "status": status, "result": result}
 
 
@@ -71,4 +73,6 @@ def reject(approval_id: int, reviewer: str, note: str = "") -> dict:
         (reviewer, note, approval_id),
     )
     db.audit(f"human:{reviewer}", "approval.rejected", {"approval_id": approval_id, "tool": row["tool"]})
+    events.emit("decision", f"{reviewer} rejected {row['tool']}", agent=row["agent"],
+                ref=f"approval:{approval_id}", level="warning")
     return {"approval_id": approval_id, "status": "rejected"}
