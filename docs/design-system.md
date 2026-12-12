@@ -1,93 +1,86 @@
-# Andon, the OpsPilot design system
+# Tandem, the OpsPilot design system
 
-Toyota's *jidoka*, "automation with a human touch", is the idea behind OpsPilot: machines run
-the line, and when anything is abnormal they stop and light the **andon** board so a person
-steps in. Andon is that idea made visual. Agents run the line; the moment a decision needs a
-person, that station's lamp turns amber.
+People and agents working in tandem. OpsPilot's dashboard treats each agent as a teammate:
+it has a name, a colour, a face and a one-line status ("Checking order O-1003…", "Waiting for
+you on 2 decisions"). Its work reads as a checklist that fills in while it works, written the
+way a colleague would report it. Everything that needs a person waits in one column.
+
+The look is calm and grounded rather than futuristic: cool neutrals, hairline borders, one
+indigo accent and Inter throughout, in the spirit of tools like Linear.
 
 Live reference: `/styleguide` on a running server. Source:
 [`src/opspilot/web/css/tokens.css`](../src/opspilot/web/css/tokens.css).
 
-![Andon style guide](img/styleguide.png)
+![Tandem style guide](img/styleguide.png)
 
 ## Principles
 
-1. **The lamp is the atom.** Every state is a small lit square: green running, amber needs a
-   person, red stopped, blue a person acting, dark idle. Nothing else uses those colours.
-2. **The board is hardware.** The rail and the andon board are graphite in both themes; the
-   work around them (forms, tables, cards) changes with the light.
-3. **Width does the work.** One variable family. Condensed and heavy for signage and counters,
-   normal width for everything you read.
-4. **Movement means change.** A token moves because its message moved; a lamp swings when a cord
-   is pulled. Motion is off until the first layout settles and under `prefers-reduced-motion`.
-5. **Numbers live in sentences**, except on counters: the board's report and each view's lead
-   are sentences with bold figures; the board's own counters are the one place a number stands
-   alone, as it does on a real andon.
+1. **Agents are teammates.** Each agent has an icon and a colour (`--agent-support`,
+   `--agent-invoices`, `--agent-leads`, `--agent-analyst`) that follow it everywhere: its card on
+   Home, its cases, its requests, its rows in Runs. A presence dot says what it is doing:
+   indigo and pulsing while working, amber when waiting for you, red when stopped, green when ready.
+2. **Show the work, in sentences.** The server narrates each trace step
+   (`core/narrate.py`): "Found Sofia Ramirez with 1 order", "Refund of $149.00 on O-1003 is
+   waiting for you". The raw trace (model calls, tool inputs and outputs, tokens) stays one
+   click away in Runs.
+3. **One place for decisions.** Amber means a person is needed, and every amber thing is in the
+   Needs you column, with the same three verbs: approve, edit, reject (or agree, disagree for
+   shadow calls).
+4. **Calm by default.** Motion only when something changed: a step arriving in a case, an agent
+   starting work, a toast after your action. No glow, gradients or glass. Motion is off until the
+   first layout settles and under `prefers-reduced-motion`.
+5. **Numbers live in sentences.** The greeting and each view's lead are sentences with bold
+   figures; metric strips are the exception, for statements and trust.
 6. **Untrusted text stays text.** Anything from an outside sender is inserted as text.
 
 ## Tokens
 
-Two layers. Components only ever use layer 2, so the night shift comes free.
+Two layers. Components only ever use layer 2, so dark mode comes free.
 
-**Layer 1, primitives**: `--graphite-950…200`, `--concrete-0…300`, `--lamp-green-*`,
-`--lamp-amber-*`, `--lamp-red-*`, `--signal-blue-*`.
+**Primitives:** a cool gray ramp (`--gray-0` to `--gray-950`), indigo (`--indigo-50` to
+`--indigo-600`), green, amber and red for status, and one colour per agent.
 
-**Layer 2, roles**:
+**Roles:**
 
-| Role | Day shift | Night shift | Used for |
-|---|---|---|---|
-| `--bg`, `--surface`, `--surface-raised`, `--surface-sunken` | concrete and white | graphite | page, panels, wells |
-| `--text`, `--text-muted`, `--text-subtle` | graphite | concrete | body, secondary, meta |
-| `--rail-*`, `--board-*` | graphite | deeper graphite | the rail and the andon board, always dark |
-| `--lamp-run`, `--lamp-wait`, `--lamp-stop`, `--lamp-off` | green, safety amber, red, dark | same | state, and only state |
-| `--accent` (signal blue) | `#2257d6` | pale blue | a person acting: primary buttons, links, selection |
-| `--success`, `--warning`, `--danger` (+ `-soft`, `-text`) | lamp colours with readable text tints | brighter tints | callouts, badges |
-| `--level-shadow`, `--level-assisted`, `--level-autonomous` | grey, green, blue | same | the autonomy dial's thumb |
+| Role | Light | Use |
+|---|---|---|
+| `--bg` | gray-50 | page and sidebar |
+| `--surface`, `--surface-raised`, `--surface-sunken` | white, 25, 100 | cards, footers, wells and tracks |
+| `--border`, `--border-strong` | 150, 200 | hairlines, inputs |
+| `--text`, `--text-muted`, `--text-subtle` | | three levels, all AA on their surfaces |
+| `--accent` | indigo-500 | primary actions, links, working state |
+| `--success`, `--warning`, `--danger` (+ `-soft`, `-text`) | | done, needs a person, failed |
+| `--lamp-run/wait/stop/off` | | presence and status dots |
+| `--level-shadow/assisted/autonomous` | gray, indigo, green | autonomy level marks |
 
-**Type**: Archivo (variable, width 62 to 125, weight 400 to 900). Signage and counters at width
-62 to 72% and weight 800; text at 100%. JetBrains Mono only for literal JSON or code. Scale:
-12, 13, 15 (body), 17, 21, 26, 34, and 60 for station counters. Tabular figures everywhere.
-
-**Space**: a 4px grid, `--space-1` (4) to `--space-12` (48).
-
-**Radius**: boxy, like plant signage: 4 controls, 6 tiles and cards, 8 panels, 10 the board.
-
-**Motion**: one exponential ease-out; 120 ms hover, 220 ms state, 380 ms layout, 760 ms a token
-crossing the line. The lamps blink in two steps, like real ones.
-
-## The board
-
-The Floor's first viewport is an andon board: five stations (Inbox, Router, Support, Payables,
-Sales), each with a lamp strip, a station name in signage, condensed counters (needs you,
-closed, trust), the autonomy dial, and wells where message tokens sit. A station's lamp is
-amber while any of its decisions wait for a person, red on a tripped circuit breaker or a
-failed run, green while the autopilot runs it, dark when idle. When a lamp turns amber it swings
-once (the cord is pulled) and the decision appears in the cord queue below the board, under an
-amber bar naming the station.
+Type is Inter (400 to 700) with tabular numbers, on a 12/13/14/16/20/24/30/32 px scale with
+slightly tightened tracking on headings. JetBrains Mono appears only where content is code or
+JSON. Space is a 4 px scale; radii are 6/8/12/14 px (controls, inputs, cards, drawers).
 
 ## Components
 
-All in [`components.css`](../src/opspilot/web/css/components.css), with JS builders in
-[`components/ui.js`](../src/opspilot/web/js/components/ui.js).
-
 | Component | Notes |
 |---|---|
-| Lamp | `.lamp[data-state=run\|wait\|stop\|act]`; `.is-live` blinks |
-| Button | `--primary` (signal blue) for the one action that moves work forward; `--secondary`, `--quiet`, `--danger` (neutral until hover) |
-| Field | label, control, hint; `.is-changed` marks an unsaved edit in amber |
-| Segmented control | the autonomy dial; `.segmented--board` for use on the board |
-| Switch | missions on schedule, lessons on or off; lit green when on |
-| Badge | a labelled lamp |
-| Counter | condensed figure with a signage label; `.is-wait` turns it amber |
-| Counter strip | a graphite production counter (Value) |
-| Meter | trust score with threshold marks at 80, 90 and 95 |
-| Callout, diff, key-value list, table, timeline | table heads rule off with a 2px line; timeline steps are lamps |
-| Drawer | focused tasks: edit before approving, reject with a reason, add a client |
-| Monogram | client plate in the client's brand colour |
-| Toast | graphite, with a green lamp |
+| Avatar | agent icon on a tint of its colour, with an optional presence dot; sm, md, lg |
+| Member card | agent, live status line, role, three stats, autonomy control and what that level allows |
+| Case card | subject, sender, state pill, narrated steps, the agent's summary, link to the trace |
+| Step | icon per state: done (check), thought (lines, italic), held (pause, amber), recorded (dashed), error |
+| Ask card | who asks, what, why, what will run (folded), approve / edit / reject |
+| Composer | folded by default; one menu of example messages |
+| Button | primary, secondary, quiet, danger; sm |
+| Segmented control | autonomy; the checked level carries its colour as a dot |
+| Badge, status pill, callout, meter, table, diff, drawer, toast | as in the style guide |
 
-## Rules the system refuses
+## Icons
 
-No coloured side bars on cards or list items (lamps carry state), no gradient text, no glass, no
-zero-offset glows (the lamp strips' light falls downward, with an offset), no emoji for icons,
-no all-caps outside signage.
+`js/components/icons.js`: one family drawn on a 24 px grid at a 1.75 stroke, for navigation,
+step states and the agents. No emoji, no icon font.
+
+## Accessibility
+
+- Text roles meet WCAG AA on their surfaces in both themes; state is never colour alone (each
+  step has an icon and a sentence, each status a word).
+- Focus rings use `--focus`; the theme also styles selection, scrollbars and the caret.
+- Live regions announce new steps and toasts; drawers close on Escape and focus their first field.
+- The layout holds from 1440 px to 375 px: the team becomes a swipeable row, the Needs you
+  column moves above the work, and no view scrolls sideways.
