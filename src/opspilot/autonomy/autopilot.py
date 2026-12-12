@@ -91,11 +91,15 @@ class Autopilot:
         self.thread.start()
         events.emit("autopilot", "online and watching the inbox", level="success")
 
-    def stop(self) -> None:
+    def stop(self, wait: bool = True) -> None:
+        """Stop ticking, drop work not yet started, and by default let running work finish.
+
+        Anything cut off by a hard exit is requeued by `recover()` on the next start.
+        """
         self.stop_event.set()
         if self.thread:
             self.thread.join(timeout=5)
-        self.pool.shutdown(wait=False, cancel_futures=True)
+        self.pool.shutdown(wait=wait, cancel_futures=True)
 
     def _loop(self) -> None:
         while not self.stop_event.is_set():
