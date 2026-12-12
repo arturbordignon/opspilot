@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Andon, the OpsPilot design system</title>
+  <title>Tandem, the OpsPilot design system</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/tokens.css">
   <link rel="stylesheet" href="/static/css/base.css">
   <link rel="stylesheet" href="/static/css/components.css">
@@ -25,10 +25,11 @@
     .swatch code { color: var(--text-subtle); }
     .scale-row { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-4); align-items: baseline; padding: var(--space-2) 0; border-bottom: 1px solid var(--border); }
     .scale-row code { font-size: var(--text-xs); color: var(--text-subtle); }
-    .space-bar { height: 14px; background: var(--lamp-amber-500); border-radius: 2px; }
-    .radius-box { width: 88px; height: 64px; background: var(--surface-sunken); border: 2px solid var(--text); }
+    .space-bar { height: 14px; background: var(--accent); border-radius: 3px; }
+    .radius-box { width: 88px; height: 64px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-card); }
     .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-5); align-items: start; }
     .rules li { margin-bottom: var(--space-2); }
+    .agent-demo { display: grid; justify-items: center; gap: 6px; font-size: var(--text-sm); color: var(--text-muted); }
   </style>
   <script>
     document.documentElement.dataset.theme = localStorage.getItem("opspilot.theme")
@@ -39,36 +40,45 @@
   <div class="guide">
     <header>
       <div class="row row--between">
-        <a class="brand" href="/" style="color: var(--text)"><span class="brand__mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand__name">Andon</span></a>
+        <a class="brand" href="/" style="color: var(--text)">
+          <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="2" y="2" width="13" height="13" rx="4" fill="var(--accent)"/>
+            <rect x="9" y="9" width="13" height="13" rx="4" fill="var(--text)" fill-opacity="0.9"/>
+            <rect x="9" y="9" width="6" height="6" rx="1.5" fill="var(--surface)"/>
+          </svg><span class="brand__name">Tandem</span></a>
         <button class="btn btn--secondary btn--sm" id="theme" type="button">Switch theme</button>
       </div>
       <h1 style="font-size: var(--text-3xl)">The OpsPilot design system</h1>
-      <p>Toyota's jidoka, "automation with a human touch": agents run the line, and when anything is abnormal the
-        station's lamp turns amber and a person steps in. Graphite hardware, a concrete floor, lamps whose colours each
-        have one job, and one typeface whose width does the work.</p>
+      <p>People and agents working in tandem. Agents are teammates with a face, a colour and a status line; their work
+        reads as a checklist that fills in while they do it; anything that needs a person waits in one place. Calm cool
+        neutrals, hairline borders, one indigo accent, Inter throughout.</p>
     </header>
 
     <section>
       <h2>Principles</h2>
       <ul class="rules">
-        <li><strong>The lamp is the atom.</strong> State is a small lit square: green running, amber needs a person, red stopped, blue a person acting, dark idle. Nothing else gets those colours.</li>
-        <li><strong>The board is hardware.</strong> The rail and the andon board are graphite in both themes; the work around them changes with the light.</li>
-        <li><strong>Width does the work.</strong> Archivo condensed and heavy for signage and counters, normal width for everything you read.</li>
-        <li><strong>Movement means change.</strong> A token moves because its message moved; a lamp swings when a cord is pulled. No decoration.</li>
+        <li><strong>Agents are teammates.</strong> Each has a name, an icon and a colour that follows it everywhere: its card, its cases, its requests.</li>
+        <li><strong>Show the work, in sentences.</strong> Steps are written the way a colleague would report them: "Found Sofia with 1 order", not <code>lookup_customer</code>. The raw trace is one click away.</li>
+        <li><strong>One place for decisions.</strong> Amber means a person is needed, and every amber thing is in the Needs you column.</li>
+        <li><strong>Calm by default.</strong> Movement only when something changed: a step arriving, an agent starting work. No glow, no gradients, no sci-fi.</li>
         <li><strong>Untrusted text stays text.</strong> Content from outside senders is never rendered as markup.</li>
       </ul>
     </section>
 
     <section>
-      <h2>Lamps</h2>
-      <div class="board" style="padding: var(--space-5)">
-        <div class="board__legend" style="font-size: var(--text-sm)" id="lamps"></div>
-      </div>
+      <h2>Agents</h2>
+      <p>Avatar, colour and presence. The dot says what the agent is doing: working, waiting for you, stopped, or ready.</p>
+      <div class="row" id="agents" style="gap: var(--space-6)"></div>
+    </section>
+
+    <section>
+      <h2>A case, step by step</h2>
+      <div style="max-width: 640px" id="case"></div>
     </section>
 
     <section>
       <h2>Colour roles</h2>
-      <p>Components use these roles. Each has a day-shift and a night-shift value.</p>
+      <p>Components use these roles. Each has a light and a dark value.</p>
       <div class="swatches" id="roles"></div>
       <h3>Primitives</h3>
       <div class="swatches" id="primitives"></div>
@@ -76,7 +86,7 @@
 
     <section>
       <h2>Type</h2>
-      <p>Archivo, one variable family. Width 62 to 72% and weight 800 for signage and counters; 100% for text. JetBrains Mono only where content is literally code or JSON.</p>
+      <p>Inter for everything people read, with tabular numbers. JetBrains Mono only where content is literally code or JSON.</p>
       <div id="type"></div>
     </section>
 
