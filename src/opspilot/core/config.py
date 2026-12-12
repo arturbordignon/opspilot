@@ -1,4 +1,4 @@
-"""Runtime settings, read once from the environment."""
+"""Runtime settings from the environment, plus model prices."""
 
 from __future__ import annotations
 
@@ -18,45 +18,17 @@ def _project_root() -> Path:
 ROOT = _project_root()
 
 
-def _float(name: str, default: float) -> float:
-    return float(os.environ.get(name, default))
-
-
 @dataclass(frozen=True)
 class Settings:
-    db_path: Path = field(
-        default_factory=lambda: Path(os.environ.get("OPSPILOT_DB", ROOT / "data" / "opspilot.db"))
-    )
+    """Runtime settings. Business rules (limits, house rules, owners) are not here: they are
+    per-client policies, versioned in each workspace (see core/policy.py)."""
+
+    data_dir: Path = field(default_factory=lambda: Path(os.environ.get("OPSPILOT_DATA", ROOT / "data")))
     model: str = field(default_factory=lambda: os.environ.get("OPSPILOT_MODEL", "claude-opus-5-5"))
     effort: str = field(default_factory=lambda: os.environ.get("OPSPILOT_EFFORT", "medium"))
     max_steps: int = field(default_factory=lambda: int(os.environ.get("OPSPILOT_MAX_STEPS", "12")))
-    # Business policy knobs. An FDE tunes these with the client, not in code.
-    auto_refund_limit: float = field(
-        default_factory=lambda: _float("OPSPILOT_AUTO_REFUND_LIMIT", 50.0)
-    )
-    invoice_price_tolerance: float = field(
-        default_factory=lambda: _float("OPSPILOT_PRICE_TOLERANCE", 0.02)
-    )
-    auto_pay_limit: float = field(default_factory=lambda: _float("OPSPILOT_AUTO_PAY_LIMIT", 0.0))
-    # Wider limits that apply when an agent runs at the "autonomous" level.
-    autonomous_refund_limit: float = field(
-        default_factory=lambda: _float("OPSPILOT_AUTONOMOUS_REFUND_LIMIT", 250.0)
-    )
-    autonomous_pay_limit: float = field(
-        default_factory=lambda: _float("OPSPILOT_AUTONOMOUS_PAY_LIMIT", 10000.0)
-    )
-    # Proactive missions.
-    sla_minutes: float = field(default_factory=lambda: _float("OPSPILOT_SLA_MINUTES", 120.0))
-    lead_followup_hours: float = field(default_factory=lambda: _float("OPSPILOT_LEAD_FOLLOWUP_HOURS", 48.0))
-    mailbox_dir: Path = field(
-        default_factory=lambda: Path(os.environ.get("OPSPILOT_MAILBOX", ROOT / "data" / "mailbox"))
-    )
     concurrency: int = field(default_factory=lambda: int(os.environ.get("OPSPILOT_CONCURRENCY", "2")))
     max_attempts: int = 3
-    # Minutes a person spends on each task by hand, used for the "hours saved" metric.
-    manual_minutes: dict[str, float] = field(
-        default_factory=lambda: {"support": 8.0, "invoices": 15.0, "leads": 12.0, "analyst": 20.0, "router": 1.0}
-    )
 
 
 # USD per million tokens: (input, output, cache read). Cache writes bill at 1.25x input.

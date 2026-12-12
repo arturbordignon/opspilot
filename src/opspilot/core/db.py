@@ -12,7 +12,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
-from opspilot.core.config import get_settings
+from opspilot.core import workspace
 
 SCHEMA = """
 -- Client systems: helpdesk, shop, ERP, CRM, email -------------------------------
@@ -112,10 +112,27 @@ CREATE TABLE IF NOT EXISTS steps (
     output_tokens INTEGER DEFAULT 0, duration_ms INTEGER DEFAULT 0,
     created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
+-- mode 'gate': the action waits for a person. mode 'shadow': the action was only recorded, and a
+-- person says whether they agree (calibration before the agent is trusted to act).
 CREATE TABLE IF NOT EXISTS approvals (
     id INTEGER PRIMARY KEY AUTOINCREMENT, run_id INTEGER, agent TEXT, tool TEXT, args TEXT,
-    reason TEXT, status TEXT DEFAULT 'pending', result TEXT, decided_by TEXT, note TEXT,
+    reason TEXT, mode TEXT DEFAULT 'gate', status TEXT DEFAULT 'pending', result TEXT,
+    original_args TEXT, decided_by TEXT, note TEXT,
     created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')), decided_at TEXT
+);
+CREATE TABLE IF NOT EXISTS policy_versions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, body TEXT, status TEXT, author TEXT, note TEXT,
+    created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now')), published_at TEXT
+);
+CREATE TABLE IF NOT EXISTS lessons (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, agent TEXT, source TEXT, situation TEXT, correction TEXT,
+    approval_id INTEGER, run_id INTEGER, active INTEGER DEFAULT 1,
+    created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+);
+CREATE TABLE IF NOT EXISTS outcomes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT, run_id INTEGER UNIQUE, agent TEXT, kind TEXT,
+    billable_usd REAL, ai_cost_usd REAL, minutes_saved REAL, money_protected_usd REAL,
+    pipeline_usd REAL, detail TEXT, created_at TEXT DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
 );
 CREATE TABLE IF NOT EXISTS audit_log (
     id INTEGER PRIMARY KEY AUTOINCREMENT, actor TEXT, action TEXT, detail TEXT,
@@ -125,7 +142,8 @@ CREATE TABLE IF NOT EXISTS audit_log (
 
 
 def db_path() -> Path:
-    return get_settings().db_path
+    """The current workspace's database."""
+    return workspace.db_path()
 
 
 @contextmanager
@@ -164,14 +182,15 @@ def audit(actor: str, action: str, detail: dict[str, Any] | str) -> None:
 
 
 def init_db(reset: bool = False) -> None:
-    from opspilot.demo.seed import seed
-
+    """Create the current workspace's tables; seed them from its template when empty."""
     path = db_path()
-    if reset and path.exists():
+    if reset:
         for suffix in ("", "-wal", "-shm"):
             Path(f"{path}{suffix}").unlink(missing_ok=True)
     with connect() as conn:
         conn.executescript(SCHEMA)
-        empty = conn.execute("SELECT COUNT(*) FROM customers").fetchone()[0] == 0
-        if empty:
-            seed(conn)
+        empty = conn.execute("SELECT COUNT(*) FROM policy_versions").fetchone()[0] == 0
+    if empty:
+        from opspilot.demo.templates import seed_workspace
+
+        seed_workspace(workspace.profile().template)
