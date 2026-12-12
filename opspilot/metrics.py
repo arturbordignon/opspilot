@@ -12,7 +12,7 @@ def compute() -> dict:
         "SELECT r.id, r.agent, r.status, r.duration_ms, "
         "(SELECT COUNT(*) FROM approvals a WHERE a.run_id = r.id) AS approvals, "
         "(SELECT COUNT(*) FROM steps s WHERE s.run_id = r.id AND s.name = 'create_task') AS handoffs "
-        "FROM runs r WHERE r.agent != 'router'"
+        "FROM runs r WHERE r.agent IN ('support', 'invoices', 'leads')"
     )
     completed = [r for r in specialist if r["status"] == "completed"]
     touchless = {r["id"] for r in completed if not r["approvals"] and not r["handoffs"]}
