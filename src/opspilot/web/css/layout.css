@@ -53,6 +53,13 @@
 .sidebar__foot a:hover, .sidebar__foot button:hover { color: var(--text); text-decoration: none; }
 
 /* ---- header ----------------------------------------------------------------------- */
+.demo-bar[hidden] { display: none; }
+.demo-bar {
+  margin: 0; padding: 9px var(--space-8); background: var(--accent-softer); color: var(--text-muted);
+  border-bottom: 1px solid var(--border); font-size: var(--text-sm);
+}
+.demo-bar strong { color: var(--text); font-weight: var(--weight-semibold); }
+.demo-bar a { font-weight: var(--weight-medium); white-space: nowrap; }
 .main { min-width: 0; display: flex; flex-direction: column; }
 .topbar {
   position: sticky; top: 0; z-index: var(--z-nav); display: flex; align-items: center; gap: var(--space-4);
@@ -96,4 +103,5 @@
   .nav__label, .sidebar__foot { display: none; }
   .topbar { flex-wrap: wrap; padding: var(--space-3) var(--space-4); }
   .view { padding: var(--space-4) var(--space-4) var(--space-10); }
+  .demo-bar { padding: var(--space-2) var(--space-4); }
 }

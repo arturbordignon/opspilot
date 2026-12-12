@@ -151,6 +151,7 @@ function scheduleRefresh(delay = 400) {
 async function start() {
   applyThemeLabel();
   [store.clients, store.health] = await Promise.all([get("/api/workspaces"), get("/api/health")]);
+  $("#demo-bar").hidden = !store.health.demo;
   if (!store.clients.some((c) => c.slug === store.client) && store.clients.length) setClient(store.clients[0].slug);
   window.addEventListener("hashchange", route);
   if (!location.hash || location.hash === "#/") go("home");
