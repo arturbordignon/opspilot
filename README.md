@@ -115,6 +115,27 @@ Give it work by writing to a client's inbox in the dashboard, dropping `.eml` fi
 `data/workspaces/<client>/mailbox/`, sending a task over A2A (`examples/a2a/send-task.sh`), or
 from the terminal: `opspilot -w lumen run --scenario support-grinder`.
 
+### Using your Claude subscription
+
+OpsPilot's agents call Claude through Anthropic's API, which is billed separately from Claude Pro
+and Max subscriptions. A subscription login can't power OpsPilot directly, and Anthropic's terms
+don't allow apps to use one ([legal and compliance](https://code.claude.com/docs/en/legal-and-compliance.md)).
+What does work:
+
+- **Max or Ultra plan:** these include monthly API credits once you link a Claude Console
+  organization ([API credits for subscribers](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers)).
+  Sign in to that organization with `ant auth login` and OpsPilot runs on those credits. Pro plans
+  don't include API credits.
+- **Any plan, from Claude Code:** connect OpsPilot's MCP server to Claude Code, signed in with your
+  own subscription, and work OpsPilot from chat: see what's waiting, approve or edit a refund, check
+  trust scores, pull a statement. The agents that work the inbox on their own still need API access.
+
+  ```bash
+  claude mcp add opspilot -e OPSPILOT_DATA="$PWD/data" -- "$PWD/.venv/bin/opspilot" mcp
+  ```
+
+- **No key and no subscription:** `opspilot serve --demo` runs the whole product with scripted agents.
+
 ### Docker
 
 ```bash
