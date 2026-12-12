@@ -19,11 +19,16 @@ site/
 
 ## Preview
 
+Open `site/index.html` in your browser: double-click it, or drag it into a browser window. Every page links to the
+others and to its styles with relative paths, so the whole site works straight from the folder.
+
+To preview it exactly as a host will serve it, run a local server instead:
+
 ```bash
 python3 -m http.server 8080 --directory site
 ```
 
-Then open http://localhost:8080. Paths start with `/`, so open the pages through a server, not as files.
+Then open http://localhost:8080.
 
 ## Deploy
 
@@ -43,6 +48,9 @@ grep -rl "opspilot.netlify.app" site | xargs sed -i '' 's#https://opspilot.netli
 - Each page has its own title, description, canonical address, share image and structured data
   (FAQ, breadcrumbs, article) in its `<head>`. Keep them in step with the visible text when you edit.
 - When you add a page, add it to `sitemap.xml` and `llms.txt`.
+- Link between pages with relative paths that end in `index.html` (for example `../ai-agent-roi/index.html`), so
+  the site keeps working when opened from disk. `404.html` is the exception: hosts serve it at any missing address,
+  so its links start with `/`.
 - Claims must stay true to the product: say what OpsPilot does today, and mark anything planned as
   the roadmap. The cases shown are the product's demo data from fictional businesses.
 
