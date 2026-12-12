@@ -1,17 +1,17 @@
 import pytest
 
-from opspilot.core import db
 from opspilot.core.config import get_settings
 from opspilot.core.tools import ToolContext
+from opspilot.demo.templates import create_workspace
 
 
 @pytest.fixture(autouse=True)
-def fresh_db(tmp_path, monkeypatch):
-    """Every test gets its own freshly seeded database and mailbox, and no background worker."""
-    monkeypatch.setenv("OPSPILOT_DB", str(tmp_path / "test.db"))
-    monkeypatch.setenv("OPSPILOT_MAILBOX", str(tmp_path / "mailbox"))
+def fresh_workspace(tmp_path, monkeypatch):
+    """Every test gets its own data folder holding a freshly seeded Brightline client."""
+    monkeypatch.setenv("OPSPILOT_DATA", str(tmp_path))
     monkeypatch.setenv("OPSPILOT_AUTOPILOT", "0")
-    db.init_db(reset=True)
+    monkeypatch.delenv("OPSPILOT_WORKSPACE", raising=False)
+    create_workspace("brightline", "brightline")
     yield
 
 

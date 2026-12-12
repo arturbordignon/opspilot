@@ -6,7 +6,7 @@ from opspilot.api.app import app
 from opspilot.autonomy import orchestrator
 from opspilot.core import db
 from opspilot.core.llm import ScriptedLLM
-from opspilot.demo.replay import SCRIPTS
+from opspilot.demo.brightline import SCRIPTS
 
 A2A = {"A2A-Version": "1.0"}
 

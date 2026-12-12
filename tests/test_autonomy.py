@@ -7,8 +7,7 @@ from conftest import submit_outcome
 
 from opspilot.autonomy import missions, orchestrator
 from opspilot.autonomy.autopilot import Autopilot, poll_mailbox, read_mail_file, recover
-from opspilot.core import db, state
-from opspilot.core.config import get_settings
+from opspilot.core import db, state, workspace
 from opspilot.core.llm import ScriptedLLM
 
 
@@ -25,7 +24,7 @@ def test_state_defaults_and_validation():
 
 
 def test_mailbox_reads_eml_and_json(tmp_path):
-    folder = get_settings().mailbox_dir
+    folder = workspace.mailbox_dir()
     folder.mkdir(parents=True)
     (folder / "a.eml").write_text("From: Dana <dana@example.com>\nSubject: Hello\n\nWhere is my order?\n")
     (folder / "b.json").write_text(json.dumps({"sender": "x@example.com", "subject": "Hi", "body": "Invoice"}))
