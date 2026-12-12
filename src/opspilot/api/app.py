@@ -16,6 +16,7 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from opspilot import __version__
+from opspilot.api import lifecycle
 from opspilot.api.routers import agency, business, governance, operations
 from opspilot.core import db, workspace
 from opspilot.demo import live
@@ -27,6 +28,7 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    lifecycle.shutting_down.clear()
     if not workspace.list_slugs():
         ensure_demo_workspaces()
     for slug in workspace.list_slugs():

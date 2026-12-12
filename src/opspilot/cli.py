@@ -80,12 +80,12 @@ def main(argv: list[str] | None = None) -> int:
     from opspilot.demo import templates
 
     if args.cmd == "serve":
-        import uvicorn
+        from opspilot.api import lifecycle
 
         if args.demo:
             os.environ["OPSPILOT_DEMO"] = "1"
 
-        uvicorn.run("opspilot.api.app:app", host=args.host, port=args.port)
+        lifecycle.serve(args.host, args.port)
         return 0
     if args.cmd == "demo":
         from opspilot.demo.replay import run_demo

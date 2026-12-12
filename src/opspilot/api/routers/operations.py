@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from opspilot import __version__
 from opspilot.agents import AGENTS
+from opspilot.api import lifecycle
 from opspilot.api.deps import Toggle, guard, in_background
 from opspilot.autonomy import missions, orchestrator
 from opspilot.core import approvals, db, events, metrics, narrate, state, tracing, workspace
@@ -219,7 +220,8 @@ async def stream(request: Request, after: int = 0) -> StreamingResponse:
             last = after or (events.since(0, 1) or [{"id": 0}])[-1]["id"]
         yield "retry: 2000\n\n"
         started = time.monotonic()
-        while not await request.is_disconnected() and time.monotonic() - started < 3600:
+        while (not lifecycle.shutting_down.is_set() and not await request.is_disconnected()
+               and time.monotonic() - started < 3600):
             for event in fetch(last):
                 last = event["id"]
                 yield f"id: {event['id']}\nevent: activity\ndata: {json.dumps(event)}\n\n"
