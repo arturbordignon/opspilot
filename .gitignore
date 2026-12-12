@@ -10,3 +10,4 @@ data/
 .env
 evals/reports/
 .DS_Store
+.claude/
