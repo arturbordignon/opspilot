@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 
 
@@ -19,6 +20,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("serve", help="run the dashboard, API, A2A endpoints and the autopilot")
     p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8000)
+    p.add_argument("--demo", action="store_true",
+                   help="public demo: scripted agents on a loop, no API key, demo clients reset on start")
 
     sub.add_parser("demo", help="reset the demo clients and replay scripted runs (offline, no API key)")
 
@@ -75,6 +78,9 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "serve":
         import uvicorn
+
+        if args.demo:
+            os.environ["OPSPILOT_DEMO"] = "1"
 
         uvicorn.run("opspilot.api.app:app", host=args.host, port=args.port)
         return 0

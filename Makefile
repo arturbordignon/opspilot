@@ -1,4 +1,4 @@
-.PHONY: install demo serve test lint eval docker
+.PHONY: install demo serve public-demo test lint eval docker
 
 install:  ## Create the virtualenv and install with dev tools
 	uv venv && uv pip install -e ".[dev]"
@@ -8,6 +8,9 @@ demo:  ## Fill the dashboard with scripted runs (no API key needed)
 
 serve:  ## Run the API, dashboard and autopilot on http://127.0.0.1:8000
 	.venv/bin/opspilot serve
+
+public-demo:  ## Run the public demo locally: scripted agents on a loop, no API key
+	.venv/bin/opspilot serve --demo
 
 test:  ## Run the offline test suite
 	.venv/bin/pytest -q
