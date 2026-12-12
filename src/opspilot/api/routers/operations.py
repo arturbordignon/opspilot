@@ -14,7 +14,7 @@ from opspilot import __version__
 from opspilot.agents import AGENTS
 from opspilot.api.deps import Toggle, guard, in_background
 from opspilot.autonomy import missions, orchestrator
-from opspilot.core import approvals, db, events, metrics, state, tracing, workspace
+from opspilot.core import approvals, db, events, metrics, narrate, state, tracing, workspace
 from opspilot.core.config import get_settings
 from opspilot.demo import templates
 
@@ -71,6 +71,7 @@ def list_agents() -> list[dict]:
     return [{
         "name": spec.name, "description": spec.description, "tools": list(spec.tools),
         "autonomy": state.autonomy(spec.name) if spec.name in state.AGENTS_WITH_AUTONOMY else None,
+        "status": narrate.agent_status(spec.name),
         **per_agent.get(spec.name, {"runs": 0, "completed": 0, "touchless": 0}),
     } for spec in AGENTS.values()]
 
@@ -92,6 +93,12 @@ def post_inbound(msg: Inbound) -> dict:
     """Queue a message; the autopilot picks it up on its next tick."""
     return {"inbound_id": orchestrator.submit(msg.sender, msg.subject, msg.body, source="dashboard"),
             "status": "queued", "autopilot": state.autopilot_enabled()}
+
+
+@router.get("/cases")
+def list_cases(limit: int = 20) -> list[dict]:
+    """Recent messages as cases, each with its agent's work narrated step by step."""
+    return narrate.cases(min(limit, 100))
 
 
 @router.get("/inbound")
