@@ -200,6 +200,7 @@ opspilot -w lumen approvals            # what's waiting for a person
 opspilot -w lumen trust                # trust scores and recommendations
 opspilot -w brightline statement --month 2026-12 --csv
 opspilot eval                          # live scenario evals (calls Claude)
+opspilot --version
 ```
 
 ## Evals and tests
@@ -259,6 +260,14 @@ Business rules are per client and live in the product: limits, house rules and o
 - Stripe metering from the outcome ledger
 - More templates: dental clinics, property management, logistics
 - WhatsApp as a channel; A2A streaming and push notifications
+
+## Contributing
+
+Bug reports, eval cases for things the agents get wrong, new client templates and real
+connectors are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, the checks to run
+(`make check`, all offline) and how to add a tool, an agent behaviour, a template or an eval
+case. Please report security problems privately, as described in [SECURITY.md](SECURITY.md).
+Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
