@@ -1,5 +1,6 @@
-// Andon components in JS: each returns a DOM node styled by components.css.
+// Tandem components in JS: each returns a DOM node styled by components.css.
 import { fill, h } from "../lib/dom.js";
+import { icon } from "./icons.js";
 import { initials, parseJSON } from "../lib/format.js";
 
 export function toast(text) {
@@ -52,6 +53,15 @@ export function table(rows, columns, { onRow, selected, foot, empty = "Nothing h
 
 export function emptyState(title, text = "") {
   return h("div", { class: "empty" }, h("strong", {}, title), text);
+}
+
+const PRESENCE = { working: "act", waiting: "wait", stopped: "stop", idle: "run" };
+
+/** An agent's face: its colour and glyph, with an optional presence dot. */
+export function avatar(agent, { size = "", state } = {}) {
+  return h("span", { class: `avatar ${size ? `avatar--${size}` : ""}`, "data-agent": agent, "aria-hidden": "true" },
+    icon(agent),
+    state ? h("span", { class: `lamp ${state === "working" ? "is-live" : ""}`, "data-state": PRESENCE[state] || "off" }) : null);
 }
 
 export function monogram(name, accent, large = false) {
