@@ -213,3 +213,21 @@ BRIEFING = [
         "summary": "Quiet start. Support ran on its own; finance and sales each have one decision waiting.",
     })]},
 ]
+
+
+# --- offline demo: review history and autonomy ----------------------------------------------
+HISTORY = {
+    "support": {"tool": "issue_refund", "args": {"order_id": "O-2001", "amount": 12.0, "reason": "Stale (KB-01)"},
+                "accepted": 31, "edited": 0, "corrected": 0},
+    "invoices": {"tool": "schedule_payment", "args": {"invoice_id": 1, "pay_date": None},
+                 "accepted": 6, "edited": 0, "corrected": 0},
+    "leads": {"tool": "send_email",
+              "args": {"to": "owner@cafe.example", "subject": "Wholesale", "body": "Hi, ...", "related": ""},
+              "accepted": 11, "edited": 0, "corrected": 0, "shadow": True},
+}
+LESSONS = [
+    ("leads", "shadow", "deciding send_email to a café that asked for a tasting",
+     "Cafés that mention a tasting get a call from the owner first, then the email."),
+]
+DEMO_AUTONOMY = {"leads": "shadow"}
+

@@ -309,3 +309,21 @@ BRIEFING = [
         "summary": "Agents handled the whole inbox. People are now the bottleneck: four approvals are open.",
     })]},
 ]
+
+
+# --- offline demo: a month of review history, so trust has evidence to show -----------------
+REFUND_ARGS = {"order_id": "O-1001", "amount": 35.0, "reason": "Late delivery goodwill (KB-03)"}
+VENDOR_EMAIL = {"to": "billing@lumentextiles.example", "subject": "Invoice query", "body": "Hello, ...", "related": ""}
+LEAD_EMAIL = {"to": "buyer@example.com", "subject": "Trade pricing", "body": "Hi, ...", "related": ""}
+HISTORY = {
+    "support": {"tool": "issue_refund", "args": REFUND_ARGS, "accepted": 23, "edited": 1, "corrected": 0},
+    "invoices": {"tool": "send_email", "args": VENDOR_EMAIL, "accepted": 14, "edited": 2, "corrected": 2},
+    "leads": {"tool": "send_email", "args": LEAD_EMAIL, "accepted": 8, "edited": 0, "corrected": 1},
+}
+LESSONS = [
+    ("support", "edit", "proposing issue_refund for a damaged set",
+     "Refund only the broken pieces at their unit price, not the whole set."),
+    ("invoices", "rejection", "proposing send_email to a vendor about a price difference",
+     "Don't. Copy ap-team on every vendor email so the thread isn't lost."),
+]
+

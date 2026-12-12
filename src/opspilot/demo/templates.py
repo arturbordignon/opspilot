@@ -13,7 +13,7 @@ import sqlite3
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
-from opspilot.core import db, policy, workspace
+from opspilot.core import db, policy, state, workspace
 from opspilot.core.config import ROOT
 from opspilot.core.policy import Policy
 from opspilot.demo import brightline, lumen
@@ -29,6 +29,12 @@ class Template:
     scenarios: Callable[[], list[dict]]
     scripts: dict[str, list[dict]] = field(default_factory=dict)
     briefing: list[dict] = field(default_factory=list)
+    # A real new client starts in shadow mode: agents prove themselves on its data first.
+    start_autonomy: str = "assisted"
+    # Demo only: a month of review history, earlier lessons and current autonomy levels.
+    history: dict[str, dict] = field(default_factory=dict)
+    lessons: list[tuple[str, str, str, str]] = field(default_factory=list)
+    demo_autonomy: dict[str, str] = field(default_factory=dict)
 
 
 def _brightline_scenarios() -> list[dict]:
@@ -49,12 +55,14 @@ def _seed_blank(conn: sqlite3.Connection) -> None:
 
 TEMPLATES: dict[str, Template] = {t.key: t for t in (
     Template("brightline", "Home goods retailer (demo data)", brightline.PROFILE, brightline.POLICY,
-             brightline.seed, _brightline_scenarios, brightline.SCRIPTS, brightline.BRIEFING),
+             brightline.seed, _brightline_scenarios, brightline.SCRIPTS, brightline.BRIEFING,
+             history=brightline.HISTORY, lessons=brightline.LESSONS),
     Template("lumen", "Coffee roaster (demo data)", lumen.PROFILE, lumen.POLICY, lumen.seed,
-             lambda: lumen.SCENARIOS, lumen.SCRIPTS, lumen.BRIEFING),
+             lambda: lumen.SCENARIOS, lumen.SCRIPTS, lumen.BRIEFING,
+             history=lumen.HISTORY, lessons=lumen.LESSONS, demo_autonomy=lumen.DEMO_AUTONOMY),
     Template("blank", "New client (empty systems)",
              dict(name="New client", industry="", description="", signoff="The team"),
-             Policy(), _seed_blank, lambda: []),
+             Policy(), _seed_blank, lambda: [], start_autonomy="shadow"),
 )}
 
 
@@ -76,6 +84,8 @@ def create_workspace(slug: str, template: str = "blank", reset: bool = False, **
     profile = workspace.save_profile(workspace.Profile(slug=slug, template=template, **base))
     with workspace.use(slug):
         db.init_db(reset=True)
+        for agent in state.AGENTS_WITH_AUTONOMY:
+            state.put(f"autonomy.{agent}", TEMPLATES[template].start_autonomy)
     return profile
 
 

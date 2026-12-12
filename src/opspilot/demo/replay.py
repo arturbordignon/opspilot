@@ -7,8 +7,10 @@ workspace.
 
 from __future__ import annotations
 
+import json
+
 from opspilot.autonomy import missions, orchestrator
-from opspilot.core import workspace
+from opspilot.core import db, lessons, state, workspace
 from opspilot.core.llm import ScriptedLLM
 from opspilot.demo.templates import DEMO_WORKSPACES, TEMPLATES, create_workspace
 
@@ -24,9 +26,33 @@ def replay_workspace(slug: str, template_key: str) -> list[dict]:
             case = cases[case_id]
             inbound_id = orchestrator.submit(case["sender"], case["subject"], case["body"])
             results.append(orchestrator.process(inbound_id, ScriptedLLM([dict(t) for t in turns])))
+        seed_history(template)
         if template.briefing:
             missions.run("ops_briefing", lambda: ScriptedLLM([dict(t) for t in template.briefing]))
     return results
+
+
+def seed_history(template) -> None:
+    """Demo only: a month of decisions people made about each agent's work, spread over 30 days."""
+    for agent, h in template.history.items():
+        shadow = h.get("shadow", False)
+        outcomes = (["accepted"] * h["accepted"] + ["edited"] * h["edited"] + ["corrected"] * h["corrected"])
+        for i, kind in enumerate(outcomes):
+            days_ago = 29 - (i * 28 / max(len(outcomes), 1))
+            status = {"accepted": "agreed" if shadow else "executed", "edited": "executed",
+                      "corrected": "disagreed" if shadow else "rejected"}[kind]
+            doubled = {**h["args"], "amount": (h["args"].get("amount") or 0) * 2}
+            original = json.dumps(doubled) if kind == "edited" else None
+            db.execute(
+                "INSERT INTO approvals (agent, tool, args, reason, mode, status, original_args, decided_by, "
+                "created_at, decided_at) VALUES (?, ?, ?, 'demo history', ?, ?, ?, 'ops.lead', "
+                "strftime('%Y-%m-%dT%H:%M:%fZ', 'now', ?), strftime('%Y-%m-%dT%H:%M:%fZ', 'now', ?))",
+                (agent, h["tool"], json.dumps(h["args"]), "shadow" if shadow else "gate", status, original,
+                 f"-{days_ago:.2f} days", f"-{days_ago - 0.1:.2f} days"))
+    for agent, source, situation, correction in template.lessons:
+        lessons.record(agent, source, situation, correction)
+    for agent, level in template.demo_autonomy.items():
+        state.put(f"autonomy.{agent}", level)
 
 
 def run_demo() -> dict[str, list[dict]]:
