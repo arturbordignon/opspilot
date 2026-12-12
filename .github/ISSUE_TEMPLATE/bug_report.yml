@@ -1,0 +1,50 @@
+name: Bug report
+description: Something doesn't work the way the docs say it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. For security problems, please don't use this form: see SECURITY.md.
+        Use fictional data only; never paste real customer emails, invoices or API keys.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce it
+      description: Steps, ideally in demo mode (`opspilot serve --demo`) or as a failing test.
+      placeholder: |
+        1. opspilot serve --demo
+        2. Open Home for Brightline
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: How were you running it?
+      options:
+        - Demo mode (no API key)
+        - Offline replay (opspilot demo)
+        - Live with Claude
+        - Docker
+        - Tests only
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The output of `opspilot --version` or the commit you're on, plus your Python version.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or run trace
+      description: Error output, or the run id from the Runs view. Remove anything private.
+      render: text
