@@ -102,6 +102,14 @@
     },
     {
       "@type": "Question",
+      "name": "Can I use my Claude Pro or Max subscription?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not directly. OpsPilot uses Claude through Anthropic's API, which is billed separately from Claude subscriptions, and Anthropic doesn't allow apps to sign in with a subscription. Max and Ultra plans include monthly API credits once you link a Claude Console organization, and OpsPilot can run on those; Pro plans don't include API credits. On any plan, you can connect OpsPilot to Claude Code through its MCP server and review and approve its work from chat. The agents that work the inbox on their own still need API access."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Does it work with Shopify, QuickBooks or Zendesk?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -348,6 +356,7 @@ cd opspilot">Copy</button></div></li>
 <details><summary>Will AI agents replace my team?</summary><div class="answer"><p>OpsPilot is built to take the repetitive steps off your team, not the decisions. Refunds over your limit, every payment and every email to someone outside the company wait for a person. You choose how much each agent may do on its own, and you can put it back in shadow mode, where it only records what it would do, at any time.</p></div></details>
 <details><summary>Can it issue refunds or pay invoices on its own?</summary><div class="answer"><p>Only within limits you set, and those limits are enforced in code, not in the AI&#x27;s instructions, so a message can&#x27;t talk the agent past them. In the default assisted mode, refunds above your limit and all payments wait for sign-off. Changed vendor bank details are always held, whatever the setting.</p></div></details>
 <details><summary>How much does OpsPilot cost?</summary><div class="answer"><p>The software is free under the MIT license. You pay for the AI model it uses (Claude, through Anthropic&#x27;s API). OpsPilot measures that cost on every case and pauses itself when a daily budget you set is reached.</p></div></details>
+<details><summary>Can I use my Claude Pro or Max subscription?</summary><div class="answer"><p>Not directly. OpsPilot uses Claude through Anthropic&#x27;s API, which is billed separately from Claude subscriptions, and Anthropic doesn&#x27;t allow apps to sign in with a subscription. Max and Ultra plans include monthly API credits once you link a Claude Console organization, and OpsPilot can run on those; Pro plans don&#x27;t include API credits. On any plan, you can connect OpsPilot to Claude Code through its MCP server and review and approve its work from chat. The agents that work the inbox on their own still need API access.</p></div></details>
 <details><summary>Does it work with Shopify, QuickBooks or Zendesk?</summary><div class="answer"><p>Not out of the box yet. Today messages reach OpsPilot as email files dropped in a folder, through its dashboard, or from other software over the A2A protocol, and it ships with its own helpdesk, purchasing and CRM records. Connectors for Shopify, QuickBooks, Xero, Zendesk and HubSpot are on the roadmap.</p></div></details>
 <details><summary>Where does my data go?</summary><div class="answer"><p>OpsPilot runs on your own computer or server, and each business keeps its records in its own database file. To decide what to do, the agents send the message and the relevant records to the AI model provider you configure, Anthropic by default.</p></div></details>
 <details><summary>What if an email tries to trick the agent?</summary><div class="answer"><p>Messages from outside are treated as untrusted text: they&#x27;re wrapped so they can&#x27;t pose as instructions, and the limits on money and outside emails are checked in code whatever the message says. OpsPilot&#x27;s test suite includes a fake urgent system notice to make sure the agent ignores it.</p></div></details>
