@@ -368,7 +368,8 @@ function renderStep(s) {
 async function openRun(id) {
   if (!id) return;
   app.selectedRun = id;
-  switchView("runs");
+  switchView("runs", { updateHash: false });
+  history.replaceState(null, "", `#runs/${id}`);
   const run = await api(`/api/runs/${id}`);
   fill(document.getElementById("trace"),
     h("div", { class: "section-head" }, h("h2", {}, `Run ${run.id}, ${run.agent} agent`), stateTag(run.status)),
@@ -454,8 +455,9 @@ const LOADERS = {
   floor: () => Promise.all([loadState(), loadLedger(), loadLanes(), loadFloor(), loadApprovals()]),
   runs: loadRuns, schedule: loadSchedule, records: loadRecords, connect: loadConnect,
 };
-function switchView(view) {
+function switchView(view, { updateHash = true } = {}) {
   app.view = view;
+  if (updateHash && !location.hash.startsWith(`#${view}`)) history.replaceState(null, "", `#${view}`);
   document.querySelectorAll(".view-tab").forEach((t) => t.classList.toggle("is-on", t.dataset.view === view));
   document.querySelectorAll(".view").forEach((v) => v.classList.toggle("is-on", v.id === `view-${view}`));
   LOADERS[view]().catch(console.error);
@@ -474,6 +476,13 @@ function refreshSoon(delay = 350) {
   app.health = await api("/api/health").catch(() => null);
   buildLanes();
   await Promise.all([loadScenarios(), LOADERS.floor()]).catch(console.error);
+  await document.fonts?.ready;
+  placeChips();
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add("is-ready")));
   startFeed().catch(console.error);
   setInterval(() => refreshSoon(0), 5000);
+  // Deep links: #runs/12, #schedule, #connect ...
+  const [view, id] = location.hash.slice(1).split("/");
+  if (view === "runs" && id) openRun(Number(id));
+  else if (LOADERS[view] && view !== "floor") switchView(view);
 })();
