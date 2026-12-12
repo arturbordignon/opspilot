@@ -224,8 +224,9 @@ def _payment_approval(args: SchedulePayment, ctx: ToolContext) -> str | None:
     reasons = []
     if row and not row["bank_verified"]:
         reasons.append(f"{row['name']}'s bank details are not verified; confirm by phone before paying.")
-    if row and row["total"] > ctx.settings.auto_pay_limit:
-        reasons.append(f"Payments above ${ctx.settings.auto_pay_limit:.0f} need finance sign-off.")
+    limit = ctx.settings.autonomous_pay_limit if ctx.autonomous else ctx.settings.auto_pay_limit
+    if row and row["total"] > limit:
+        reasons.append(f"Payments above ${limit:,.0f} need finance sign-off ({ctx.autonomy} mode).")
     return " ".join(reasons) or None
 
 

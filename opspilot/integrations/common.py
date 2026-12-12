@@ -5,7 +5,7 @@ from __future__ import annotations
 from pydantic import BaseModel, Field
 
 from .. import db
-from ..tools import ToolContext, always, tool
+from ..tools import ToolContext, tool
 
 
 class SendEmail(BaseModel):
@@ -17,10 +17,10 @@ class SendEmail(BaseModel):
 
 @tool(
     "send_email",
-    """Send an email to an external party (vendor, sales lead). Every external email is
-    reviewed by a person before it leaves, so the call returns a pending approval.""",
+    """Send an email to an external party (vendor, sales lead). Unless the agent runs
+    autonomously, a person reviews it before it leaves and the call returns a pending approval.""",
     risk="write",
-    needs_approval=always("External emails are reviewed before sending."),
+    needs_approval=lambda _args, ctx: None if ctx.autonomous else "External emails are reviewed before sending.",
 )
 def send_email(args: SendEmail, ctx: ToolContext) -> dict:
     email_id = db.execute(

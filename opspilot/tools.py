@@ -27,6 +27,11 @@ class ToolContext:
     agent: str
     settings: Settings
     actor: str = "agent"
+    autonomy: str = "assisted"  # shadow | assisted | autonomous
+
+    @property
+    def autonomous(self) -> bool:
+        return self.autonomy == "autonomous"
 
 
 ApprovalRule = Callable[[Any, ToolContext], str | None]
