@@ -11,3 +11,4 @@ data/
 evals/reports/
 .DS_Store
 .claude/
+.impeccable/
