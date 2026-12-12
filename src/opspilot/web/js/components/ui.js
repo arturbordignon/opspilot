@@ -1,4 +1,4 @@
-// Glaze components in JS: each returns a DOM node styled by components.css.
+// Andon components in JS: each returns a DOM node styled by components.css.
 import { fill, h } from "../lib/dom.js";
 import { initials, parseJSON } from "../lib/format.js";
 
