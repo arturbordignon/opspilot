@@ -1,103 +1,158 @@
-// Floor: the client's back office, live. Messages travel from the inbox through the router into
-// each team's lane; risky actions wait in the review queue.
+// Floor: the client's back office as an andon board. Messages travel the line from the inbox
+// through the router to each team's station; when a person is needed, that station's lamp turns
+// amber and the decision lands in the cord queue below.
 import { get, post, put } from "../lib/api.js";
 import { fill, h } from "../lib/dom.js";
 import { ago, AGENT_TITLES, LEVEL_TITLES, LEVELS, money, plural } from "../lib/format.js";
-import { currentClient, onActivity } from "../lib/store.js";
+import { currentClient, onActivity, store } from "../lib/store.js";
 import { argsForm, drawer, emptyState, field, kv, segmented, setLoading, toast } from "../components/ui.js";
 import { go } from "../main.js";
 
-const LANES = [
-  { name: "support", blurb: "Orders, returns, refunds, damage" },
-  { name: "invoices", blurb: "Invoices, 3-way match, payments" },
-  { name: "leads", blurb: "Trade enquiries and follow-ups" },
+const TEAMS = [
+  { name: "support", signage: "Support" },
+  { name: "invoices", signage: "Payables" },
+  { name: "leads", signage: "Sales" },
 ];
 const capitalize = (s = "") => s.charAt(0).toUpperCase() + s.slice(1);
-const SLOT_LIMIT = { inbox: 7, router: 4, closed: 2, failed: 2, work: 2, done: 2 };
+const SLOT_LIMIT = { inbox: 9, router: 4, closed: 2, failed: 2, work: 2, done: 3 };
+const QUEUED = new Set(["queued", "claimed", "retry"]);
+
+const counter = (label, cls = "") => h("div", { class: `counter__figure ${cls}` },
+  h("span", { class: "counter__value is-dim" }, "0"), h("span", { class: "counter__label" }, label));
+const lampKey = (state, text) => h("span", {}, h("span", { class: "lamp", "data-state": state }), text);
 
 export default {
   title: "Floor",
-  subtitle: (c) => `${c.name}: what the agents are doing right now`,
+  subtitle: (c) => `${c.name}, live`,
   async mount(root) {
     const chips = new Map();
     let inbound = [];
     let policy = null;
+    let pending = [];
+    const lastState = {};
 
-    const ledger = h("p", { class: "ledger" }, "Loading…");
-    const floor = h("section", { class: "floor", "aria-label": "Live floor" },
-      h("div", { class: "station" }, h("h3", {}, "Inbox"),
-        h("p", { class: "station__note", id: "inbox-note" }, "Mail, dashboard and A2A"), h("div", { class: "slot", "data-slot": "inbox" })),
-      h("div", { class: "station" }, h("h3", {}, "Router"), h("p", { class: "station__note" }, "Reads and assigns"),
-        h("div", { class: "slot", "data-slot": "router" }),
-        h("div", { class: "bins" },
-          h("div", { class: "bin" }, "Out of scope", h("div", { class: "slot", "data-slot": "closed" })),
-          h("div", { class: "bin" }, "Failed", h("div", { class: "slot", "data-slot": "failed" })))),
-      h("div", { class: "lanes" }, LANES.map(laneNode)),
+    const report = h("p", { class: "board__report" }, "Reading the line…");
+    const floor = h("div", { class: "line" },
+      h("section", { class: "station station--feed", "data-station": "inbox" },
+        h("div", { class: "station__lamp" }),
+        h("div", { class: "station__body" },
+          h("div", { class: "station__name" }, h("h3", {}, "Inbox")),
+          h("div", { class: "counter" }, counter("Waiting")),
+          h("div", { class: "slot-well slot-well--grow" }, h("span", {}, "Mail, dashboard, A2A"), h("div", { class: "slot", "data-slot": "inbox" })))),
+      h("section", { class: "station station--feed", "data-station": "router" },
+        h("div", { class: "station__lamp" }),
+        h("div", { class: "station__body" },
+          h("div", { class: "station__name" }, h("h3", {}, "Router")),
+          h("div", { class: "counter" }, counter("Reading")),
+          h("div", { class: "slot-well slot-well--grow" }, h("span", {}, "Assigning"), h("div", { class: "slot", "data-slot": "router" })),
+          h("div", { class: "station__slots" },
+            h("div", { class: "bin" }, h("span", {}, "Out of scope"), h("div", { class: "slot", "data-slot": "closed" })),
+            h("div", { class: "bin" }, h("span", {}, "Failed"), h("div", { class: "slot", "data-slot": "failed" }))))),
+      TEAMS.map(teamStation),
       h("div", { class: "chips", "aria-live": "polite" }));
+    const board = h("section", { class: "board", "aria-label": "Andon board" },
+      h("div", { class: "board__head" }, report,
+        h("div", { class: "board__legend", "aria-label": "Lamp key" },
+          lampKey("run", "Running"), lampKey("wait", "Needs you"), lampKey("stop", "Stopped"), lampKey("off", "Idle"))),
+      floor);
     const queue = h("div", { class: "stack" });
     const feed = h("ol", { class: "feed" });
     const compose = composeBox();
 
-    fill(root, ledger, floor,
+    fill(root, board,
       h("div", { class: "grid-2" },
-        h("section", { class: "stack", "aria-labelledby": "queue-title" },
-          h("div", { class: "panel__head" }, h("h2", { id: "queue-title" }, "Needs you"),
-            h("p", {}, "Agents propose. You decide. Approving runs exactly what you see.")), queue),
-        h("section", { class: "stack", "aria-labelledby": "feed-title" },
-          h("div", { class: "panel__head" }, h("h2", { id: "feed-title" }, "Activity"), h("p", {}, "Live")),
+        h("section", { "aria-labelledby": "queue-title" },
+          h("div", { class: "section-title" }, h("span", { class: "lamp", "data-state": "wait" }),
+            h("h2", { id: "queue-title" }, "Cord pulled"), h("p", {}, "Approving runs exactly what you see.")), queue),
+        h("section", { "aria-labelledby": "feed-title" },
+          h("div", { class: "section-title" }, h("span", { class: "lamp is-live", "data-state": "run" }),
+            h("h2", { id: "feed-title" }, "Line log"), h("p", {}, "Live")),
           h("div", { class: "panel panel--flush" }, feed))),
       compose);
 
-    function laneNode(lane) {
-      return h("section", { class: "lane", "data-lane": lane.name, "data-level": "assisted" },
-        h("div", { class: "lane__head" }, h("h3", {}, AGENT_TITLES[lane.name]), h("p", { class: "lane__blurb" }, lane.blurb),
-          h("div", { class: "lane__dial" }), h("p", { class: "lane__help" }), h("p", { class: "lane__stats" })),
-        h("div", { class: "lane__slot" }, h("span", {}, "Working on"), h("div", { class: "slot", "data-slot": `work:${lane.name}` })),
-        h("div", { class: "lane__slot" }, h("span", {}, "Done recently"), h("div", { class: "slot", "data-slot": `done:${lane.name}` })));
+    function teamStation(team) {
+      return h("section", { class: "station station--team", "data-station": team.name, "data-lane": team.name },
+        h("div", { class: "station__lamp" }),
+        h("div", { class: "station__body" },
+          h("div", { class: "station__name" }, h("h3", {}, team.signage), h("span", { class: "station__level" })),
+          h("div", { class: "counter" }, counter("Needs you", "counter__figure--wait"), counter("Closed", "counter__figure--small"),
+            counter("Trust", "counter__figure--small counter__figure--trust")),
+          h("div", { class: "station__dial" }),
+          h("div", { class: "station__slots" },
+            h("p", { class: "station__note" }),
+            h("div", { class: "slot-well" }, h("span", {}, "Working"), h("div", { class: "slot", "data-slot": `work:${team.name}` })),
+            h("div", { class: "slot-well" }, h("span", {}, "Done"), h("div", { class: "slot", "data-slot": `done:${team.name}` })))));
     }
 
     function levelHelp(level) {
       const l = policy?.limits || {};
       return {
-        shadow: "Decides and writes down what it would do. You check its calls; nothing is executed.",
-        assisted: `Acts within policy. Refunds over ${money(l.refund_assisted, 0)}, ${l.payment_assisted ? `payments over ${money(l.payment_assisted, 0)}` : "every payment"} and outside email wait for you.`,
-        autonomous: `Acts up to ${money(l.refund_autonomous, 0)} refunds and ${money(l.payment_autonomous, 0)} payments. Unverified vendors still wait for you.`,
+        shadow: "Shadow: decides and records. You check its calls; nothing runs.",
+        assisted: `Assisted: acts within policy. Refunds over ${money(l.refund_assisted, 0)}, ${l.payment_assisted ? `payments over ${money(l.payment_assisted, 0)}` : "every payment"} and outside email wait.`,
+        autonomous: `Autonomous: up to ${money(l.refund_autonomous, 0)} refunds and ${money(l.payment_autonomous, 0)} payments. Unverified vendors still wait.`,
       }[level];
     }
 
-    async function loadLanes() {
-      const [agents, pol] = await Promise.all([get("/api/agents"), get("/api/policy")]);
+    const setCount = (station, index, value, wait = false) => {
+      const el = floor.querySelectorAll(`[data-station="${station}"] .counter__value`)[index];
+      if (!el) return;
+      el.textContent = value;
+      el.classList.toggle("is-dim", !value || value === "–");
+      el.classList.toggle("is-wait", wait && value > 0);
+    };
+
+    function setLamp(station, state) {
+      const el = floor.querySelector(`[data-station="${station}"]`);
+      if (!el) return;
+      if (state === "wait" && lastState[station] && lastState[station] !== "wait") {
+        el.classList.remove("is-pulled");
+        void el.offsetWidth;
+        el.classList.add("is-pulled");
+      }
+      lastState[station] = state;
+      el.dataset.state = state;
+    }
+
+    async function loadStations() {
+      const [agents, pol, trust] = await Promise.all([get("/api/agents"), get("/api/policy"), get("/api/trust")]);
       policy = pol.active?.body;
-      for (const lane of LANES) {
-        const a = agents.find((x) => x.name === lane.name);
-        const el = floor.querySelector(`[data-lane="${lane.name}"]`);
-        el.dataset.level = a.autonomy;
-        fill(el.querySelector(".lane__dial"), segmented(LEVELS.map((v) => ({ value: v, label: LEVEL_TITLES[v] })), a.autonomy,
+      const running = store.state?.autopilot !== false;
+      for (const team of TEAMS) {
+        const a = agents.find((x) => x.name === team.name);
+        const t = trust.find((x) => x.agent === team.name) || {};
+        const el = floor.querySelector(`[data-station="${team.name}"]`);
+        const waiting = pending.filter((p) => p.agent === team.name).length;
+        el.querySelector(".station__level").textContent = LEVEL_TITLES[a.autonomy];
+        const short = { shadow: "Shadow", assisted: "Assist", autonomous: "Auto" };
+        fill(el.querySelector(".station__dial"), segmented(LEVELS.map((v) => ({ value: v, label: short[v] })), a.autonomy,
           async (level) => {
-            await put(`/api/autonomy/${lane.name}`, { level });
-            toast(`${AGENT_TITLES[lane.name]} is now ${level}. Check the Trust view for its record.`);
-            loadLanes();
-          }, { label: `${AGENT_TITLES[lane.name]} autonomy` }));
-        el.querySelector(".lane__help").textContent = levelHelp(a.autonomy);
-        el.querySelector(".lane__stats").textContent = a.runs
-          ? `${a.completed} of ${plural(a.runs, "case")} closed, ${a.touchless} with nobody involved` : "No cases yet";
+            await put(`/api/autonomy/${team.name}`, { level });
+            toast(`${AGENT_TITLES[team.name]} is now ${level}. Its trust record is under Trust and lessons.`);
+            loadStations();
+          }, { label: `${AGENT_TITLES[team.name]} autonomy` }));
+        el.querySelector(".segmented").classList.add("segmented--board");
+        el.querySelector(".station__note").textContent = levelHelp(a.autonomy);
+        setCount(team.name, 0, waiting, true);
+        setCount(team.name, 1, a.completed || 0);
+        setCount(team.name, 2, t.score ?? "–");
+        const failed = (a.runs || 0) - (a.completed || 0) - inbound.filter((m) => m.route === team.name && m.status === "working").length;
+        setLamp(team.name, t.breaker || failed > 0 ? "stop" : waiting ? "wait" : running ? "run" : "off");
       }
     }
 
-    async function loadLedger() {
+    async function loadReport() {
       const [m, v] = await Promise.all([get("/api/metrics"), get("/api/value")]);
       if (!m.inbound) {
-        fill(ledger, "Nothing has come in yet. Write to the inbox below, drop an email in the mailbox folder, or send a task over A2A.");
+        fill(report, "The line is quiet. Write to the inbox below, drop an email in the mailbox folder, or send a task over A2A.");
         return;
       }
       const waiting = m.pending_approvals + m.shadow_reviews;
-      fill(ledger,
-        "Agents have handled ", h("strong", {}, m.inbound), " messages for ", currentClient().name, "; ",
-        h("strong", {}, `${Math.round(m.touchless_rate * 100)}%`), " needed nobody. This month that's ",
-        h("strong", {}, `${v.hours_saved} hours`), " of desk work and ", h("strong", { class: "is-success" }, money(v.money_protected_usd, 0)),
-        " kept from going out wrongly. ",
-        waiting ? [h("strong", { class: "is-warning" }, plural(waiting, "decision")), waiting === 1 ? " is" : " are", " waiting for you."]
-          : "Nothing is waiting for you.");
+      fill(report,
+        h("strong", {}, m.inbound), " messages on the line, ", h("strong", {}, `${Math.round(m.touchless_rate * 100)}%`),
+        " with nobody involved. This month ", h("strong", {}, `${v.hours_saved} h`), " of desk work done and ",
+        h("strong", { class: "is-success" }, money(v.money_protected_usd, 0)), " kept from going out wrongly. ",
+        waiting ? [h("strong", { class: "is-warning" }, plural(waiting, "cord")), waiting === 1 ? " is" : " are", " pulled."]
+          : "No cords pulled.");
     }
 
     // ---- chips ----------------------------------------------------------------------------
@@ -113,8 +168,11 @@ export default {
         if (!groups.has(slot)) groups.set(slot, []);
         groups.get(slot).push(m);
       }
-      const queued = (groups.get("inbox") || []).length;
-      floor.querySelector("#inbox-note").textContent = queued ? `${queued} waiting` : "Mail, dashboard and A2A";
+      const queued = inbound.filter((m) => QUEUED.has(m.status)).length;
+      setCount("inbox", 0, queued);
+      setCount("router", 0, (groups.get("router") || []).length);
+      setLamp("inbox", queued ? (store.state?.autopilot === false ? "wait" : "run") : "off");
+      setLamp("router", (groups.get("failed") || []).length ? "stop" : (groups.get("router") || []).length ? "run" : "off");
       const keep = new Set();
       for (const [slot, list] of groups) {
         const target = floor.querySelector(`[data-slot="${slot}"]`);
@@ -162,39 +220,44 @@ export default {
     })[a.tool] || a.tool.replaceAll("_", " ");
 
     async function loadQueue() {
-      const pending = await get("/api/approvals?status=pending");
+      pending = await get("/api/approvals?status=pending");
       if (!pending.length) {
-        fill(queue, emptyState("Nothing needs you.", "Risky actions appear here before they happen, and shadow-mode calls wait here for your verdict."));
+        fill(queue, emptyState("No cords pulled.", "Risky actions stop here before they happen, and shadow-mode calls wait here for your verdict."));
         return;
       }
       fill(queue, pending.map((a) => a.mode === "shadow" ? shadowCard(a) : gateCard(a)));
     }
 
+    const runLink = (a) => (a.run_id
+      ? h("button", { class: "link", type: "button", onclick: () => go("runs", a.run_id) }, `Run ${a.run_id}`)
+      : h("span", { class: "link" }, "Scheduled mission"));
+
     function gateCard(a) {
       const shown = { ...a.args };
       if (a.tool === "send_email") delete shown.to;
       return h("article", { class: "ask" },
-        h("div", { class: "ask__top" }, h("span", { class: "ask__title" }, titleOf(a)),
-          a.run_id ? h("button", { class: "link", type: "button", onclick: () => go("runs", a.run_id) }, `${AGENT_TITLES[a.agent]}, run ${a.run_id}`)
-            : h("span", { class: "subtle" }, "scheduled mission")),
-        h("p", { class: "ask__why" }, a.reason),
-        kv(shown),
-        h("div", { class: "btn-row" },
-          h("button", { class: "btn btn--primary", type: "button", onclick: (e) => approve(a, null, e.currentTarget) }, "Approve and run"),
-          h("button", { class: "btn btn--secondary", type: "button", onclick: () => editDrawer(a) }, "Edit, then approve"),
-          h("button", { class: "btn btn--danger", type: "button", onclick: () => rejectDrawer(a) }, "Reject")));
+        h("div", { class: "ask__bar" }, h("span", {}, `${AGENT_TITLES[a.agent]} needs you`), runLink(a)),
+        h("div", { class: "ask__body" },
+          h("span", { class: "ask__title" }, titleOf(a)),
+          h("p", { class: "ask__why" }, a.reason),
+          kv(shown),
+          h("div", { class: "btn-row" },
+            h("button", { class: "btn btn--primary", type: "button", onclick: (e) => approve(a, null, e.currentTarget) }, "Approve and run"),
+            h("button", { class: "btn btn--secondary", type: "button", onclick: () => editDrawer(a) }, "Edit, then approve"),
+            h("button", { class: "btn btn--danger", type: "button", onclick: () => rejectDrawer(a) }, "Reject"))));
     }
 
     function shadowCard(a) {
       return h("article", { class: "ask ask--shadow" },
-        h("div", { class: "ask__top" }, h("span", { class: "ask__title" }, `Would have: ${titleOf(a)}`),
-          a.run_id ? h("button", { class: "link", type: "button", onclick: () => go("runs", a.run_id) }, `${AGENT_TITLES[a.agent]}, run ${a.run_id}`) : null),
-        h("p", { class: "ask__why" }, "Shadow mode: nothing happened. Would you have done the same? Your answers build its trust score."),
-        kv(a.args),
-        h("div", { class: "btn-row" },
-          h("button", { class: "btn btn--primary", type: "button", onclick: () => review(a, true) }, "Agree"),
-          h("button", { class: "btn btn--danger", type: "button", onclick: () => reasonDrawer(a, "Disagree", "What should it have done instead?",
-            (note) => review(a, false, note)) }, "Disagree")));
+        h("div", { class: "ask__bar" }, h("span", {}, `${AGENT_TITLES[a.agent]}, shadow call`), runLink(a)),
+        h("div", { class: "ask__body" },
+          h("span", { class: "ask__title" }, `Would have: ${titleOf(a)}`),
+          h("p", { class: "ask__why" }, "Nothing happened. Would you have done the same? Your answer builds its trust score."),
+          kv(a.args),
+          h("div", { class: "btn-row" },
+            h("button", { class: "btn btn--primary", type: "button", onclick: () => review(a, true) }, "Agree"),
+            h("button", { class: "btn btn--danger", type: "button", onclick: () => reasonDrawer(a, "Disagree", "What should it have done instead?",
+              (note) => review(a, false, note)) }, "Disagree"))));
     }
 
     async function approve(a, args, button) {
@@ -296,7 +359,12 @@ export default {
     const resize = new ResizeObserver(() => placeChips());
     resize.observe(floor);
     async function refresh() {
-      await Promise.all([loadLedger(), loadFloor(), loadQueue(), loadLanes()]).catch(console.error);
+      try {
+        await Promise.all([loadFloor(), loadQueue(), loadReport()]);
+        await loadStations();
+      } catch (err) {
+        console.error(err);
+      }
     }
     await Promise.all([refresh(), loadFeed()]);
     document.fonts?.ready.then(placeChips);
