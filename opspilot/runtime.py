@@ -14,7 +14,7 @@ from typing import Any
 
 from pydantic import BaseModel, ValidationError
 
-from . import approvals
+from . import approvals, events, state
 from .agents.base import AgentSpec
 from .config import Settings, get_settings
 from .llm import LLM, ToolCall
@@ -57,8 +57,13 @@ def _tool_result(call: ToolCall, payload: Any, is_error: bool = False) -> dict[s
     return block
 
 
+def _describe(tool_name: str, args: dict[str, Any]) -> str:
+    keys = [k for k in ("order_id", "invoice_id", "amount", "to", "ticket_id", "status", "tier") if k in args]
+    return f"{tool_name}(" + ", ".join(f"{k}={args[k]}" for k in keys) + ")"
+
+
 def dispatch(call: ToolCall, spec: AgentSpec, ctx: ToolContext) -> tuple[Any, bool, str]:
-    """Run one tool call. Returns (payload, is_error, kind) where kind is tool|approval."""
+    """Run one tool call. Returns (payload, is_error, kind): kind is tool|approval|simulated."""
     if call.name not in spec.tools:
         return {"error": f"Tool '{call.name}' is not available to the {spec.name} agent."}, True, "tool"
     tool = get_tool(call.name)
@@ -69,16 +74,30 @@ def dispatch(call: ToolCall, spec: AgentSpec, ctx: ToolContext) -> tuple[Any, bo
     try:
         if tool.precheck:
             tool.precheck(args, ctx)
+        if tool.risk == "write" and ctx.autonomy == "shadow":
+            events.emit("simulated", f"would run {_describe(tool.name, args.model_dump())}",
+                        agent=spec.name, ref=f"run:{ctx.run_id}")
+            return {
+                "status": "simulated",
+                "note": "Shadow mode: recorded for review, NOT executed. Continue as if a person will "
+                        "carry it out, and never tell anyone it is done.",
+            }, False, "simulated"
         reason = tool.needs_approval(args, ctx) if tool.needs_approval else None
         if reason:
             approval_id = approvals.request(ctx.run_id, spec.name, tool.name, args.model_dump(), reason)
+            events.emit("approval", f"needs a person: {_describe(tool.name, args.model_dump())}",
+                        agent=spec.name, ref=f"approval:{approval_id}", level="warning")
             return {
                 "status": "pending_approval",
                 "approval_id": approval_id,
                 "reason": reason,
                 "note": "NOT executed yet. A person will review it. Tell the requester it is under review.",
             }, False, "approval"
-        return tool.fn(args, ctx), False, "tool"
+        result = tool.fn(args, ctx)
+        if tool.risk == "write":
+            events.emit("action", _describe(tool.name, args.model_dump()), agent=spec.name,
+                        ref=f"run:{ctx.run_id}", level="success")
+        return result, False, "tool"
     except ToolError as exc:
         return {"error": str(exc)}, True, "tool"
 
@@ -94,7 +113,8 @@ def run_agent(
 ) -> RunResult:
     settings = settings or get_settings()
     trace = RunTrace(spec.name, user_content, parent_id, channel)
-    ctx = ToolContext(trace.run_id, spec.name, settings, actor=f"agent:{spec.name}")
+    ctx = ToolContext(trace.run_id, spec.name, settings, actor=f"agent:{spec.name}",
+                      autonomy=state.autonomy(spec.name))
     tools = [get_tool(name).schema() for name in spec.tools] + [_submit_tool(spec.output_model)]
     messages: list[dict[str, Any]] = [{"role": "user", "content": user_content}]
     nudged = False
@@ -117,6 +137,7 @@ def run_agent(
             if turn.stop_reason == "refusal":
                 error = f"Model declined the request (category: {turn.refusal_category or 'unknown'})."
                 trace.finish("refused", error=error)
+                events.emit("run", error, agent=spec.name, ref=f"run:{trace.run_id}", level="error")
                 return RunResult(trace.run_id, "refused", None, error)
             if turn.stop_reason == "max_tokens":
                 raise RuntimeError("Model hit max_tokens mid-turn.")
@@ -154,4 +175,5 @@ def run_agent(
     except Exception as exc:  # noqa: BLE001 - every failure must land in the trace
         trace.step("error", type(exc).__name__, output=str(exc), is_error=True)
         trace.finish("failed", error=str(exc))
+        events.emit("run", f"run failed: {exc}", agent=spec.name, ref=f"run:{trace.run_id}", level="error")
         return RunResult(trace.run_id, "failed", None, str(exc))
