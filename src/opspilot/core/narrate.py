@@ -151,7 +151,7 @@ def cases(limit: int = 20) -> list[dict]:
         steps: list[Step] = []
         if routed:
             target, reason = routed.get("route"), routed.get("reason", "")
-            text = (f"Closed as out of scope: {reason}" if target == "other"
+            text = (f"Closed: {reason}" if target == "other"
                     else f"Routed to {TEAM_NAMES.get(target, target)}: {reason}")
             steps.append({"state": "done", "text": text, "agent": "router"})
         if run_id:
