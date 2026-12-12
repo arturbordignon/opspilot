@@ -64,7 +64,12 @@ def index() -> FileResponse:
 @app.get("/api/health")
 def health() -> dict:
     s = get_settings()
-    return {"ok": True, "version": __version__, "model": s.model, "effort": s.effort}
+    return {
+        "ok": True, "version": __version__, "model": s.model, "effort": s.effort,
+        "limits": {"refund": s.auto_refund_limit, "autonomous_refund": s.autonomous_refund_limit,
+                   "autonomous_pay": s.autonomous_pay_limit},
+        "mailbox": str(s.mailbox_dir),
+    }
 
 
 @app.get("/api/state")
@@ -126,7 +131,10 @@ def post_inbound(msg: Inbound) -> dict:
 
 @app.get("/api/inbound")
 def list_inbound() -> list[dict]:
-    return db.query("SELECT * FROM inbound ORDER BY id DESC LIMIT 100")
+    return db.query(
+        "SELECT i.*, (SELECT COUNT(*) FROM approvals a WHERE a.run_id = i.run_id AND a.status = 'pending') "
+        "AS pending FROM inbound i ORDER BY i.id DESC LIMIT 100"
+    )
 
 
 # --- runs and approvals -----------------------------------------------------------
