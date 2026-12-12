@@ -39,7 +39,7 @@ RECORD_TABLES = {
 def health() -> dict:
     s = get_settings()
     return {"ok": True, "version": __version__, "model": s.model, "effort": s.effort,
-            "workspace": workspace.current()}
+            "workspace": workspace.current(), "mailbox": str(workspace.mailbox_dir())}
 
 
 @router.get("/state")
