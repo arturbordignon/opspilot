@@ -1,75 +1,73 @@
 /*
- * Andon: the OpsPilot design system.
- * Toyota's jidoka, "automation with a human touch", applied to back offices: agents run the line,
- * and when anything is abnormal the station's lamp turns amber and a person steps in.
+ * Tandem: the OpsPilot design system. People and agents working in tandem.
+ * Calm, crisp and readable: cool neutrals, hairline borders, one indigo accent, and a colour
+ * per agent so you always know who did what.
  *
- * Layer 1, primitives: raw palette and scales. Never used directly by components.
- * Layer 2, semantic roles: what a colour or size is for. Components use only these.
+ * Layer 1, primitives. Layer 2, roles: components use only roles.
  */
 
 /* ---- Layer 1: primitives ---------------------------------------------------------- */
 :root {
-  --graphite-950: #101316;
-  --graphite-900: #171b1f;
-  --graphite-850: #1d2227;
-  --graphite-800: #252b31;
-  --graphite-700: #313840;
-  --graphite-600: #454d55;
-  --graphite-500: #646d75;
-  --graphite-400: #8d959c;
-  --graphite-300: #b3b9be;
-  --graphite-200: #d2d6d9;
+  --gray-0: #ffffff;
+  --gray-25: #fbfbfc;
+  --gray-50: #f6f6f8;
+  --gray-100: #efeff2;
+  --gray-150: #e7e7eb;
+  --gray-200: #dcdce2;
+  --gray-300: #c4c4cc;
+  --gray-400: #9a9aa5;
+  --gray-500: #74747f;
+  --gray-600: #55555f;
+  --gray-700: #3a3a42;
+  --gray-800: #26262c;
+  --gray-850: #1d1d22;
+  --gray-900: #16161a;
+  --gray-950: #0f0f12;
 
-  --concrete-0: #ffffff;
-  --concrete-25: #f7f8f6;
-  --concrete-50: #eceeeb;
-  --concrete-100: #e2e5e1;
-  --concrete-200: #cfd3ce;
-  --concrete-300: #b5bbb4;
+  --indigo-50: #f1f1fd;
+  --indigo-100: #e5e5fb;
+  --indigo-300: #a9a9f2;
+  --indigo-400: #8686ec;
+  --indigo-500: #6363dd;
+  --indigo-600: #5151cb;
 
-  /* lamps: every colour has one job */
-  --lamp-green-300: #7fe0ab;
-  --lamp-green-500: #1fa463;
-  --lamp-green-700: #0f6b3e;
-  --lamp-green-soft: #daf2e4;
-  --lamp-amber-300: #ffd36b;
-  --lamp-amber-500: #ffb000;
-  --lamp-amber-700: #7d5200;
-  --lamp-amber-soft: #fff0c7;
-  --lamp-red-300: #ff8a80;
-  --lamp-red-500: #e0352b;
-  --lamp-red-700: #9a1d16;
-  --lamp-red-soft: #fbdfdc;
-  --signal-blue-300: #9db8ff;
-  --signal-blue-500: #2257d6;
-  --signal-blue-400: #3c6ff0;
-  --signal-blue-soft: #dfe7fb;
+  --green-50: #ecf8f1;
+  --green-500: #23935c;
+  --green-700: #17643f;
+  --amber-50: #fdf5e6;
+  --amber-500: #cf7a0a;
+  --amber-700: #8a4f05;
+  --red-50: #fdeeee;
+  --red-500: #d23f3f;
+  --red-700: #962626;
 
-  /* type: Archivo, one family; width does the work (condensed signage, normal text) */
-  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* one colour per agent: who did it is visible at a glance */
+  --agent-router: #74747f;
+  --agent-support: #6363dd;
+  --agent-invoices: #0f8a7e;
+  --agent-leads: #d0700f;
+  --agent-analyst: #c0428a;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --width-signage: 72%;
-  --width-text: 100%;
   --text-xs: 0.75rem;     /* 12 */
   --text-sm: 0.8125rem;   /* 13 */
-  --text-md: 0.9375rem;   /* 15, body */
-  --text-lg: 1.0625rem;   /* 17 */
-  --text-xl: 1.3125rem;   /* 21 */
-  --text-2xl: 1.625rem;   /* 26 */
-  --text-3xl: 2.125rem;   /* 34 */
-  --text-numeral: 3.75rem;/* 60, station counters */
+  --text-md: 0.875rem;    /* 14, body */
+  --text-lg: 1rem;        /* 16 */
+  --text-xl: 1.25rem;     /* 20 */
+  --text-2xl: 1.5rem;     /* 24 */
+  --text-3xl: 1.875rem;   /* 30 */
+  --text-numeral: 2rem;   /* 32 */
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
-  --weight-bold: 700;
-  --weight-heavy: 800;
-  --leading-tight: 1.1;
-  --leading-snug: 1.3;
-  --leading-normal: 1.5;
-  --tracking-tight: -0.02em;
-  --tracking-signage: 0.04em;
+  --weight-bold: 650;
+  --weight-heavy: 700;
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+  --tracking-tight: -0.018em;
 
-  /* space: 4px grid */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -80,18 +78,16 @@
   --space-10: 40px;
   --space-12: 48px;
 
-  /* boxy, like plant signage */
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
   --radius-pill: 999px;
 
-  /* motion */
   --duration-quick: 120ms;
-  --duration-state: 220ms;
-  --duration-layout: 380ms;
-  --duration-travel: 760ms;
+  --duration-state: 200ms;
+  --duration-layout: 320ms;
+  --duration-travel: 600ms;
   --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 
@@ -100,107 +96,93 @@
   --z-toast: 50;
 }
 
-/* ---- Layer 2: roles, light (concrete floor, graphite rail and board) --------------- */
+/* ---- Layer 2: roles, light ---------------------------------------------------------- */
 :root,
 [data-theme="light"] {
   color-scheme: light;
-  --bg: var(--concrete-50);
-  --surface: var(--concrete-0);
-  --surface-raised: var(--concrete-25);
-  --surface-sunken: var(--concrete-100);
-  --border: var(--concrete-200);
-  --border-strong: var(--concrete-300);
+  --bg: var(--gray-50);
+  --surface: var(--gray-0);
+  --surface-raised: var(--gray-25);
+  --surface-sunken: var(--gray-100);
+  --surface-hover: var(--gray-100);
+  --border: var(--gray-150);
+  --border-strong: var(--gray-200);
 
-  --text: var(--graphite-900);
-  --text-muted: var(--graphite-600);
-  --text-subtle: var(--graphite-500);
+  --text: #18181d;
+  --text-muted: var(--gray-600);
+  --text-subtle: var(--gray-500);
   --text-on-accent: #ffffff;
 
-  --accent: var(--signal-blue-500);
-  --accent-hover: var(--signal-blue-400);
-  --accent-soft: var(--signal-blue-soft);
-  --accent-softer: #eef2fc;
-  --focus: var(--signal-blue-400);
+  --accent: var(--indigo-500);
+  --accent-hover: var(--indigo-600);
+  --accent-soft: var(--indigo-100);
+  --accent-softer: var(--indigo-50);
+  --focus: var(--indigo-400);
 
-  --success: var(--lamp-green-500);
-  --success-soft: var(--lamp-green-soft);
-  --success-text: var(--lamp-green-700);
-  --warning: var(--lamp-amber-500);
-  --warning-soft: var(--lamp-amber-soft);
-  --warning-text: var(--lamp-amber-700);
-  --danger: var(--lamp-red-500);
-  --danger-soft: var(--lamp-red-soft);
-  --danger-text: var(--lamp-red-700);
+  --success: var(--green-500);
+  --success-soft: var(--green-50);
+  --success-text: var(--green-700);
+  --warning: var(--amber-500);
+  --warning-soft: var(--amber-50);
+  --warning-text: var(--amber-700);
+  --danger: var(--red-500);
+  --danger-soft: var(--red-50);
+  --danger-text: var(--red-700);
 
-  /* the rail and the board are graphite in both themes: they are the plant's hardware */
-  --rail-bg: var(--graphite-950);
-  --rail-text: var(--concrete-100);
-  --rail-muted: var(--graphite-400);
-  --rail-hover: var(--graphite-850);
-  --rail-active: var(--graphite-800);
-  --board-bg: var(--graphite-900);
-  --board-tile: var(--graphite-850);
-  --board-well: var(--graphite-950);
-  --board-line: var(--graphite-700);
-  --board-text: var(--concrete-25);
-  --board-muted: var(--graphite-300);
-  --board-subtle: var(--graphite-400);
+  --lamp-run: var(--green-500);
+  --lamp-wait: var(--amber-500);
+  --lamp-stop: var(--red-500);
+  --lamp-off: var(--gray-300);
 
-  --lamp-run: var(--lamp-green-500);
-  --lamp-wait: var(--lamp-amber-500);
-  --lamp-stop: var(--lamp-red-500);
-  --lamp-off: var(--graphite-600);
+  --level-shadow: var(--gray-500);
+  --level-assisted: var(--indigo-500);
+  --level-autonomous: var(--green-500);
 
-  --level-shadow: var(--graphite-500);
-  --level-assisted: var(--lamp-green-500);
-  --level-autonomous: var(--signal-blue-400);
-
-  --shadow-lift: 0 1px 2px rgba(16, 19, 22, 0.08);
-  --shadow-board: 0 24px 48px -24px rgba(16, 19, 22, 0.55);
-  --shadow-overlay: 0 20px 44px -16px rgba(16, 19, 22, 0.35);
-  --scrim: rgba(16, 19, 22, 0.42);
+  --shadow-lift: 0 1px 2px rgba(20, 20, 30, 0.05);
+  --shadow-card: 0 1px 2px rgba(20, 20, 30, 0.04), 0 2px 8px -4px rgba(20, 20, 30, 0.06);
+  --shadow-overlay: 0 16px 40px -12px rgba(20, 20, 30, 0.22), 0 2px 6px rgba(20, 20, 30, 0.06);
+  --scrim: rgba(20, 20, 30, 0.28);
 }
 
-/* ---- Layer 2: roles, dark (night shift: the whole plant in graphite) --------------- */
+/* ---- Layer 2: roles, dark ----------------------------------------------------------- */
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: var(--graphite-900);
-  --surface: var(--graphite-850);
-  --surface-raised: var(--graphite-800);
-  --surface-sunken: var(--graphite-950);
-  --border: var(--graphite-700);
-  --border-strong: var(--graphite-600);
+  --bg: var(--gray-950);
+  --surface: var(--gray-900);
+  --surface-raised: var(--gray-850);
+  --surface-sunken: #0b0b0d;
+  --surface-hover: var(--gray-800);
+  --border: #24242a;
+  --border-strong: #303037;
 
-  --text: var(--concrete-25);
-  --text-muted: var(--graphite-300);
-  --text-subtle: var(--graphite-400);
+  --text: #ededf1;
+  --text-muted: #a6a6b0;
+  --text-subtle: #7d7d88;
   --text-on-accent: #ffffff;
 
-  --accent: var(--signal-blue-300);
-  --accent-hover: #c2d3ff;
-  --accent-soft: #1f2c4d;
-  --accent-softer: #19223a;
-  --focus: var(--signal-blue-300);
+  --accent: var(--indigo-400);
+  --accent-hover: var(--indigo-300);
+  --accent-soft: #23234a;
+  --accent-softer: #1b1b33;
+  --focus: var(--indigo-300);
 
-  --success: var(--lamp-green-300);
-  --success-soft: #133325;
-  --success-text: var(--lamp-green-300);
-  --warning: var(--lamp-amber-500);
-  --warning-soft: #3a2c0a;
-  --warning-text: var(--lamp-amber-300);
-  --danger: var(--lamp-red-300);
-  --danger-soft: #3b1714;
-  --danger-text: var(--lamp-red-300);
+  --success: #3fbf80;
+  --success-soft: #12271d;
+  --success-text: #6fd6a2;
+  --warning: #e8a03a;
+  --warning-soft: #2d2210;
+  --warning-text: #f1bf74;
+  --danger: #ef6b6b;
+  --danger-soft: #311818;
+  --danger-text: #f59c9c;
 
-  --rail-bg: #0b0d10;
-  --rail-hover: var(--graphite-900);
-  --rail-active: var(--graphite-850);
-  --board-bg: #0b0d10;
-  --board-tile: var(--graphite-900);
-  --board-well: #07090b;
+  --lamp-off: var(--gray-700);
+  --level-shadow: var(--gray-500);
+  --level-assisted: var(--indigo-400);
+  --level-autonomous: #3fbf80;
 
-  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-board: 0 24px 48px -24px rgba(0, 0, 0, 0.8);
-  --shadow-overlay: 0 20px 44px -16px rgba(0, 0, 0, 0.7);
-  --scrim: rgba(5, 7, 9, 0.6);
+  --shadow-lift: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-overlay: 0 18px 44px -12px rgba(0, 0, 0, 0.6);
+  --scrim: rgba(0, 0, 0, 0.5);
 }
